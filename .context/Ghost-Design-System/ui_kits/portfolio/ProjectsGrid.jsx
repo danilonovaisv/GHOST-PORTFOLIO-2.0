@@ -1,11 +1,12 @@
 // ProjectsGrid — Featured projects bento grid (home page)
-// Ghost Design System
+// Ghost Design System v4.0
 
 const PROJECTS = [
-  { id: 1, title: 'Magic — devolvendo a magia ao rádio', category: 'BRANDING', client: 'Magic', year: 2023, tags: ['Branding', 'Campaign'], cols: 5, bg: 'linear-gradient(135deg, #060028 0%, #0048ff 100%)' },
-  { id: 2, title: 'Uma marca ousada e consistente', category: 'BRANDING', client: 'Conf.', year: 2022, tags: ['Strategy', 'Identity'], cols: 7, bg: 'linear-gradient(135deg, #120010 0%, #8705f2 100%)' },
-  { id: 3, title: 'Key visual para campanha sazonal', category: 'CAMPANHA', client: 'Conf.', year: 2021, tags: ['Art Direction'], cols: 12, bg: 'linear-gradient(135deg, #001040 0%, #0048ff44 50%, #040013 100%)' },
-  { id: 4, title: 'Experiência web em movimento', category: 'WEB & MOTION', client: 'Conf.', year: 2023, tags: ['UX/UI', 'Animation'], cols: 8, bg: 'linear-gradient(135deg, #040024 0%, #4fe6ff22 100%)' },
+  // Using CSS variable aliases for gradient colors
+  { id: 1, title: 'Magic — devolvendo a magia ao rádio', category: 'BRANDING', client: 'Magic', year: 2023, tags: ['Branding', 'Campaign'], cols: 5, bg: `linear-gradient(135deg, ${COLORS.bluePrimary}22 0%, ${COLORS.bluePrimary} 100%)` },
+  { id: 2, title: 'Uma marca ousada e consistente', category: 'BRANDING', client: 'Conf.', year: 2022, tags: ['Strategy', 'Identity'], cols: 7, bg: `linear-gradient(135deg, ${COLORS.purpleAnomaly}22 0%, ${COLORS.purpleAnomaly} 100%)` },
+  { id: 3, title: 'Key visual para campanha sazonal', category: 'CAMPANHA', client: 'Conf.', year: 2021, tags: ['Art Direction'], cols: 12, bg: `linear-gradient(135deg, ${COLORS.abyssMid} 0%, ${COLORS.bluePrimary}44 50%, ${COLORS.background} 100%)` },
+  { id: 4, title: 'Experiência web em movimento', category: 'WEB & MOTION', client: 'Conf.', year: 2023, tags: ['UX/UI', 'Animation'], cols: 8, bg: `linear-gradient(135deg, ${COLORS.abyssStart} 0%, ${COLORS.ghostCyan}22 100%)` },
 ];
 
 function ProjectCard({ project, onOpen }) {
@@ -29,7 +30,7 @@ function ProjectCard({ project, onOpen }) {
         borderRadius: 10,
         background: project.bg,
         overflow: 'hidden', position: 'relative',
-        border: '1px solid rgba(255,255,255,0.06)',
+        border: `1px solid ${COLORS.glassBorder}`,
       }}>
         <div style={{
           position: 'absolute', inset: 0,
@@ -52,7 +53,7 @@ function ProjectCard({ project, onOpen }) {
           <h3 style={{
             fontFamily: "'Manrope', sans-serif",
             fontSize: 20, fontWeight: 500, lineHeight: 1.25,
-            color: hovered ? COLORS.bluePrimary : '#fcffff',
+            color: hovered ? COLORS.brandBlue : COLORS.text,
             letterSpacing: '-0.02em', margin: 0,
             transition: `color 0.15s ${EASE_GHOST}`,
           }}>{project.title}</h3>
@@ -77,13 +78,13 @@ function ProjectsGrid({ onNavigate }) {
           <h2 style={{
             fontFamily: "'Manrope', sans-serif",
             fontSize: 'clamp(2rem, 3.5vw, 2.5rem)',
-            fontWeight: 600, color: '#fcffff',
+            fontWeight: 600, color: COLORS.text,
             letterSpacing: '-0.03em', margin: '8px 0 0',
-          }}>portfólio <span style={{ color: COLORS.bluePrimary }}>showcase</span></h2>
+          }}>portfólio <span style={{ color: COLORS.brandBlue }}>showcase</span></h2>
         </div>
         <button onClick={() => onNavigate('portfolio')} style={{
-          background: 'none', border: '1px solid rgba(79,230,255,0.35)', borderRadius: 9999,
-          padding: '10px 20px', color: '#fcffff', fontSize: 12, fontWeight: 500,
+          background: 'none', border: `1px solid rgba(79,230,255,0.35)`, borderRadius: 9999,
+          padding: '10px 20px', color: COLORS.text, fontSize: 12, fontWeight: 500,
           letterSpacing: '0.05em', cursor: 'pointer', fontFamily: "'Manrope', sans-serif",
           transition: `all 0.2s ${EASE_GHOST}`,
         }}>ver todos →</button>
@@ -91,7 +92,7 @@ function ProjectsGrid({ onNavigate }) {
 
       {/* Bento grid */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', gap: 20 }}>
-        {PROJECTS.map(p => <ProjectCard key={p.id} project={p} onOpen={setActiveProject} />)}
+        {PROJECTS.map(p => <ProjectCard key={p.id} project={'p'} onOpen={setActiveProject} />)}
       </div>
 
       {/* Project detail modal */}
@@ -102,18 +103,18 @@ function ProjectsGrid({ onNavigate }) {
           display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 32,
         }}>
           <div onClick={e => e.stopPropagation()} style={{
-            background: COLORS.neutral, border: '1px solid rgba(255,255,255,0.1)',
+            background: COLORS.neutral, border: `1px solid ${COLORS.glassBorder}`,
             borderRadius: 16, padding: 40, maxWidth: 600, width: '100%',
           }}>
-            <div style={{ fontFamily: "'PPSupplyMono', monospace", fontSize: 9, color: COLORS.blueAccent, letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: 12 }}>{activeProject.category}</div>
-            <h2 style={{ fontFamily: "'Manrope', sans-serif", fontSize: 28, fontWeight: 700, color: '#fcffff', margin: '0 0 16px', letterSpacing: '-0.03em' }}>{activeProject.title}</h2>
+            <div style={{ fontFamily: "'PPSupplyMono', monospace", fontSize: 9, color: COLORS.ghostCyan, letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: 12 }}>{activeProject.category}</div>
+            <h2 style={{ fontFamily: "'Manrope', sans-serif", fontSize: 28, fontWeight: 700, color: COLORS.text, margin: '0 0 16px', letterSpacing: '-0.03em' }}>{activeProject.title}</h2>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 24 }}>
               {activeProject.tags.map(t => <Tag key={t}>{t}</Tag>)}
             </div>
             <div style={{ height: 200, borderRadius: 10, background: activeProject.bg, marginBottom: 24 }} />
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span style={{ fontFamily: "'Manrope', sans-serif", fontSize: 13, color: COLORS.textSecondary }}>{activeProject.client} · {activeProject.year}</span>
-              <button onClick={() => setActiveProject(null)} style={{ background: 'rgba(255,255,255,0.08)', border: 'none', borderRadius: 9999, padding: '8px 20px', color: '#fcffff', fontSize: 12, cursor: 'pointer', fontFamily: "'Manrope', sans-serif" }}>fechar</button>
+              <button onClick={() => setActiveProject(null)} style={{ background: 'rgba(255,255,255,0.08)', border: 'none', borderRadius: 9999, padding: '8px 20px', color: COLORS.text, fontSize: 12, cursor: 'pointer', fontFamily: "'Manrope', sans-serif" }}>fechar</button>
             </div>
           </div>
         </div>

@@ -1,5 +1,5 @@
 // Hero — Home hero manifesto section
-// Ghost Design System
+// Ghost Design System v4.0
 
 function HomeHero({ onNavigate }) {
   const [loaded, setLoaded] = React.useState(false);
@@ -12,25 +12,25 @@ function HomeHero({ onNavigate }) {
   return (
     <section style={{
       position: 'relative', width: '100%', minHeight: '100vh',
-      background: COLORS.bg, overflow: 'hidden',
+      background: COLORS.background, overflow: 'hidden',
       display: 'flex', alignItems: 'center', justifyContent: 'center',
     }}>
       {/* Atmospheric background */}
       <div style={{
         position: 'absolute', inset: 0,
-        background: 'radial-gradient(circle at 50% 40%, rgba(0,72,255,0.18) 0%, rgba(4,0,19,0) 60%)',
+        background: `radial-gradient(circle at 50% 40%, ${COLORS.brandBlue}22 0%, rgba(4,0,19,0) 60%)`,
         pointerEvents: 'none',
       }} />
       <div style={{
         position: 'absolute', inset: 0,
-        background: 'radial-gradient(circle at 30% 70%, rgba(135,5,242,0.08) 0%, transparent 50%)',
+        background: `radial-gradient(circle at 30% 70%, ${COLORS.purpleAnomaly}08 0%, transparent 50%)`,
         pointerEvents: 'none',
       }} />
 
       {/* Ghost glow orb */}
       <div style={{
         position: 'absolute', width: 500, height: 500, borderRadius: '50%',
-        background: 'rgba(0,72,255,0.15)', filter: 'blur(120px)',
+        background: `rgba(0,72,255,0.15)`, filter: 'blur(120px)',
         top: '50%', left: '50%', transform: 'translate(-50%, -50%)',
         pointerEvents: 'none', opacity: loaded ? 1 : 0,
         transition: 'opacity 1.5s ease',
@@ -45,7 +45,7 @@ function HomeHero({ onNavigate }) {
         <div style={{
           fontFamily: "'PPSupplyMono', 'Space Mono', monospace",
           fontSize: 11, letterSpacing: '0.25em', textTransform: 'uppercase',
-          color: '#fcffff', opacity: 0.5, marginBottom: 32,
+          color: COLORS.text, opacity: 0.5, marginBottom: 32,
           transform: loaded ? 'translateY(0)' : 'translateY(18px)',
           opacity: loaded ? 0.5 : 0,
           transition: `all 0.8s ${EASE_GHOST} 0.1s`,
@@ -57,7 +57,7 @@ function HomeHero({ onNavigate }) {
           fontSize: 'clamp(4rem, 9vw, 9rem)',
           fontWeight: 800, lineHeight: 0.92,
           letterSpacing: '-0.07em',
-          color: '#fcffff', margin: '0 0 24px',
+          color: COLORS.text, margin: '0 0 24px',
         }}>
           <span style={{
             display: 'block',
@@ -104,7 +104,7 @@ function HomeHero({ onNavigate }) {
         opacity: loaded ? 0.4 : 0, transition: `opacity 1s ease 1s`,
       }}>
         <div style={{ width: 1, height: 40, background: 'linear-gradient(to bottom, transparent, rgba(255,255,255,0.4))' }} />
-        <span style={{ fontFamily: "'PPSupplyMono', monospace", fontSize: 8, letterSpacing: '0.2em', color: '#fcffff', textTransform: 'uppercase' }}>scroll</span>
+        <span style={{ fontFamily: "'PPSupplyMono', monospace", fontSize: 8, letterSpacing: '0.2em', color: COLORS.text, textTransform: 'uppercase' }}>scroll</span>
       </div>
     </section>
   );

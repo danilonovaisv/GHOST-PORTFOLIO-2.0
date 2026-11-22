@@ -1,5 +1,5 @@
 // Footer — Blue footer with copyright, nav, social icons
-// Ghost Design System
+// Ghost Design System v4.0
 
 function Footer({ onNavigate }) {
   const links = ['home', 'sobre', 'portfólio', 'contato', 'privacidade'];
@@ -23,7 +23,7 @@ function Footer({ onNavigate }) {
 
   return (
     <footer style={{
-      width: '100%', background: COLORS.bluePrimary, color: '#fcffff',
+      width: '100%', background: COLORS.brandBlue, color: COLORS.text,
       fontFamily: "'Manrope', sans-serif",
     }}>
       <div style={{
@@ -39,13 +39,13 @@ function Footer({ onNavigate }) {
             <button key={link} onClick={() => onNavigate && onNavigate(link === 'portfólio' ? 'portfolio' : link.replace('ó','o'))} style={{
               background: 'none', border: 'none', cursor: 'pointer',
               fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.15em',
-              color: '#fcffff', opacity: 0.9, fontFamily: "'Manrope', sans-serif", padding: 0,
+              color: COLORS.text, opacity: 0.9, fontFamily: "'Manrope', sans-serif", padding: 0,
             }}>{link}</button>
           ))}
         </nav>
         <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
           {socials.map(s => (
-            <a key={s.label} href="#" aria-label={s.label} style={{ color: '#fcffff', opacity: 0.85, display: 'flex', alignItems: 'center' }}>
+            <a key={s.label} href="#" aria-label={s.label} style={{ color: COLORS.text, opacity: 0.85, display: 'flex', alignItems: 'center' }}>
               {s.icon}
             </a>
           ))}

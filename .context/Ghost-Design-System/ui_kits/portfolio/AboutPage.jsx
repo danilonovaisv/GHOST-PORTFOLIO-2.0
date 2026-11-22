@@ -1,5 +1,5 @@
 // AboutPage — Full Sobre page: Origin, WhatIDo, Method, Beliefs, Closing
-// Ghost Design System
+// Ghost Design System v4.0
 
 function AboutPage({ onNavigate }) {
   const [activeBlock, setActiveBlock] = React.useState(0);
@@ -21,22 +21,22 @@ function AboutPage({ onNavigate }) {
   ];
 
   return (
-    <div style={{ minHeight: '100vh', background: COLORS.bg, fontFamily: "'Manrope', sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: COLORS.background, fontFamily: "'Manrope', sans-serif" }}>
       {/* Hero */}
       <section style={{
         minHeight: '90vh', display: 'flex', alignItems: 'center',
-        background: 'linear-gradient(180deg, #0c1445 0%, #040013 100%)',
+        background: `linear-gradient(180deg, ${COLORS.abyssStart} 0%, ${COLORS.background} 100%)`,
         position: 'relative', overflow: 'hidden',
       }}>
         <div style={{ maxWidth: 1280, margin: '0 auto', padding: '120px 64px 80px', width: '100%' }}>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 64, alignItems: 'center' }}>
             <div>
               <MicroLabel style={{ marginBottom: 16 }}>[diretor de criação]</MicroLabel>
-              <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 800, lineHeight: 1.05, letterSpacing: '-0.04em', color: '#fcffff', margin: '12px 0 24px' }}>
-                Sou <span style={{ color: COLORS.bluePrimary }}>Danilo Novais.</span>
+              <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 800, lineHeight: 1.05, letterSpacing: '-0.04em', color: COLORS.text, margin: '12px 0 24px' }}>
+                Sou <span style={{ color: COLORS.brandBlue }}>Danilo Novais.</span>
                 <br />Você não vê tudo
                 <br />o que eu faço. Mas sente
-                <br /><span style={{ color: COLORS.blueAccent }}>quando funciona.</span>
+                <br /><span style={{ color: COLORS.ghostCyan }}>quando funciona.</span>
               </h1>
               <p style={{ fontSize: 17, fontWeight: 400, color: 'rgba(252,255,255,0.55)', lineHeight: 1.7, maxWidth: 420 }}>
                 Crio designs que observam, entendem e guiam experiências com intenção, estratégia e tecnologia, na medida exata.
@@ -44,8 +44,8 @@ function AboutPage({ onNavigate }) {
             </div>
             <div style={{
               width: '100%', aspectRatio: '4/5', borderRadius: 16,
-              background: 'linear-gradient(135deg, #0a0030 0%, #0048ff33 50%, #040013 100%)',
-              border: '1px solid rgba(79,230,255,0.15)',
+              background: `linear-gradient(135deg, ${COLORS.abyssMid} 0%, ${COLORS.brandBlue}33 50%, ${COLORS.background} 100%)`,
+              border: `1px solid rgba(79,230,255,0.15)`,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               fontFamily: "'PPSupplyMono', monospace", fontSize: 10, color: 'rgba(255,255,255,0.2)',
               letterSpacing: '0.1em', textTransform: 'uppercase',
@@ -55,22 +55,22 @@ function AboutPage({ onNavigate }) {
       </section>
 
       {/* Origin */}
-      <section style={{ padding: '96px 0', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+      <section style={{ padding: '96px 0', borderTop: `1px solid ${COLORS.glassBorder}` }}>
         <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 64px' }}>
           <MicroLabel>origem</MicroLabel>
-          <h2 style={{ fontSize: 'clamp(2rem,4vw,3rem)', fontWeight: 700, color: '#fcffff', letterSpacing: '-0.04em', margin: '12px 0 48px' }}>
-            Do traço à intenção.<br /><span style={{ color: COLORS.bluePrimary }}>Mesmo quando você não percebe.</span>
+          <h2 style={{ fontSize: 'clamp(2rem,4vw,3rem)', fontWeight: 700, color: COLORS.text, letterSpacing: '-0.04em', margin: '12px 0 48px' }}>
+            Do traço à intenção.<br /><span style={{ color: COLORS.brandBlue }}>Mesmo quando você não percebe.</span>
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16 }}>
             {originBlocks.map((b, i) => (
               <div key={i} onClick={() => setActiveBlock(i)} style={{
                 padding: 24, borderRadius: 10, cursor: 'pointer',
-                background: activeBlock === i ? 'rgba(0,72,255,0.12)' : 'rgba(255,255,255,0.03)',
-                border: `1px solid ${activeBlock === i ? 'rgba(0,72,255,0.3)' : 'rgba(255,255,255,0.07)'}`,
+                background: activeBlock === i ? `rgba(0,72,255,0.12)` : 'rgba(255,255,255,0.03)',
+                border: `1px solid ${activeBlock === i ? 'rgba(0,72,255,0.3)' : COLORS.glassBorder}`,
                 transition: `all 0.2s ${EASE_GHOST}`,
               }}>
-                <div style={{ fontFamily: "'PPSupplyMono', monospace", fontSize: 8, color: COLORS.blueAccent, letterSpacing: '0.15em', marginBottom: 10 }}>{String(i+1).padStart(2,'0')}</div>
-                <div style={{ fontSize: 11, fontWeight: 700, color: '#fcffff', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 12 }}>{b.title}</div>
+                <div style={{ fontFamily: "'PPSupplyMono', monospace", fontSize: 8, color: COLORS.ghostCyan, letterSpacing: '0.15em', marginBottom: 10 }}>{String(i+1).padStart(2,'0')}</div>
+                <div style={{ fontSize: 11, fontWeight: 700, color: COLORS.text, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 12 }}>{b.title}</div>
                 {activeBlock === i && <p style={{ fontSize: 13, color: 'rgba(252,255,255,0.6)', lineHeight: 1.6, margin: 0 }}>{b.text}</p>}
               </div>
             ))}
@@ -79,20 +79,20 @@ function AboutPage({ onNavigate }) {
       </section>
 
       {/* What I Do */}
-      <section style={{ padding: '96px 0', background: 'rgba(11,13,58,0.4)', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+      <section style={{ padding: '96px 0', background: `rgba(11,13,58,0.4)`, borderTop: `1px solid ${COLORS.glassBorder}` }}>
         <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 64px' }}>
-          <h2 style={{ fontSize: 'clamp(2rem,4vw,3rem)', fontWeight: 700, color: '#fcffff', letterSpacing: '-0.04em', margin: '0 0 48px', maxWidth: 600 }}>
-            Do insight ao impacto.<br /><span style={{ color: COLORS.blueAccent }}>Mesmo quando você não percebe.</span>
+          <h2 style={{ fontSize: 'clamp(2rem,4vw,3rem)', fontWeight: 700, color: COLORS.text, letterSpacing: '-0.04em', margin: '0 0 48px', maxWidth: 600 }}>
+            Do insight ao impacto.<br /><span style={{ color: COLORS.ghostCyan }}>Mesmo quando você não percebe.</span>
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12 }}>
             {whatIDoCards.map((card, i) => (
               <div key={i} style={{
                 padding: '20px 24px', borderRadius: 10,
-                background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)',
+                background: 'rgba(255,255,255,0.04)', border: `1px solid ${COLORS.glassBorder}`,
                 display: 'flex', alignItems: 'center', gap: 14,
               }}>
-                <div style={{ width: 6, height: 6, borderRadius: '50%', background: COLORS.bluePrimary, flexShrink: 0 }} />
-                <span style={{ fontSize: 14, fontWeight: 500, color: '#fcffff', lineHeight: 1.4 }}>{card}</span>
+                <div style={{ width: 6, height: 6, borderRadius: '50%', background: COLORS.brandBlue, flexShrink: 0 }} />
+                <span style={{ fontSize: 14, fontWeight: 500, color: COLORS.text, lineHeight: 1.4 }}>{card}</span>
               </div>
             ))}
           </div>
@@ -102,14 +102,14 @@ function AboutPage({ onNavigate }) {
       {/* Beliefs interstitial */}
       <section style={{
         padding: '80px 64px', textAlign: 'center',
-        background: COLORS.bluePrimary,
+        background: COLORS.brandBlue,
       }}>
         <div style={{ maxWidth: 900, margin: '0 auto' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 32 }}>
-            <div style={{ fontSize: 14, fontWeight: 500, color: '#fcffff', opacity: 0.8, maxWidth: 180, textAlign: 'left', lineHeight: 1.5 }}>Um vídeo<br />que respira.</div>
+            <div style={{ fontSize: 14, fontWeight: 500, color: COLORS.text, opacity: 0.8, maxWidth: 180, textAlign: 'left', lineHeight: 1.5 }}>Um vídeo<br />que respira.</div>
             <div style={{
               fontSize: 'clamp(3rem,7vw,6rem)', fontWeight: 800,
-              lineHeight: 0.9, letterSpacing: '-0.05em', color: '#fcffff', textAlign: 'left',
+              lineHeight: 0.9, letterSpacing: '-0.05em', color: COLORS.text, textAlign: 'left',
             }}>ACREDITO NO<br />DESIGN QUE<br />MUDA O DIA<br />DE ALGUÉM.</div>
           </div>
           <p style={{ fontSize: 15, color: 'rgba(255,255,255,0.7)', marginTop: 24 }}>Não pelo choque, mas pela conexão.</p>
@@ -117,17 +117,17 @@ function AboutPage({ onNavigate }) {
       </section>
 
       {/* Closing */}
-      <section style={{ padding: '96px 0', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+      <section style={{ padding: '96px 0', borderTop: `1px solid ${COLORS.glassBorder}` }}>
         <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 64px' }}>
-          <h2 style={{ fontSize: 'clamp(2rem,4.5vw,3.5rem)', fontWeight: 700, color: '#fcffff', letterSpacing: '-0.04em', lineHeight: 1.1, maxWidth: 700, margin: '0 0 32px' }}>
-            Hoje sou Diretor de Criação, com mais de <span style={{ color: COLORS.bluePrimary }}>10 anos</span> de estrada.
+          <h2 style={{ fontSize: 'clamp(2rem,4.5vw,3.5rem)', fontWeight: 700, color: COLORS.text, letterSpacing: '-0.04em', lineHeight: 1.1, maxWidth: 700, margin: '0 0 32px' }}>
+            Hoje sou Diretor de Criação, com mais de <span style={{ color: COLORS.brandBlue }}>10 anos</span> de estrada.
           </h2>
           <p style={{ fontSize: 17, color: 'rgba(252,255,255,0.55)', lineHeight: 1.7, maxWidth: 500, margin: '0 0 48px' }}>
             Já liderei marcas, agências, eventos e criei experiências para todos os canais. Agora, quero criar algo que permaneça — com você.
           </p>
           <div style={{ display: 'flex', gap: 16 }}>
             <AntigravityCTA text="fale comigo" href="#contact" />
-            <button style={{ padding: '0 28px', height: 52, background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 9999, color: '#fcffff', fontSize: 14, cursor: 'pointer', fontFamily: "'Manrope', sans-serif" }}>baixar curriculum</button>
+            <button style={{ padding: '0 28px', height: 52, background: 'rgba(255,255,255,0.06)', border: `1px solid ${COLORS.glassBorder}`, borderRadius: 9999, color: COLORS.text, fontSize: 14, cursor: 'pointer', fontFamily: "'Manrope', sans-serif" }}>baixar curriculum</button>
           </div>
         </div>
       </section>

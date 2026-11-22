@@ -1,50 +1,21 @@
 /* ============================================================
    GHOST DESIGN SYSTEM — colors_and_type.css
    Single source of truth for CSS custom properties.
-   Version 3.2 · portfoliodanilo.com
+   Version 4.0 · portfoliodanilo.com
+   Evolved from v3.2 → GS 2.0 (added editorial tokens, fixed duplicates)
    ============================================================ */
 
 /* ── FONTS ────────────────────────────────────────────────── */
 @font-face {
   font-family: 'Manrope';
-  src: url('fonts/Manrope-Regular.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Manrope';
-  src: url('fonts/Manrope-Medium.ttf') format('truetype');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Manrope';
-  src: url('fonts/Manrope-Light.ttf') format('truetype');
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Manrope';
-  src: url('fonts/Manrope-Bold.ttf') format('truetype');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Manrope';
-  src: url('fonts/Manrope-ExtraBold.ttf') format('truetype');
-  font-weight: 800;
+  src: url('fonts/Manrope-VariableFont_wght.woff2') format('woff2-variations');
+  font-weight: 200 800;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'PPSupplyMono';
-  src:
-    url('https://assets.codepen.io/7558/PPSupplyMono-Variable.woff2')
-      format('woff2'),
+  src: url('../public/fonts/PPSupplyMono-Variable.woff2') format('woff2'),
     local('Space Mono'),
     local('Courier New');
   font-weight: 100 900;
@@ -53,65 +24,97 @@
 }
 
 :root {
-  /* ── BASE COLOR PALETTE ──────────────────────────────────── */
-  --color-background: #040013; /* Void Black — infinite bg */
-  --color-bluePrimary: #0048ff; /* Brand Blue — CTAs, links, active */
-  --color-blueAccent: #4fe6ff; /* Ghost Cyan — glows, spectral */
-  --color-blueHover: #2e85f2; /* Blue hover intermediate */
-  --color-blueActive: #0037c2; /* Blue pressed/active */
-  --color-purpleDetails: #8705f2; /* Purple — hover transform, glitch */
-  --color-pinkDetails: #f501d3; /* Pink — rare accent, anomaly */
-  --color-neutral: #0b0d3a; /* Deep Neutral — card surfaces */
-  --color-redAccent: #e50914; /* System Red — errors, destructive */
+  /* ── BASE COLOR PALETTE (DS 2.0 §2) ──────────────────────── */
+  --color-background: #040013;        /* Void Black — infinite bg */
+  --color-void-black: #040013;        /* alias: same as background */
+  --color-abyss-start: #0c1445;       /* Atmospheric gradient top */
+  --color-abyss-mid: #08031f;         /* Atmospheric gradient mid */
+  --color-abyss-end: #040013;         /* Atmospheric gradient end = background */
+  --color-neutral: #0b0d3a;           /* Deep Neutral — card surfaces */
+  --color-deep-neutral: #0b0d3a;      /* alias: same as neutral */
+  --color-glass-surface: rgba(255, 255, 255, 0.05); /* translucent card surface */
+  --color-glass-border: rgba(255, 255, 255, 0.1);  /* translucent border */
 
-  /* ── GRADIENT STOPS ─────────────────────────────────────── */
-  --color-abyss-start: #0c1445; /* Atmospheric gradient top */
-  --color-abyss-mid: #08031f; /* Atmospheric gradient mid */
-  /* abyss-end = var(--color-background) */
+  /* Brand Colors */
+  --color-bluePrimary: #0048ff;       /* Brand Blue — CTAs, active (AA Large) */
+  --color-brand-blue: #0048ff;        /* alias */
+  --color-blueHover: #2e85f2;         /* hover state */
+  --color-blueActive: #0037c2;        /* pressed state */
+  --color-blueAccent: #4fe6ff;        /* Ghost Cyan — glows, highlights (AAA) */
+  --color-ghost-cyan: #4fe6ff;        /* alias */
 
-  /* ── TEXT ────────────────────────────────────────────────── */
-  --color-text: #fcffff; /* Primary text — near-white */
-  --color-textSecondary: #a1a3a3; /* Secondary text — metadata */
-  --color-textEmphasis: #2e85f2; /* Emphasized words */
-  --color-textHighlight: #4fe6ff; /* Short highlights */
-  --color-textInverse: #0e0e0e; /* Text on light backgrounds */
+  /* Restricted Accents (used ONLY in specific components) */
+  --color-purpleDetails: #8705f2;     /* Purple — AntigravityCTA hover circle ONLY */
+  --color-purple-anomaly: #8705f2;    /* alias */
+  --color-pinkDetails: #f501d3;       /* Pink — shader highlights, Lab tags ONLY */
+  --color-pink-accent: #f501d3;       /* alias */
+
+  /* System */
+  --color-redAccent: #e50914;         /* System Red — errors, destructive (AA) */
+  --color-system-red: #e50914;        /* alias */
+
+  /* ── TEXT COLORS (DS 2.0 §2 — WCAG AA verified) ─────────── */
+  --color-text: #fcffff;              /* Primary text — 19.6:1 AAA */
+  --color-text-primary: #fcffff;      /* alias */
+  --color-text-editorial: #e2e6f0;    /* Long-form narrative — 15.8:1 AAA (NEW) */
+  --color-text-secondary: #b4b8c5;    /* Captions, metadata — 9.8:1 AAA (updated from #a1a3a3) */
+  --color-text-muted: #a1a3a3;        /* Deactivated states — 7.8:1 AAA (legacy) */
+  --color-text-muted-aa: #b4b8c5;     /* alias: same as text-secondary */
+  --color-textEmphasis: #2e85f2;      /* Emphasized words */
+  --color-textHighlight: #4fe6ff;     /* Short highlights */
+  --color-textInverse: #0e0e0e;       /* Text on light backgrounds */
 
   /* ── SEMANTIC ALIASES ────────────────────────────────────── */
   --color-primary: var(--color-bluePrimary);
   --color-accent: var(--color-blueAccent);
   --color-surface: var(--color-neutral);
-  --color-border: rgba(255, 255, 255, 0.1);
+  --color-border: var(--color-glass-border);
   --color-border-focus: var(--color-blueAccent);
 
   /* ── FONT FAMILIES ───────────────────────────────────────── */
   --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'PPSupplyMono', 'Space Mono', monospace;
+  --font-family-sans: var(--font-sans);
+  --font-family-mono: var(--font-mono);
 
-  /* ── FLUID TYPE SCALE ────────────────────────────────────── */
-  --font-display: clamp(2.5rem, 5vw, 4.5rem); /* 40→72px  wt:800 lh:1.1  */
-  --font-h1: clamp(2rem, 4vw, 3.5rem); /* 32→56px  wt:700 lh:1.1  */
-  --font-h2: clamp(1.5rem, 3vw, 2.5rem); /* 24→40px  wt:600 lh:1.15 */
-  --font-h3: clamp(1.25rem, 2vw, 1.75rem); /* 20→28px  wt:500 lh:1.2  */
-  --font-body-enhanced: clamp(
-    1.125rem,
-    1.5vw,
-    1.25rem
-  ); /* 18→20px  wt:500 lh:1.5  */
-  --font-body: clamp(1rem, 1.2vw, 1.125rem); /* 16→18px  wt:400 lh:1.5  */
-  --font-body-mobile: clamp(
-    1.25rem,
-    4.6vw,
-    1.375rem
-  ); /* 20→22px  mobile override */
-  --font-small: 0.875rem; /* 14px     wt:400 lh:1.4  */
-  --font-micro: 0.75rem; /* 12px     mono  lh:1.4  */
+  /* ── FLUID TYPE SCALE (DS 2.0 §3.2) ─────────────────────── */
+  --font-hero-manifesto: clamp(2.5rem, 5.5vw, 5.25rem); /* 40→84px  wt:800 lh:1.04 */
+  --font-display: clamp(2.25rem, 5vw, 4.5rem);          /* 36→72px  wt:800 lh:1.08 */
+  --font-h1: clamp(1.875rem, 4vw, 3.5rem);              /* 30→56px  wt:700 lh:1.1  */
+  --font-h2: clamp(1.5rem, 3vw, 2.5rem);                /* 24→40px  wt:600 lh:1.15 */
+  --font-h3: clamp(1.25rem, 2vw, 1.75rem);              /* 20→28px  wt:500 lh:1.22 */
+  --font-body-editorial: clamp(1.125rem, 1.4vw, 1.25rem); /* 18→20px  wt:400 lh:1.65 (NEW) */
+  --font-body: clamp(1.0625rem, 1.2vw, 1.125rem);       /* 17→18px  wt:400 lh:1.55 */
+  --font-small: 0.875rem;                               /* 14px     wt:400 lh:1.45 */
+  --font-micro: 0.75rem;                                /* 12px     mono  lh:1.4 */
 
   /* Belief section large type */
   --font-belief-desktop: clamp(2.8rem, 5.8vw, 6.3rem);
   --font-belief-mobile: clamp(2.15rem, 8.2vw, 3.6rem);
 
-  /* Hero ultra-large */
+  /* Hero ultra-large (kept for backward compat) */
   --font-hero: clamp(4.5rem, 9.5vw, 10rem);
+
+  /* ── TRACKING & LEADING ─────────────────────────────────── */
+  --track-hero-manifesto: -0.03em;
+  --track-display: -0.025em;
+  --track-h1: -0.02em;
+  --track-h2: -0.015em;
+  --track-h3: -0.01em;
+  --track-body-editorial: 0em;
+  --track-body: 0em;
+  --track-small: 0.01em;
+  --track-micro-mono: 0.08em;
+
+  --lead-hero-manifesto: 1.04;
+  --lead-display: 1.08;
+  --lead-h1: 1.1;
+  --lead-h2: 1.15;
+  --lead-h3: 1.22;
+  --lead-body-editorial: 1.65;
+  --lead-body: 1.55;
+  --lead-small: 1.45;
+  --lead-micro-mono: 1.4;
 
   /* ── SPACING ─────────────────────────────────────────────── */
   --space-1: 0.25rem; /*  4px */
@@ -130,7 +133,7 @@
   --section-py-mobile: 4rem; /* py-16 */
   --container-px-mobile: 1.5rem; /* px-6 */
   --container-px-tablet: 3rem; /* px-12 */
-  --container-px-desktop: 4rem; /* px-16 */
+  --container-px-desktop: clamp(24px, 5vw, 96px); /* dynamic per spec */
   --container-max: 1680px;
 
   /* Grid gutters */
@@ -138,28 +141,44 @@
   --gutter-tablet: 24px;
   --gutter-desktop: 32px;
 
-  /* ── BORDER RADIUS ───────────────────────────────────────── */
+  /* ── BORDER RADIUS (concentric rule: child = parent − gap) ── */
   --radius-sm: 0.25rem; /*  4px — tags */
   --radius-md: 0.625rem; /* 10px — cards */
   --radius-lg: 1rem; /* 16px — modals */
+  --radius-xl: 1.25rem; /* 20px — scenes */
+  --radius-2xl: 1.75rem; /* 28px */
+  --radius-3xl: 2.25rem; /* 36px */
   --radius-full: 9999px; /* pills, circles */
+
+  /* Scene radii variants */
+  --radius-scene: 1.25rem;
+  --radius-scene-sm: 1.75rem;
+  --radius-scene-lg: 2.25rem;
 
   /* ── CTA SIZES ───────────────────────────────────────────── */
   --cta-min-mobile: 181px;
   --cta-min-tablet: 201px;
   --cta-min-desktop: 241px;
   --cta-circle: 48px;
+  --ghost-card-height-desktop: 480px;
 
-  /* ── MOTION TOKENS ───────────────────────────────────────── */
+  /* ── SHADOWS ─────────────────────────────────────────────── */
+  --shadow-drawer: 0 24px 80px -24px rgba(0, 0, 0, 0.8);
+  --shadow-scene: 0 32px 90px -20px rgba(0, 0, 0, 0.95);
+
+  /* ── MOTION TOKENS (DS 2.0 §5) ───────────────────────────── */
   --ease-ghost: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-ghost-soft: cubic-bezier(0.25, 1, 0.5, 1);
   --ease-ghost-heavy: cubic-bezier(0.43, 0.13, 0.23, 0.96);
   --ease-ghost-ambient: cubic-bezier(0.17, 0.55, 0.55, 1);
 
-  --duration-fast: 0.2s;
-  --duration-normal: 0.8s;
+  --duration-micro: 160ms;
+  --duration-fast: 220ms;
+  --duration-standard: 300ms;
+  --duration-modal: 500ms;
+  --duration-reveal: 800ms;
+  --duration-atmosphere: 1500ms;
   --duration-slow: 1.5s;
-  --duration-modal: 0.5s;
 
   --stagger-tight: 0.05s;
   --stagger-normal: 0.1s;
@@ -168,7 +187,7 @@
 
   --motion-y-max: 18px; /* Max Y offset for content reveals */
 
-  /* ── Z-INDEX LAYERS ──────────────────────────────────────── */
+  /* ── Z-INDEX LAYERS (DS 2.0 §4.3 — 19-layer canonical scale) ─ */
   --z-base: 0;
   --z-glass: 10;
   --z-content: 20;
@@ -177,72 +196,131 @@
   --z-overlay: 50;
   --z-header: 55;
   --z-mobile-text: 60;
+  --z-debug-low: 65;
   --z-lightbox: 70;
   --z-mobile-header: 80;
   --z-mobile-pre: 85;
   --z-mobile-menu: 90;
+  --z-mobile-menu-control: 92;
   --z-modal-scrim: 95;
   --z-modal: 100;
   --z-modal-close: 105;
   --z-cursor: 110;
+  --z-preloader: 1000;
+  --z-skip-link: 1300; /* accessibility skip link */
+  --z-debug-top: 9999; /* dev debugger only */
 }
 
-/* ── SEMANTIC TYPE CLASSES ───────────────────────────────── */
+/* ── SEMANTIC TYPE CLASSES (DS 2.0 §3.2) ───────────────────── */
+.text-hero-manifesto {
+  font-family: var(--font-sans);
+  font-size: var(--font-hero-manifesto);
+  font-weight: 800;
+  line-height: var(--lead-hero-manifesto);
+  letter-spacing: var(--track-hero-manifesto);
+  font-optical-sizing: auto;
+}
+
 .text-display {
   font-family: var(--font-sans);
   font-size: var(--font-display);
   font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  line-height: var(--lead-display);
+  letter-spacing: var(--track-display);
+  font-optical-sizing: auto;
 }
+
 .text-h1 {
   font-family: var(--font-sans);
   font-size: var(--font-h1);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: var(--lead-h1);
+  letter-spacing: var(--track-h1);
+  font-optical-sizing: auto;
   text-wrap: balance;
 }
+
 .text-h2 {
   font-family: var(--font-sans);
   font-size: var(--font-h2);
   font-weight: 600;
-  line-height: 1.15;
+  line-height: var(--lead-h2);
+  letter-spacing: var(--track-h2);
+  font-optical-sizing: auto;
   text-wrap: balance;
 }
+
 .text-h3 {
   font-family: var(--font-sans);
   font-size: var(--font-h3);
   font-weight: 500;
-  line-height: 1.2;
+  line-height: var(--lead-h3);
+  letter-spacing: var(--track-h3);
+  font-optical-sizing: auto;
 }
+
+/* NEW: Editorial long-form class (DS 2.0 §3.2) */
+.text-body-editorial {
+  font-family: var(--font-sans);
+  font-size: var(--font-body-editorial);
+  font-weight: 400;
+  line-height: var(--lead-body-editorial);
+  letter-spacing: var(--track-body-editorial);
+  color: var(--color-text-editorial);
+  max-width: 72ch; /* optimal reading measure */
+  font-optical-sizing: auto;
+}
+
 .text-body-enhanced {
   font-family: var(--font-sans);
-  font-size: var(--font-body-enhanced);
+  font-size: clamp(1.125rem, 1.5vw, 1.25rem);
   font-weight: 500;
   line-height: 1.5;
   text-wrap: pretty;
 }
+
 .text-body {
   font-family: var(--font-sans);
   font-size: var(--font-body);
   font-weight: 400;
-  line-height: 1.5;
+  line-height: var(--lead-body);
+  letter-spacing: var(--track-body);
+  font-optical-sizing: auto;
   text-wrap: pretty;
 }
+
 .text-small {
   font-family: var(--font-sans);
   font-size: var(--font-small);
   font-weight: 400;
-  line-height: 1.4;
-}
-.text-micro {
-  font-family: var(--font-mono);
-  font-size: var(--font-micro);
-  line-height: 1.4;
-  letter-spacing: 0.05em;
+  line-height: var(--lead-small);
+  letter-spacing: var(--track-small);
 }
 
-/* ── GHOST UTILITY CLASSES ───────────────────────────────── */
+/* Updated: micro mono with proper tracking */
+.text-micro-mono {
+  font-family: var(--font-mono);
+  font-size: var(--font-micro);
+  line-height: var(--lead-micro-mono);
+  letter-spacing: var(--track-micro-mono);
+  text-transform: uppercase;
+}
+
+/* Legacy alias (backward compat) */
+.text-micro {
+  @extend .text-micro-mono;
+}
+
+/* Mobile body override */
+@media (max-width: 767px) {
+  .text-body {
+    font-size: clamp(1.25rem, 4.6vw, 1.375rem);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+}
+
+/* ── GHOST UTILITY CLASSES ────────────────────────────────── */
 .ghost-bg {
   background-color: var(--color-background);
   color: var(--color-text);
@@ -257,14 +335,14 @@
 }
 
 .ghost-surface {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--color-glass-surface);
+  border: 1px solid var(--color-glass-border);
   backdrop-filter: blur(12px);
 }
 
 .ghost-card {
   background: var(--color-neutral);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--color-glass-border);
   border-radius: var(--radius-md);
 }
 
@@ -279,6 +357,7 @@
   color: var(--color-text);
   transition: all var(--duration-fast) var(--ease-ghost);
 }
+
 .btn-icon-circle:hover {
   background-color: var(--color-purpleDetails);
   box-shadow:
@@ -299,8 +378,9 @@
     filter: blur(0);
   }
 }
+
 .ghost-reveal {
-  animation: ghostFadeUp var(--duration-normal) var(--ease-ghost) both;
+  animation: ghostFadeUp var(--duration-reveal) var(--ease-ghost) both;
 }
 
 /* Marquee */
@@ -312,10 +392,13 @@
     transform: translate3d(-50%, 0, 0);
   }
 }
+
 .animate-marquee {
   animation: marquee 38s linear infinite;
   will-change: transform;
 }
+
+/* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   .ghost-reveal,
   .animate-marquee {
@@ -326,10 +409,50 @@
   }
 }
 
-/* Mobile body override */
-@media (max-width: 767px) {
-  .text-body {
-    font-size: var(--font-body-mobile);
-    font-weight: 500;
+/* ── LAYOUT UTILITIES (DS 2.0 §4) ─────────────────────────── */
+.std-grid {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--container-px-mobile);
+  padding-right: var(--container-px-mobile);
+}
+
+@media (min-width: 768px) {
+  .std-grid {
+    padding-left: var(--container-px-tablet);
+    padding-right: var(--container-px-tablet);
   }
+}
+
+@media (min-width: 1024px) {
+  .std-grid {
+    padding-left: var(--container-px-desktop);
+    padding-right: var(--container-px-desktop);
+    max-width: var(--container-max);
+  }
+}
+
+/* Card sizing helpers */
+.card-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 4;
+  min-height: 0;
+}
+
+@media (min-width: 768px) {
+  .card-shell {
+    aspect-ratio: unset;
+    min-height: var(--ghost-card-height-desktop);
+    height: var(--ghost-card-height-desktop);
+  }
+}
+
+/* ── OPTICAL SIZING GLOBAL ─────────────────────────────────── */
+html {
+  font-optical-sizing: auto;
 }

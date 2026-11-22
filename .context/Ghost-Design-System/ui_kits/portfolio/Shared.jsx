@@ -1,17 +1,52 @@
 // Shared tokens, primitive components, and utilities
-// Ghost Design System — portfoliodanilo.com
+// Ghost Design System v4.0 — portfoliodanilo.com
+// Updated: Token naming aligned with GS 2.0 spec
 
 const COLORS = {
-  bg: '#040013',
-  bluePrimary: '#0048ff',
-  blueAccent: '#4fe6ff',
-  purpleDetails: '#8705f2',
-  pinkDetails: '#f501d3',
-  neutral: '#0b0d3a',
-  text: '#fcffff',
-  textSecondary: '#a1a3a3',
+  // Backgrounds (DS 2.0 §2)
+  background: '#040013',        // Void Black (canonical name)
+  bg: '#040013',                // legacy alias
+
+  // Brand Colors
+  bluePrimary: '#0048ff',       // Brand Blue — CTAs, active states
+  brandBlue: '#0048ff',         // alias (DS 2.0 canonical)
+  blueHover: '#2e85f2',
+  blueActive: '#0037c2',
+
+  // Ghost Accent
+  blueAccent: '#4fe6ff',        // Ghost Cyan (canonical)
+  ghostCyan: '#4fe6ff',         // alias (DS 2.0 canonical)
+
+  // Restricted Accents
+  purpleDetails: '#8705f2',     // Purple — AntigravityCTA hover ONLY
+  purpleAnomaly: '#8705f2',     // alias
+  pinkDetails: '#f501d3',       // Pink — shader highlights ONLY
+  pinkAccent: '#f501d3',        // alias
+
+  // Surfaces
+  neutral: '#0b0d3a',           // Deep Neutral (canonical)
+  deepNeutral: '#0b0d3a',       // alias
+  glassSurface: 'rgba(255,255,255,0.05)',
+  glassBorder: 'rgba(255,255,255,0.1)',
+
+  // Text Colors (DS 2.0 §2)
+  text: '#fcffff',              // Primary text
+  textPrimary: '#fcffff',       // alias
+  textEditorial: '#e2e6f0',     // Long-form narrative (NEW in GS 2.0)
+  textSecondary: '#b4b8c5',     // Captions, metadata (UPDATED from #a1a3a3)
+  textMuted: '#a1a3a3',         // Legacy deactivated states
+  textEmphasis: '#2e85f2',
+  textHighlight: '#4fe6ff',
+  textInverse: '#0e0e0e',
+
+  // System
+  systemRed: '#e50914',         // Errors, destructive
+  redAccent: '#e50914',         // alias
+
+  // Abyss Gradients
   abyssStart: '#0c1445',
   abyssMid: '#08031f',
+  abyssEnd: '#040013',          // = background
 };
 
 const EASE_GHOST = 'cubic-bezier(0.22, 1, 0.36, 1)';
@@ -37,7 +72,7 @@ function AntigravityCTA({ text = "vamos trabalhar juntos", href = "#contact", co
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         height: compact ? 40 : 52, padding: compact ? '0 20px' : '0 32px',
         background: col, borderRadius: 9999,
-        color: '#fcffff', fontWeight: 500, fontSize: compact ? 13 : 15,
+        color: COLORS.text, fontWeight: 500, fontSize: compact ? 13 : 15,
         letterSpacing: '0.04em', whiteSpace: 'nowrap',
         fontFamily: "'Manrope', sans-serif",
       }}>
@@ -51,10 +86,10 @@ function AntigravityCTA({ text = "vamos trabalhar juntos", href = "#contact", co
         boxShadow: hovered ? '0 0 28px rgba(135,5,242,0.5)' : 'none',
         transform: hovered ? 'translateX(5px)' : 'none',
         transition: `background 0.24s ${EASE_GHOST}, box-shadow 0.24s ${EASE_GHOST}, transform 0.24s ${EASE_GHOST}`,
-        color: '#fcffff', flexShrink: 0,
+        color: COLORS.text, flexShrink: 0,
       }}>
         <svg width={compact ? 16 : 20} height={compact ? 16 : 20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-          <line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>
+          <line x1="7" y1="17" x2="17" y2="7"/><polyline points="7,7 17,7 17,17"/>
         </svg>
       </div>
     </a>
@@ -74,12 +109,12 @@ function IconCircle({ hovered: isHovered, size = 48 }) {
         background: active ? COLORS.purpleDetails : COLORS.bluePrimary,
         boxShadow: active ? '0 0 26px rgba(135,5,242,0.45)' : 'none',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
-        transition: `all 0.2s ${EASE_GHOST}`, color: '#fcffff', cursor: 'pointer',
+        transition: `all 0.2s ${EASE_GHOST}`, color: COLORS.text, cursor: 'pointer',
         transform: active ? 'translateX(5px)' : 'none',
       }}
     >
       <svg width={size * 0.45} height={size * 0.45} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-        <line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>
+        <line x1="7" y1="17" x2="17" y2="7"/><polyline points="7,7 17,7 17,17"/>
       </svg>
     </div>
   );
@@ -89,9 +124,9 @@ function IconCircle({ hovered: isHovered, size = 48 }) {
 function Tag({ children, color = 'default' }) {
   const styles = {
     default: { background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.12)', color: 'rgba(252,255,255,0.65)' },
-    blue:    { background: 'rgba(0,72,255,0.15)',    border: '1px solid rgba(0,72,255,0.3)',      color: '#4fe6ff' },
-    purple:  { background: 'rgba(135,5,242,0.15)',   border: '1px solid rgba(135,5,242,0.3)',     color: '#8705f2' },
-    new:     { background: COLORS.bluePrimary,       border: 'none',                              color: '#fcffff' },
+    blue:    { background: 'rgba(0,72,255,0.15)',    border: '1px solid rgba(0,72,255,0.3)',      color: COLORS.blueAccent },
+    purple:  { background: 'rgba(135,5,242,0.15)',   border: '1px solid rgba(135,5,242,0.3)',     color: COLORS.purpleDetails },
+    new:     { background: COLORS.bluePrimary,       border: 'none',                              color: COLORS.text },
   };
   return (
     <span style={{

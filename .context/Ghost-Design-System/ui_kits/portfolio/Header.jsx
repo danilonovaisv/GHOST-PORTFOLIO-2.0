@@ -1,5 +1,5 @@
 // Header — Fluid Glass Pill nav + Mobile header bar
-// Ghost Design System
+// Ghost Design System v4.0
 
 function Header({ activePage = 'home', onNavigate }) {
   const [menuOpen, setMenuOpen] = React.useState(false);
@@ -37,7 +37,7 @@ function Header({ activePage = 'home', onNavigate }) {
             height: 60, padding: '0 36px',
             borderRadius: 9999,
             background: scrolled ? 'rgba(4,0,19,0.7)' : 'rgba(4,0,19,0.45)',
-            border: '1px solid rgba(255,255,255,0.10)',
+            border: `1px solid ${COLORS.glassBorder}`,
             backdropFilter: 'blur(14px)',
             boxShadow: scrolled ? '0 8px 32px rgba(0,0,0,0.4)' : '0 4px 24px rgba(0,0,0,0.2)',
             position: 'relative', overflow: 'hidden',
@@ -47,7 +47,7 @@ function Header({ activePage = 'home', onNavigate }) {
             {/* Glow layer */}
             <div style={{
               position: 'absolute', inset: 0, borderRadius: 9999,
-              background: 'radial-gradient(circle at 50% -10%, rgba(0,72,255,0.22), transparent 65%)',
+              background: `radial-gradient(circle at 50% -10%, rgba(0,72,255,0.22), transparent 65%)`,
               pointerEvents: 'none',
             }} />
 
@@ -55,7 +55,7 @@ function Header({ activePage = 'home', onNavigate }) {
             <button onClick={() => handleNav('home')} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, display: 'flex', alignItems: 'center' }}>
               <img src="../../assets/LogoDark.svg" alt="Danilo" style={{ height: 28, display: 'block' }}
                 onError={e => { e.target.style.display='none'; e.target.nextSibling.style.display='block'; }} />
-              <span style={{ display: 'none', fontWeight: 800, fontSize: 18, color: '#fcffff', letterSpacing: '-0.04em', fontFamily: "'Manrope', sans-serif" }}>danilo</span>
+              <span style={{ display: 'none', fontWeight: 800, fontSize: 18, color: COLORS.text, letterSpacing: '-0.04em', fontFamily: "'Manrope', sans-serif" }}>danilo</span>
             </button>
 
             {/* Nav */}
@@ -67,12 +67,12 @@ function Header({ activePage = 'home', onNavigate }) {
                     background: 'none', border: 'none', cursor: 'pointer', padding: '4px 0',
                     fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.2em',
                     fontWeight: isActive ? 600 : 500,
-                    color: isActive ? COLORS.bluePrimary : 'rgba(255,255,255,0.55)',
+                    color: isActive ? COLORS.brandBlue : 'rgba(255,255,255,0.55)',
                     position: 'relative', fontFamily: "'Manrope', sans-serif",
                     transition: `color 0.2s ${EASE_GHOST}`,
                   }}>
                     {item.label}
-                    {isActive && <span style={{ position: 'absolute', bottom: -2, left: 0, width: '100%', height: 1, background: COLORS.bluePrimary }} />}
+                    {isActive && <span style={{ position: 'absolute', bottom: -2, left: 0, width: '100%', height: 1, background: COLORS.brandBlue }} />}
                   </button>
                 );
               })}
@@ -85,14 +85,14 @@ function Header({ activePage = 'home', onNavigate }) {
       {menuOpen && (
         <div style={{
           position: 'fixed', inset: 0, zIndex: 90,
-          background: 'rgba(4,0,19,0.97)', backdropFilter: 'blur(20px)',
+          background: `rgba(4,0,19,0.97)`, backdropFilter: 'blur(20px)',
           display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 40,
         }}>
-          <button onClick={() => setMenuOpen(false)} style={{ position: 'absolute', top: 20, right: 20, background: 'none', border: 'none', color: '#fcffff', fontSize: 28, cursor: 'pointer' }}>✕</button>
+          <button onClick={() => setMenuOpen(false)} style={{ position: 'absolute', top: 20, right: 20, background: 'none', border: 'none', color: COLORS.text, fontSize: 28, cursor: 'pointer' }}>✕</button>
           {navItems.map(item => (
             <button key={item.href} onClick={() => handleNav(item.href)} style={{
               background: 'none', border: 'none', cursor: 'pointer',
-              fontSize: 32, fontWeight: 800, color: activePage === item.href ? COLORS.bluePrimary : '#fcffff',
+              fontSize: 32, fontWeight: 800, color: activePage === item.href ? COLORS.brandBlue : COLORS.text,
               fontFamily: "'Manrope', sans-serif", letterSpacing: '-0.03em',
             }}>{item.label}</button>
           ))}
