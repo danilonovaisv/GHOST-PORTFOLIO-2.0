@@ -1,0 +1,7 @@
+[   24722ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://challenges.cloudflare.com') does not match the recipient window's origin ('https://portfoliodanilo.com'). @ https://challenges.cloudflare.com/turnstile/v0/api.js:2
+[   25621ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://challenges.cloudflare.com') does not match the recipient window's origin ('https://portfoliodanilo.com'). @ https://challenges.cloudflare.com/turnstile/v0/api.js:2
+[   28174ms] [WARNING] <meta name="apple-mobile-web-app-capable" content="yes"> is deprecated. Please include <meta name="mobile-web-app-capable" content="yes"> @ https://portfoliodanilo.com/contato:1
+[   63810ms] Uncaught TurnstileError: [Cloudflare Turnstile] Error: 300010.
+    at x (https://challenges.cloudflare.com/turnstile/v0/api.js:2:17328)
+    at P (https://challenges.cloudflare.com/turnstile/v0/api.js:2:60337)
+    at I (https://challenges.cloudflare.com/turnstile/v0/api.js:2:66195)

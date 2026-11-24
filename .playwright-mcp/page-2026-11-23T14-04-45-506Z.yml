@@ -1,0 +1,126 @@
+- generic [active] [ref=f12e1]:
+  - link "Pular para o conteúdo" [ref=f12e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f12e3]:
+    - generic [ref=f12e4]:
+      - banner:
+        - generic [ref=f12e10]:
+          - link "Ir para Home" [ref=f12e11] [cursor=pointer]:
+            - /url: /
+            - img "Danilo" [ref=f12e12]
+          - navigation "Navegação principal" [ref=f12e13]:
+            - link "home" [ref=f12e14] [cursor=pointer]:
+              - /url: /
+            - link "sobre" [ref=f12e16] [cursor=pointer]:
+              - /url: /sobre
+            - link "portfólio" [ref=f12e18] [cursor=pointer]:
+              - /url: /portfolio
+            - link "contato" [ref=f12e20] [cursor=pointer]:
+              - /url: /#contact
+    - main [ref=f12e24]:
+      - heading "Contato com Danilo Novais" [level=1] [ref=f12e25]
+      - region "marcas com as quais já trabalhei" [ref=f12e26]:
+        - generic [ref=f12e27]:
+          - heading "marcas com as quais já trabalhei" [level=2] [ref=f12e29]
+          - list "Logotipos das marcas parceiras" [ref=f12e30]:
+            - listitem [ref=f12e31]:
+              - img "Logo da marca Swift" [ref=f12e34]
+            - listitem [ref=f12e35]:
+              - img "Logo da marca Nestlé" [ref=f12e38]
+            - listitem [ref=f12e39]:
+              - img "Logo da marca Nivea" [ref=f12e42]
+            - listitem [ref=f12e43]:
+              - img "Logo da marca Ambev" [ref=f12e46]
+            - listitem [ref=f12e47]:
+              - img "Logo da marca Zé Delivery" [ref=f12e50]
+            - listitem [ref=f12e51]:
+              - img "Logo da marca Pernod Ricard" [ref=f12e54]
+            - listitem [ref=f12e55]:
+              - img "Logo da marca Algar Telecom" [ref=f12e58]
+            - listitem [ref=f12e59]:
+              - img "Logo da marca Mapfre" [ref=f12e62]
+            - listitem [ref=f12e63]:
+              - img "Logo da marca AON" [ref=f12e66]
+            - listitem [ref=f12e67]:
+              - img "Logo da marca O Boticário" [ref=f12e70]
+            - listitem [ref=f12e71]:
+              - img "Logo da marca Grupo Iguatemi" [ref=f12e74]
+            - listitem [ref=f12e75]:
+              - img "Logo da marca Unilever" [ref=f12e78]
+      - region "Contato" [ref=f12e79]:
+        - generic [ref=f12e81]:
+          - generic [ref=f12e82]:
+            - generic [ref=f12e83]:
+              - heading "contato" [level=2] [ref=f12e84]
+              - paragraph [ref=f12e85]: Tem uma pergunta ou quer trabalhar junto?
+            - list "Canais diretos de contato" [ref=f12e86]:
+              - listitem [ref=f12e87]:
+                - link "Ligar para +55 11 98396-6838" [ref=f12e88] [cursor=pointer]:
+                  - /url: tel:5511983966838
+                  - generic [ref=f12e92]: +55 11 98396-6838
+              - listitem [ref=f12e93]:
+                - link "Enviar email para danilo@portfoliodanilo.com" [ref=f12e94] [cursor=pointer]:
+                  - /url: mailto:danilo@portfoliodanilo.com
+                  - generic [ref=f12e99]: danilo@portfoliodanilo.com
+              - listitem [ref=f12e100]:
+                - link "Enviar email para dannovaisv@gmail.com" [ref=f12e101] [cursor=pointer]:
+                  - /url: mailto:dannovaisv@gmail.com
+                  - generic [ref=f12e106]: dannovaisv@gmail.com
+            - generic [ref=f12e107]:
+              - link "Instagram" [ref=f12e108] [cursor=pointer]:
+                - /url: https://instagram.com/danilo_novais
+              - link "Facebook" [ref=f12e113] [cursor=pointer]:
+                - /url: https://facebook.com/danilonovaisvilela
+              - link "LinkedIn" [ref=f12e117] [cursor=pointer]:
+                - /url: https://linkedin.com/in/danilonovais
+              - link "Twitter" [ref=f12e123] [cursor=pointer]:
+                - /url: https://twitter.com/danilo_novais
+              - link "Portfolio" [ref=f12e127] [cursor=pointer]:
+                - /url: /portfolio
+          - generic [ref=f12e135]:
+            - generic [ref=f12e136]:
+              - generic [ref=f12e137]:
+                - generic [ref=f12e138]:
+                  - text: Seu nome
+                  - generic [aria-hidden] [ref=f12e139]: "*"
+                - textbox "Seu nome" [ref=f12e140]:
+                  - /placeholder: João da Silva
+              - generic [ref=f12e141]:
+                - generic [ref=f12e142]:
+                  - text: Seu email
+                  - generic [aria-hidden] [ref=f12e143]: "*"
+                - textbox "Seu email" [ref=f12e144]:
+                  - /placeholder: joao@empresa.com
+              - generic [ref=f12e145]:
+                - generic [ref=f12e146]: Telefone
+                - textbox "Telefone" [ref=f12e147]:
+                  - /placeholder: (11) 99999-9999
+              - generic [ref=f12e148]:
+                - generic [ref=f12e149]:
+                  - text: Sua mensagem
+                  - generic [aria-hidden] [ref=f12e150]: "*"
+                - textbox "Sua mensagem" [ref=f12e151]:
+                  - /placeholder: Conte-me sobre seu projeto...
+            - button "Enviar Mensagem" [ref=f12e154]
+      - generic "Rodapé do site" [ref=f12e157]:
+        - generic [ref=f12e158]:
+          - paragraph [ref=f12e160]: © 2026 Danilo Novais Vilela — todos os direitos reservados
+          - navigation "Navegação do rodapé" [ref=f12e161]:
+            - link "home" [ref=f12e162] [cursor=pointer]:
+              - /url: /
+            - link "sobre" [ref=f12e163] [cursor=pointer]:
+              - /url: /sobre
+            - link "portfólio" [ref=f12e164] [cursor=pointer]:
+              - /url: /portfolio
+            - link "contato" [ref=f12e165] [cursor=pointer]:
+              - /url: /contato
+            - link "privacidade" [ref=f12e166] [cursor=pointer]:
+              - /url: /privacidade
+          - navigation "Redes sociais" [ref=f12e167]:
+            - link "Instagram" [ref=f12e168] [cursor=pointer]:
+              - /url: https://instagram.com/danilo_novais
+            - link "LinkedIn" [ref=f12e173] [cursor=pointer]:
+              - /url: https://linkedin.com/in/danilonovais
+            - link "Twitter" [ref=f12e179] [cursor=pointer]:
+              - /url: https://twitter.com/danilo_novais
+  - alert [ref=f12e183]

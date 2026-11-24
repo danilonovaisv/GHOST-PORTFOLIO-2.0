@@ -1,0 +1,223 @@
+- generic [active] [ref=e1]:
+  - link "Pular para o conteúdo" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - banner:
+        - generic [ref=e7]:
+          - link "Ir para Home" [ref=e8] [cursor=pointer]:
+            - /url: /
+            - img "Danilo" [ref=e9]
+          - navigation "Navegação principal" [ref=e10]:
+            - link "home" [ref=e11] [cursor=pointer]:
+              - /url: /
+            - link "sobre" [ref=e14] [cursor=pointer]:
+              - /url: /sobre
+            - link "portfólio" [ref=e16] [cursor=pointer]:
+              - /url: /portfolio
+            - link "contato" [ref=e18] [cursor=pointer]:
+              - /url: /#contact
+    - main [ref=e22]:
+      - region "Portfolio Hero Section" [ref=e23]:
+        - generic [ref=e25]:
+          - heading "[BRAND AWARENESS] Você não vê o design. Mas ele vê você." [level=1] [ref=e26]
+          - generic [ref=e29]:
+            - generic [aria-hidden] [ref=e30]: "[BRAND AWARENESS]"
+            - generic [aria-hidden] [ref=e31]:
+              - generic [ref=e32]: Você não vê
+              - generic [ref=e33]: o design.
+            - paragraph [ref=e34]: Mas ele vê você.
+          - generic [aria-hidden]:
+            - generic:
+              - generic:
+                - generic:
+                  - generic [aria-hidden]: "[BRAND AWARENESS]"
+                  - generic [aria-hidden]:
+                    - generic: Você não vê
+                    - generic: o design.
+                  - paragraph: Mas ele vê você.
+        - button "step inside - Clique para acessar" [ref=e37] [cursor=pointer]:
+          - generic [ref=e38]: step inside
+        - generic [ref=e45]: Decorative animation of a floating spectral ghost with glowing particles following your cursor.
+      - region "Video manifesto" [ref=e46]:
+        - heading "Video manifesto" [level=2] [ref=e47]
+        - generic [ref=e48]:
+          - generic "Vídeo showreel demonstrando projetos de design gráfico" [ref=e49]
+          - button "Ativar som do vídeo" [ref=e50]
+          - link "Ver case study de vídeo e inteligência artificial" [ref=e54] [cursor=pointer]:
+            - /url: /projects/ai-video
+            - generic [ref=e55]: Explorar Case de Vídeo
+      - region "portfólio showcase" [ref=e59]:
+        - generic [ref=e60]:
+          - heading "portfólio showcase" [level=2] [ref=e62]
+          - generic [ref=e63]:
+            - link "[what we love working on] Brand & Campaigns Brand & Campaigns" [ref=e65] [cursor=pointer]:
+              - /url: /portfolio?category=branding
+              - generic [ref=e66]:
+                - paragraph [ref=e67]: "[what we love working on]"
+                - img "Brand & Campaigns" [ref=e70]
+                - generic [ref=e71]: Brand & Campaigns
+            - link "Videos & Motions" [ref=e83] [cursor=pointer]:
+              - /url: /portfolio?category=motion
+            - link "Websites & Tech Websites & Tech" [ref=e100] [cursor=pointer]:
+              - /url: /portfolio?category=web
+              - generic [ref=e101]:
+                - img "Websites & Tech" [ref=e104]
+                - generic [ref=e105]: Websites & Tech
+          - button "let's build something great - Clique para acessar" [ref=e118] [cursor=pointer]:
+            - generic [ref=e119]: let's build something great
+      - region "Projetos em Destaque" [ref=e126]:
+        - generic [ref=e127]:
+          - heading "Projetos em Destaque" [level=2] [ref=e128]
+          - generic [ref=e129]:
+            - link [ref=e131] [cursor=pointer]:
+              - /url: /projects/mercado-pago-ai-video?from=home&originCard=mercado-pago-ai-video
+              - generic [ref=e132]:
+                - img "Logo de Mercado Pago / Mercado Livre" [ref=e140]
+                - generic [ref=e143]:
+                  - generic [ref=e144]:
+                    - generic [ref=e145]: branding
+                    - generic [aria-hidden] [ref=e146]: •
+                    - generic [ref=e147]: Mercado Pago / Mercado Livre • 2024
+                  - heading "Mercado Pago & Mercado Livre — Produção Audiovisual com Inteligência Artificial" [level=3] [ref=e148]
+            - link [ref=e155] [cursor=pointer]:
+              - /url: /projects/bidaya-parfums-scents-without-borders?from=home&originCard=bidaya-parfums-scents-without-borders
+              - generic [ref=e156]:
+                - img "Logo de BIDAYA Parfum" [ref=e164]
+                - generic [ref=e167]:
+                  - generic [ref=e168]:
+                    - generic [ref=e169]: branding
+                    - generic [aria-hidden] [ref=e170]: •
+                    - generic [ref=e171]: BIDAYA Parfum • 2026
+                  - heading "BIDAYA Parfums — Scents Without Borders" [level=3] [ref=e172]
+            - link [ref=e179] [cursor=pointer]:
+              - /url: /projects/dntro?from=home&originCard=dntro
+              - generic [ref=e180]:
+                - img "Logo de DNTRO Streetwear" [ref=e188]
+                - generic [ref=e191]:
+                  - generic [ref=e192]:
+                    - generic [ref=e193]: branding
+                    - generic [aria-hidden] [ref=e194]: •
+                    - generic [ref=e195]: DNTRO Streetwear • 2024
+                  - heading "DNTRO — Identidade Visual, Moda Streetwear & Comunicação Digital" [level=3] [ref=e196]
+            - link [ref=e203] [cursor=pointer]:
+              - /url: /projects/animale?from=home&originCard=animale
+              - generic [ref=e204]:
+                - img "Logo de ANIMALE" [ref=e212]
+                - generic [ref=e215]:
+                  - generic [ref=e216]:
+                    - generic [ref=e217]: branding
+                    - generic [aria-hidden] [ref=e218]: •
+                    - generic [ref=e219]: ANIMALE • 2024
+                  - heading "ANIMALE — Protótipos de Ativação & Moda Premium" [level=3] [ref=e220]
+            - generic [ref=e227]:
+              - heading "Like what you see?" [level=3] [ref=e229]
+              - button "view projects - Clique para acessar" [ref=e231] [cursor=pointer]:
+                - generic [ref=e232]: view projects
+      - generic [ref=e239]: Design que transformaintenção em percepção.
+      - region "marcas com as quais já trabalhei" [ref=e246]:
+        - generic [ref=e247]:
+          - heading "marcas com as quais já trabalhei" [level=2] [ref=e249]
+          - list "Logotipos das marcas parceiras" [ref=e250]:
+            - listitem [ref=e251]:
+              - img "Logo da marca Swift" [ref=e254]
+            - listitem [ref=e255]:
+              - img "Logo da marca Nestlé" [ref=e258]
+            - listitem [ref=e259]:
+              - img "Logo da marca Nivea" [ref=e262]
+            - listitem [ref=e263]:
+              - img "Logo da marca Ambev" [ref=e266]
+            - listitem [ref=e267]:
+              - img "Logo da marca Zé Delivery" [ref=e270]
+            - listitem [ref=e271]:
+              - img "Logo da marca Pernod Ricard" [ref=e274]
+            - listitem [ref=e275]:
+              - img "Logo da marca Algar Telecom" [ref=e278]
+            - listitem [ref=e279]:
+              - img "Logo da marca Mapfre" [ref=e282]
+            - listitem [ref=e283]:
+              - img "Logo da marca AON" [ref=e286]
+            - listitem [ref=e287]:
+              - img "Logo da marca O Boticário" [ref=e290]
+            - listitem [ref=e291]:
+              - img "Logo da marca Grupo Iguatemi" [ref=e294]
+            - listitem [ref=e295]:
+              - img "Logo da marca Unilever" [ref=e298]
+      - region "Contato" [ref=e299]:
+        - generic [ref=e301]:
+          - generic [ref=e302]:
+            - generic [ref=e303]:
+              - heading "contato" [level=2] [ref=e304]
+              - paragraph [ref=e305]: Tem uma pergunta ou quer trabalhar junto?
+            - list "Canais diretos de contato" [ref=e306]:
+              - listitem [ref=e307]:
+                - link "Ligar para +55 11 98396-6838" [ref=e308] [cursor=pointer]:
+                  - /url: tel:5511983966838
+                  - generic [ref=e312]: +55 11 98396-6838
+              - listitem [ref=e313]:
+                - link "Enviar email para danilo@portfoliodanilo.com" [ref=e314] [cursor=pointer]:
+                  - /url: mailto:danilo@portfoliodanilo.com
+                  - generic [ref=e319]: danilo@portfoliodanilo.com
+              - listitem [ref=e320]:
+                - link "Enviar email para dannovaisv@gmail.com" [ref=e321] [cursor=pointer]:
+                  - /url: mailto:dannovaisv@gmail.com
+                  - generic [ref=e326]: dannovaisv@gmail.com
+            - generic [ref=e327]:
+              - link "Instagram" [ref=e328] [cursor=pointer]:
+                - /url: https://instagram.com/danilo_novais
+              - link "Facebook" [ref=e333] [cursor=pointer]:
+                - /url: https://facebook.com/danilonovaisvilela
+              - link "LinkedIn" [ref=e337] [cursor=pointer]:
+                - /url: https://linkedin.com/in/danilonovais
+              - link "Twitter" [ref=e343] [cursor=pointer]:
+                - /url: https://twitter.com/danilo_novais
+              - link "Portfolio" [ref=e347] [cursor=pointer]:
+                - /url: /portfolio
+          - generic [ref=e355]:
+            - generic [ref=e356]:
+              - generic [ref=e357]:
+                - generic [ref=e358]:
+                  - text: Seu nome
+                  - generic [aria-hidden] [ref=e359]: "*"
+                - textbox "Seu nome" [ref=e360]:
+                  - /placeholder: João da Silva
+              - generic [ref=e361]:
+                - generic [ref=e362]:
+                  - text: Seu email
+                  - generic [aria-hidden] [ref=e363]: "*"
+                - textbox "Seu email" [ref=e364]:
+                  - /placeholder: joao@empresa.com
+              - generic [ref=e365]:
+                - generic [ref=e366]: Telefone
+                - textbox "Telefone" [ref=e367]:
+                  - /placeholder: (11) 99999-9999
+              - generic [ref=e368]:
+                - generic [ref=e369]:
+                  - text: Sua mensagem
+                  - generic [aria-hidden] [ref=e370]: "*"
+                - textbox "Sua mensagem" [ref=e371]:
+                  - /placeholder: Conte-me sobre seu projeto...
+            - generic [ref=e372]: Verificação de segurança carregada sob demanda para priorizar performance.
+            - button "Enviar Mensagem" [ref=e375]
+      - generic "Rodapé do site" [ref=e378]:
+        - generic [ref=e379]:
+          - paragraph [ref=e381]: © 2026 Danilo Novais Vilela — todos os direitos reservados
+          - navigation "Navegação do rodapé" [ref=e382]:
+            - link "home" [ref=e383] [cursor=pointer]:
+              - /url: /
+            - link "sobre" [ref=e384] [cursor=pointer]:
+              - /url: /sobre
+            - link "portfólio" [ref=e385] [cursor=pointer]:
+              - /url: /portfolio
+            - link "contato" [ref=e386] [cursor=pointer]:
+              - /url: /contato
+            - link "privacidade" [ref=e387] [cursor=pointer]:
+              - /url: /privacidade
+          - navigation "Redes sociais" [ref=e388]:
+            - link "Instagram" [ref=e389] [cursor=pointer]:
+              - /url: https://instagram.com/danilo_novais
+            - link "LinkedIn" [ref=e394] [cursor=pointer]:
+              - /url: https://linkedin.com/in/danilonovais
+            - link "Twitter" [ref=e400] [cursor=pointer]:
+              - /url: https://twitter.com/danilo_novais
+  - alert [ref=e404]

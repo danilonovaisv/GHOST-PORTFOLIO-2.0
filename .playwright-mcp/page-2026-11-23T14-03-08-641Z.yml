@@ -1,0 +1,21 @@
+- generic [active] [ref=f5e1]:
+  - link "Pular para o conteúdo" [ref=f5e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f5e3]:
+    - generic [ref=f5e4]:
+      - banner:
+        - generic [ref=f5e10]:
+          - link "Ir para Home" [ref=f5e11] [cursor=pointer]:
+            - /url: /
+            - img "Danilo" [ref=f5e12]
+          - navigation "Navegação principal" [ref=f5e13]:
+            - link "home" [ref=f5e14] [cursor=pointer]:
+              - /url: /
+            - link "sobre" [ref=f5e16] [cursor=pointer]:
+              - /url: /sobre
+            - link "portfólio" [ref=f5e18] [cursor=pointer]:
+              - /url: /portfolio
+            - link "contato" [ref=f5e21] [cursor=pointer]:
+              - /url: /#contact
+    - generic "Carregando projeto" [ref=f5e27]
+  - alert [ref=f5e30]

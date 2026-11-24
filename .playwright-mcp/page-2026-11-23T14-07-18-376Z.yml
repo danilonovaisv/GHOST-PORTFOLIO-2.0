@@ -1,0 +1,217 @@
+- generic [active] [ref=f20e1]:
+  - link "Pular para o conteúdo" [ref=f20e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f20e3]:
+    - banner [ref=f20e4]:
+      - generic [ref=f20e6]:
+        - link [ref=f20e8] [cursor=pointer]:
+          - /url: /
+          - img "Danilo Novais — Head de Criação & Diretor de Criação Sênior" [ref=f20e9]
+        - button "Abrir menu" [ref=f20e11] [cursor=pointer]:
+          - generic [ref=f20e13]: Menu
+    - main [ref=f20e24]:
+      - region "Portfolio Hero Section" [ref=f20e25]:
+        - generic [ref=f20e28]:
+          - heading "[BRAND AWARENESS] Você não vê o design. Mas ele vê você." [level=1] [ref=f20e29]
+          - generic [ref=f20e32]:
+            - generic [aria-hidden] [ref=f20e33]: "[BRAND AWARENESS]"
+            - generic [aria-hidden] [ref=f20e34]:
+              - generic [ref=f20e35]: Você não vê
+              - generic [ref=f20e36]: o design.
+            - paragraph [ref=f20e37]: Mas ele vê você.
+          - generic [aria-hidden]:
+            - generic:
+              - generic:
+                - generic:
+                  - generic [aria-hidden]: "[BRAND AWARENESS]"
+                  - generic [aria-hidden]:
+                    - generic: Você não vê
+                    - generic: o design.
+                  - paragraph: Mas ele vê você.
+        - button "step inside - Clique para acessar" [ref=f20e40] [cursor=pointer]:
+          - generic [ref=f20e41]: step inside
+        - generic [ref=f20e48]: Decorative animation of a floating spectral ghost with glowing particles following your cursor.
+      - region "Video manifesto" [ref=f20e49]:
+        - heading "Video manifesto" [level=2] [ref=f20e50]
+        - generic [ref=f20e51]:
+          - generic "Vídeo showreel demonstrando projetos de design gráfico" [ref=f20e52]
+          - button "Ativar som do vídeo" [ref=f20e53]
+          - link "Ver case study de vídeo e inteligência artificial" [ref=f20e57] [cursor=pointer]:
+            - /url: /projects/ai-video
+            - generic [ref=f20e58]: Explorar Case de Vídeo
+      - region "portfólio showcase" [ref=f20e62]:
+        - generic [ref=f20e63]:
+          - heading "portfólio showcase" [level=2] [ref=f20e65]
+          - generic [ref=f20e66]:
+            - link "Brand & Campaigns" [ref=f20e68] [cursor=pointer]:
+              - /url: /portfolio?category=branding
+              - generic [ref=f20e71]:
+                - generic [ref=f20e72]: Brand
+                - generic [ref=f20e73]: "& Campaigns"
+            - link "Videos & Motions" [ref=f20e79] [cursor=pointer]:
+              - /url: /portfolio?category=motion
+              - generic [ref=f20e82]:
+                - generic [ref=f20e83]: Videos
+                - generic [ref=f20e84]: "& Motions"
+            - link "Websites & Tech" [ref=f20e90] [cursor=pointer]:
+              - /url: /portfolio?category=web
+              - generic [ref=f20e93]:
+                - generic [ref=f20e94]: Websites
+                - generic [ref=f20e95]: "& Tech"
+          - button "let's build something great - Clique para acessar" [ref=f20e102] [cursor=pointer]:
+            - generic [ref=f20e103]: let's build something great
+      - region "Projetos em Destaque" [ref=f20e110]:
+        - generic [ref=f20e111]:
+          - heading "Projetos em Destaque" [level=2] [ref=f20e112]
+          - generic [ref=f20e113]:
+            - link [ref=f20e115] [cursor=pointer]:
+              - /url: /projects/bidaya-parfums-scents-without-borders?from=home&originCard=bidaya-parfums-scents-without-borders
+              - generic [ref=f20e116]:
+                - img "Logo de BIDAYA Parfum" [ref=f20e124]
+                - generic [ref=f20e127]:
+                  - generic [ref=f20e128]:
+                    - generic [ref=f20e129]: branding
+                    - generic [aria-hidden] [ref=f20e130]: •
+                    - generic [ref=f20e131]: BIDAYA Parfum • 2026
+                  - heading "BIDAYA Parfums — Scents Without Borders" [level=3] [ref=f20e132]
+            - link [ref=f20e139] [cursor=pointer]:
+              - /url: /projects/nestle-nutrition-health-abrafarma-future-trends-2026?from=home&originCard=nestle-nutrition-health-abrafarma-future-trends-2026
+              - generic [ref=f20e140]:
+                - img "Logo de Nestlé Health Science" [ref=f20e148]
+                - generic [ref=f20e151]:
+                  - generic [ref=f20e152]:
+                    - generic [ref=f20e153]: branding
+                    - generic [aria-hidden] [ref=f20e154]: •
+                    - generic [ref=f20e155]: Nestlé Health Science • 2026
+                  - heading "Nestlé Nutrition & Health × Abrafarma Trends 2026" [level=3] [ref=f20e156]
+            - link [ref=f20e163] [cursor=pointer]:
+              - /url: /projects/animale?from=home&originCard=animale
+              - generic [ref=f20e164]:
+                - img "Logo de ANIMALE" [ref=f20e172]
+                - generic [ref=f20e175]:
+                  - generic [ref=f20e176]:
+                    - generic [ref=f20e177]: branding
+                    - generic [aria-hidden] [ref=f20e178]: •
+                    - generic [ref=f20e179]: ANIMALE • 2024
+                  - heading "ANIMALE — Protótipos de Ativação & Moda Premium" [level=3] [ref=f20e180]
+            - link [ref=f20e187] [cursor=pointer]:
+              - /url: /projects/topz-cartoon-network-linha-infantil-packaging?from=home&originCard=topz-cartoon-network-linha-infantil-packaging
+              - generic [ref=f20e188]:
+                - img "Logo de TOPZ Baby / Cremer" [ref=f20e196]
+                - generic [ref=f20e199]:
+                  - generic [ref=f20e200]:
+                    - generic [ref=f20e201]: branding
+                    - generic [aria-hidden] [ref=f20e202]: •
+                    - generic [ref=f20e203]: TOPZ Baby / Cremer • 2024
+                  - heading "TOPZ × Cartoon Network — Linha Infantil & Packaging" [level=3] [ref=f20e204]
+            - generic [ref=f20e211]:
+              - heading "Like what you see?" [level=3] [ref=f20e213]
+              - button "view projects - Clique para acessar" [ref=f20e215] [cursor=pointer]:
+                - generic [ref=f20e216]: view projects
+      - generic [ref=f20e223]: Design que transformaintenção em percepção.
+      - region "marcas com as quais já trabalhei" [ref=f20e230]:
+        - generic [ref=f20e231]:
+          - heading "marcas com as quais já trabalhei" [level=2] [ref=f20e233]
+          - list "Logotipos das marcas parceiras" [ref=f20e234]:
+            - listitem [ref=f20e235]:
+              - img "Logo da marca Swift" [ref=f20e238]
+            - listitem [ref=f20e239]:
+              - img "Logo da marca Nestlé" [ref=f20e242]
+            - listitem [ref=f20e243]:
+              - img "Logo da marca Nivea" [ref=f20e246]
+            - listitem [ref=f20e247]:
+              - img "Logo da marca Ambev" [ref=f20e250]
+            - listitem [ref=f20e251]:
+              - img "Logo da marca Zé Delivery" [ref=f20e254]
+            - listitem [ref=f20e255]:
+              - img "Logo da marca Pernod Ricard" [ref=f20e258]
+            - listitem [ref=f20e259]:
+              - img "Logo da marca Algar Telecom" [ref=f20e262]
+            - listitem [ref=f20e263]:
+              - img "Logo da marca Mapfre" [ref=f20e266]
+            - listitem [ref=f20e267]:
+              - img "Logo da marca AON" [ref=f20e270]
+            - listitem [ref=f20e271]:
+              - img "Logo da marca O Boticário" [ref=f20e274]
+            - listitem [ref=f20e275]:
+              - img "Logo da marca Grupo Iguatemi" [ref=f20e278]
+            - listitem [ref=f20e279]:
+              - img "Logo da marca Unilever" [ref=f20e282]
+      - region "Contato" [ref=f20e283]:
+        - generic [ref=f20e284]:
+          - generic [ref=f20e285]:
+            - heading "contato" [level=2] [ref=f20e286]
+            - paragraph [ref=f20e287]: Tem uma pergunta ou quer trabalhar junto?
+          - generic [ref=f20e288]:
+            - list "Canais diretos de contato" [ref=f20e290]:
+              - listitem [ref=f20e291]:
+                - link "Ligar para +55 11 98396-6838" [ref=f20e292] [cursor=pointer]:
+                  - /url: tel:5511983966838
+                  - generic [ref=f20e296]: +55 11 98396-6838
+              - listitem [ref=f20e297]:
+                - link "Enviar email para danilo@portfoliodanilo.com" [ref=f20e298] [cursor=pointer]:
+                  - /url: mailto:danilo@portfoliodanilo.com
+                  - generic [ref=f20e303]: danilo@portfoliodanilo.com
+              - listitem [ref=f20e304]:
+                - link "Enviar email para dannovaisv@gmail.com" [ref=f20e305] [cursor=pointer]:
+                  - /url: mailto:dannovaisv@gmail.com
+                  - generic [ref=f20e310]: dannovaisv@gmail.com
+            - generic [ref=f20e311]:
+              - link "Instagram" [ref=f20e312] [cursor=pointer]:
+                - /url: https://instagram.com/danilo_novais
+              - link "Facebook" [ref=f20e317] [cursor=pointer]:
+                - /url: https://facebook.com/danilonovaisvilela
+              - link "LinkedIn" [ref=f20e321] [cursor=pointer]:
+                - /url: https://linkedin.com/in/danilonovais
+              - link "Twitter" [ref=f20e327] [cursor=pointer]:
+                - /url: https://twitter.com/danilo_novais
+              - link "Portfolio" [ref=f20e331] [cursor=pointer]:
+                - /url: /portfolio
+            - generic [ref=f20e339]:
+              - generic [ref=f20e340]:
+                - generic [ref=f20e341]:
+                  - generic [ref=f20e342]:
+                    - text: Seu nome
+                    - generic [aria-hidden] [ref=f20e343]: "*"
+                  - textbox "Seu nome" [ref=f20e344]:
+                    - /placeholder: João da Silva
+                - generic [ref=f20e345]:
+                  - generic [ref=f20e346]:
+                    - text: Seu email
+                    - generic [aria-hidden] [ref=f20e347]: "*"
+                  - textbox "Seu email" [ref=f20e348]:
+                    - /placeholder: joao@empresa.com
+                - generic [ref=f20e349]:
+                  - generic [ref=f20e350]: Telefone
+                  - textbox "Telefone" [ref=f20e351]:
+                    - /placeholder: (11) 99999-9999
+                - generic [ref=f20e352]:
+                  - generic [ref=f20e353]:
+                    - text: Sua mensagem
+                    - generic [aria-hidden] [ref=f20e354]: "*"
+                  - textbox "Sua mensagem" [ref=f20e355]:
+                    - /placeholder: Conte-me sobre seu projeto...
+              - generic [ref=f20e356]: Verificação de segurança carregada sob demanda para priorizar performance.
+              - button "Enviar Mensagem" [ref=f20e359]
+      - generic "Rodapé do site" [ref=f20e362]:
+        - generic [ref=f20e363]:
+          - paragraph [ref=f20e365]: © 2026 Danilo Novais Vilela — todos os direitos reservados
+          - navigation "Navegação do rodapé" [ref=f20e366]:
+            - link "home" [ref=f20e367] [cursor=pointer]:
+              - /url: /
+            - link "sobre" [ref=f20e368] [cursor=pointer]:
+              - /url: /sobre
+            - link "portfólio" [ref=f20e369] [cursor=pointer]:
+              - /url: /portfolio
+            - link "contato" [ref=f20e370] [cursor=pointer]:
+              - /url: /contato
+            - link "privacidade" [ref=f20e371] [cursor=pointer]:
+              - /url: /privacidade
+          - navigation "Redes sociais" [ref=f20e372]:
+            - link "Instagram" [ref=f20e373] [cursor=pointer]:
+              - /url: https://instagram.com/danilo_novais
+            - link "LinkedIn" [ref=f20e378] [cursor=pointer]:
+              - /url: https://linkedin.com/in/danilonovais
+            - link "Twitter" [ref=f20e384] [cursor=pointer]:
+              - /url: https://twitter.com/danilo_novais
+  - alert [ref=f20e388]
