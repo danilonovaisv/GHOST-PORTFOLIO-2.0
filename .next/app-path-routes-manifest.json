@@ -1,0 +1,21 @@
+{
+  "/_not-found/page": "/_not-found",
+  "/_global-error/page": "/_global-error",
+  "/api/contact/route": "/api/contact",
+  "/api/site-assets/route": "/api/site-assets",
+  "/(website)/page": "/",
+  "/(website)/contato/page": "/contato",
+  "/(website)/portfolio/page": "/portfolio",
+  "/(website)/sobre/page": "/sobre",
+  "/(website)/privacidade/page": "/privacidade",
+  "/(website)/projects/[slug]/page": "/projects/[slug]",
+  "/admin/copy-agent/page": "/admin/copy-agent",
+  "/admin/landing-pages/page": "/admin/landing-pages",
+  "/admin/login/page": "/admin/login",
+  "/admin/midia/page": "/admin/midia",
+  "/admin/page": "/admin",
+  "/admin/scene-generator/page": "/admin/scene-generator",
+  "/admin/settings/page": "/admin/settings",
+  "/admin/tags/page": "/admin/tags",
+  "/admin/trabalhos/page": "/admin/trabalhos"
+}

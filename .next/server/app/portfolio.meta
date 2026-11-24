@@ -1,0 +1,39 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(website)/layout,_N_T_/(website)/portfolio/layout,_N_T_/(website)/portfolio/page,_N_T_/portfolio"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/!KHdlYnNpdGUp/portfolio/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 96,
+            "slots": {
+              "children": {
+                "hints": 160,
+                "slots": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/2b54a0e634a0950caba3e63e7c555921c3d70171b3524691d0e7387d0501bd07/$/portfolio",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/(website)/portfolio/page"
+    },
+    "isFallback": false
+  }
+}

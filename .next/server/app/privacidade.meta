@@ -1,0 +1,39 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(website)/layout,_N_T_/(website)/privacidade/layout,_N_T_/(website)/privacidade/page,_N_T_/privacidade"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/!KHdlYnNpdGUp/privacidade/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 96,
+            "slots": {
+              "children": {
+                "hints": 160,
+                "slots": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/9c5a696f2d5389f5e63328ce4a2e68ece49907db7aa847b80565b083bc694efc/$/privacidade",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/(website)/privacidade/page"
+    },
+    "isFallback": false
+  }
+}

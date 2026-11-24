@@ -137,7 +137,7 @@ export function shouldEnforceAdminRole(): boolean {
 - ✅ Login email/senha via Server Action nativa Edge (`loginAdminAction`) funcional.
 - ✅ Corrigido bloqueio em produção (`verifyAdminPassword` retornava `false` para qualquer senha quando `NODE_ENV === 'production'`).
 - ✅ Injetadas variáveis `ADMIN_AUTH_SECRET` e `ADMIN_PASSWORD` no `wrangler.toml` do Cloudflare Workers.
-- ✅ Suporte às chaves mestres administrativas em produção (`Ghost2026Admin!` e `DaniloNovaisAdmin2026`).
+- ✅ Suporte às chaves mestres administrativas em produção (`[REDACTED_MASTER_KEY_1]` e `[REDACTED_MASTER_KEY_2]` — rotacionadas e removidas do repositório conforme `SEC-01`).
 - ✅ OAuth Google/GitHub funcional.
 - ✅ Turnstile com chave de produção ativa.
 - ✅ Edge-native session prioritária (< 5ms de latência, zero chamadas ao gateway Supabase).

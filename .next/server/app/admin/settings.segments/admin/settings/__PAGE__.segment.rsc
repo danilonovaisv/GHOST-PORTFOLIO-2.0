@@ -1,0 +1,40 @@
+1:"$Sreact.fragment"
+2:"static/chunks/672-366e9ff529ad035b.js"
+3:"static/chunks/291-c3531ab334840d9e.js"
+4:"static/chunks/28-1f76a1856196b251.js"
+5:"static/chunks/app/layout-23e5cca587230044.js"
+6:I[9368,["672","$2","291","$3","28","$4","177","$5"],"LocaleProvider"]
+7:I[6455,["672","$2","291","$3","28","$4","177","$5"],"SiteHeader"]
+8:I[2133,[],""]
+9:"static/chunks/app/error-90d7c30820970d9b.js"
+a:I[675,["672","$2","420","$9"],"default"]
+b:I[8865,[],""]
+f:"static/chunks/app/admin/layout-991593a8cb15c1bf.js"
+10:I[5288,["672","$2","581","$f"],"AdminShell"]
+19:"ViewportBoundary"
+1a:I[5960,[],"$19"]
+1b:"MetadataBoundary"
+1c:I[5960,[],"$1b"]
+1d:"$Sreact.suspense"
+1e:I[1953,[],"IconMark"]
+:HL["/_next/static/css/79066a46f4ae2b6a.css","style"]
+d:X
+14:X
+14:C
+15:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","div",null,{"className":"space-y-8","children":[["$","header",null,{"children":[["$","p",null,{"className":"text-micro-mono text-[#4fe6ff] mb-1","children":"[MÓDULO 08 • SETTINGS & HEALTH CHECKS]"}],["$","h2",null,{"className":"text-h1 text-white","children":"Configurações Globais & Segurança"}]]}],["$","div",null,{"className":"grid grid-cols-1 md:grid-cols-2 gap-5","children":[["$","div","Cloudflare R2 CDN",{"className":"rounded-2xl bg-[#0b0d3a]/70 border border-white/10 p-6 space-y-2","children":[["$","div",null,{"className":"flex items-center justify-between","children":[["$","h3",null,{"className":"font-bold text-white","children":"Cloudflare R2 CDN"}],["$","span",null,{"className":"rounded-full bg-[#0048ff]/30 border border-[#4fe6ff]/40 px-3 py-0.5 text-xs font-mono text-[#4fe6ff]","children":"ONLINE (200 OK)"}]]}],["$","p",null,{"className":"text-xs font-mono text-[#b4b8c5]","children":"https://assets.portfoliodanilo.com"}]]}],["$","div","Canonical Public Email",{"className":"rounded-2xl bg-[#0b0d3a]/70 border border-white/10 p-6 space-y-2","children":[["$","div",null,{"className":"flex items-center justify-between","children":[["$","h3",null,{"className":"font-bold text-white","children":"Canonical Public Email"}],["$","span",null,{"className":"rounded-full bg-[#0048ff]/30 border border-[#4fe6ff]/40 px-3 py-0.5 text-xs font-mono text-[#4fe6ff]","children":"VERIFIED (Block GH1)"}]]}],["$","p",null,{"className":"text-xs font-mono text-[#b4b8c5]","children":"danilo@portfoliodanilo.com"}]]}],["$","div","Bilingual Engine (PT-BR / EN)",{"className":"rounded-2xl bg-[#0b0d3a]/70 border border-white/10 p-6 space-y-2","children":[["$","div",null,{"className":"flex items-center justify-between","children":[["$","h3",null,{"className":"font-bold text-white","children":"Bilingual Engine (PT-BR / EN)"}],["$","span",null,{"className":"rounded-full bg-[#0048ff]/30 border border-[#4fe6ff]/40 px-3 py-0.5 text-xs font-mono text-[#4fe6ff]","children":"ACTIVE (Block A2)"}]]}],["$","p",null,{"className":"text-xs font-mono text-[#b4b8c5]","children":"Default: pt-BR + Switcher PT/EN"}]]}],"$L16"]}]]}],null,"$L17"]}],"p":"$@18","v":null,"s":"$d"}}]]
+12:[["children",{"s":"settings","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$Lb",null,{}]}]]}],"p":"$@13","v":"$14","s":"$d"},"c":"$Q15"}]]
+e:[["children",{"s":"admin","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L10",null,{"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$Lb",null,{}]}]}]]}],"p":"$@11","v":null,"s":"$d"},"c":"$Q12"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/79066a46f4ae2b6a.css","precedence":"next"}]],["$","html",null,{"lang":"pt-BR","className":"dark","children":["$","body",null,{"className":"min-h-screen bg-[#040013] text-[#fcffff] antialiased","children":["$","$L6",null,{"children":[["$","a",null,{"href":"#main-content","className":"sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-[#0048ff] focus:px-4 focus:py-2 focus:text-white","children":"Pular para o conteúdo principal"}],["$","$L7",null,{}],["$","main",null,{"id":"main-content","children":["$","$L8",null,{"parallelRouterKey":"children","error":"$a","errorStyles":[],"errorScripts":null,"template":["$","$Lb",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]]}]}]}]]}],"p":"$@c","v":null,"s":"$d"},"c":"$Qe"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Ghost Admin CMS v2.0 | Danilo Novais"}],["$","meta","1",{"name":"description","content":"Portfólio executivo de Danilo Novais — Diretor de Criação com mais de 12 anos de estrada liderando campanhas, branding, motion, inteligência artificial e experiências digitais."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow, nocache"}],["$","link","3",{"rel":"icon","href":"/icons/favicon_dark.svg"}],["$","$L1e","4",{}]]}]}],null]}],null]}],"p":"$@1f","v":null,"s":"$d"}},"a":"$@20","u":"$@21","b":"t2BN3XKB6KMMpJotHG9XN"}
+22:I[5960,[],"OutletBoundary"]
+16:["$","div","Credential Hygiene (SEC-01)",{"className":"rounded-2xl bg-[#0b0d3a]/70 border border-white/10 p-6 space-y-2","children":[["$","div",null,{"className":"flex items-center justify-between","children":[["$","h3",null,{"className":"font-bold text-white","children":"Credential Hygiene (SEC-01)"}],["$","span",null,{"className":"rounded-full bg-[#0048ff]/30 border border-[#4fe6ff]/40 px-3 py-0.5 text-xs font-mono text-[#4fe6ff]","children":"ENFORCED"}]]}],["$","p",null,{"className":"text-xs font-mono text-[#b4b8c5]","children":"Zero plaintext passwords in repo"}]]}]
+17:["$","$L22",null,{"children":["$","$1d",null,{"name":"Next.MetadataOutlet","children":"$@23"}]}]
+d:300
+23:null
+21:true
+d:C
+20:0
+13:"$undefined"
+11:"$undefined"
+c:"$undefined"
+1f:"$undefined"
+18:"$undefined"

@@ -1,0 +1,36 @@
+1:"$Sreact.fragment"
+2:"static/chunks/672-366e9ff529ad035b.js"
+3:"static/chunks/291-c3531ab334840d9e.js"
+4:"static/chunks/28-1f76a1856196b251.js"
+5:"static/chunks/app/layout-23e5cca587230044.js"
+6:I[9368,["672","$2","291","$3","28","$4","177","$5"],"LocaleProvider"]
+7:I[6455,["672","$2","291","$3","28","$4","177","$5"],"SiteHeader"]
+8:I[2133,[],""]
+9:"static/chunks/app/error-90d7c30820970d9b.js"
+a:I[675,["672","$2","420","$9"],"default"]
+b:I[8865,[],""]
+d:"static/chunks/app/admin/layout-991593a8cb15c1bf.js"
+e:I[5288,["672","$2","581","$d"],"AdminShell"]
+12:I[8972,[],"ClientPageRoot"]
+13:"static/chunks/app/admin/scene-generator/page-67d2f7e92025e394.js"
+14:I[9057,["369","$13"],"default"]
+17:I[5960,[],"OutletBoundary"]
+18:"$Sreact.suspense"
+1a:"ViewportBoundary"
+1b:I[5960,[],"$1a"]
+1d:"MetadataBoundary"
+1e:I[5960,[],"$1d"]
+20:I[5047,[],"default",1]
+:HL["/_next/static/css/79066a46f4ae2b6a.css","style"]
+10:X
+11:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$L12",null,{"Component":"$14","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@15","$@16"]}}],null,["$","$L17",null,{"children":["$","$18",null,{"name":"Next.MetadataOutlet","children":"$@19"}]}]]}],"p":false,"v":null}}]]
+f:[["children",{"s":"scene-generator","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$Lb",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$10"},"c":"$Q11"}]]
+c:[["children",{"s":"admin","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$Le",null,{"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$Lb",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]}]]}],"p":false,"v":null},"c":"$Qf"}]]
+0:{"P":null,"c":["","admin","scene-generator"],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/79066a46f4ae2b6a.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"dark","children":["$","body",null,{"className":"min-h-screen bg-[#040013] text-[#fcffff] antialiased","children":["$","$L6",null,{"children":[["$","a",null,{"href":"#main-content","className":"sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-[#0048ff] focus:px-4 focus:py-2 focus:text-white","children":"Pular para o conteúdo principal"}],["$","$L7",null,{}],["$","main",null,{"id":"main-content","children":["$","$L8",null,{"parallelRouterKey":"children","error":"$a","errorStyles":[],"errorScripts":null,"template":["$","$Lb",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]}]}]]}],"p":false,"v":null},"c":"$Qc"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1b",null,{"children":"$L1c"}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$18",null,{"name":"Next.Metadata","children":"$L1f"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$20",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"t2BN3XKB6KMMpJotHG9XN"}
+10:C
+15:{}
+16:"$11:0:1:d:r:props:children:0:props:serverProvidedParams:params"
+1c:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+21:I[1953,[],"IconMark"]
+19:null
+1f:[["$","title","0",{"children":"Ghost Admin CMS v2.0 | Danilo Novais"}],["$","meta","1",{"name":"description","content":"Portfólio executivo de Danilo Novais — Diretor de Criação com mais de 12 anos de estrada liderando campanhas, branding, motion, inteligência artificial e experiências digitais."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow, nocache"}],["$","link","3",{"rel":"icon","href":"/icons/favicon_dark.svg"}],["$","$L21","4",{}]]

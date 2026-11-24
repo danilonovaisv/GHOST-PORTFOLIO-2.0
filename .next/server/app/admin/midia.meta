@@ -1,0 +1,39 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/admin/layout,_N_T_/admin/midia/layout,_N_T_/admin/midia/page,_N_T_/admin/midia"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/admin/midia/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 96,
+            "slots": {
+              "children": {
+                "hints": 160,
+                "slots": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/cf0f88bced8fc3d347150b1bc7fc64e1685d353f78f8c2117408cbed3a91edad/$/admin/midia",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/admin/midia/page"
+    },
+    "isFallback": false
+  }
+}

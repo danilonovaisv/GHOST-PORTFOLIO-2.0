@@ -1,8 +1,8 @@
 # PHASE 09 REVIEW & HUMAN CONFIRMATION DOSSIER — GHOST PORTFOLIO 2.0
 
 **Mission:** 09 — Architecture Reconciliation  
-**PREVC State:** `HUMAN_CONFIRMATION` (Gate 09 — Architecture & Blueprint Approval)  
-**Production Safety Check:** Live `https://portfoliodanilo.com` and `PORTFOLIO-DANILO-FINAL` remain **100% untouched**. Zero runtime code (`package.json`, `src/**`) was created during this mission.
+**PREVC State:** `APPROVED_FOR_IMPLEMENTATION` (Gate 09 Approved & Reconciled with `docs/discovery/10-DISCOVERY-SIGNOFF.md` on 2026-11-24)  
+**Production Safety Check:** Live `https://portfoliodanilo.com` and `PORTFOLIO-DANILO-FINAL` remain **100% untouched**.
 
 ---
 
@@ -47,17 +47,17 @@
 
 ---
 
-## 4. Explicit Human Confirmation Checklist (Blocking Gate 09)
+## 4. Explicit Human Confirmation Checklist (Gate 09 — APPROVED & RECONCILED WITH DISCOVERY SIGNOFF)
 
-Please review and confirm (or override) each architectural decision before authorizing **Stage 0 & Stage 1** implementation:
+Approved by Owner Danilo Novais on **2026-11-24** (reconciled with [`docs/discovery/10-DISCOVERY-SIGNOFF.md`](../discovery/10-DISCOVERY-SIGNOFF.md)):
 
-- [ ] **1. Hosting (`ADR-09-01`):** Approve **Vercel** as primary hosting target for `GHOST-PORTFOLIO-2.0` (or explicitly select **Cloudflare Workers**)?
-- [ ] **2. Database (`ADR-09-02`):** Approve **Local Validated Snapshots (`src/lib/data/snapshots/`)** synced from read-only Supabase/D1 for Phase 1, retiring **Cloudflare D1** and deferring **`ghost_v2` Postgres schema** to Phase 2?
-- [ ] **3. Media CDN (`ADR-09-03`):** Approve **Cloudflare R2 (`https://assets.portfoliodanilo.com`)** in read-only mode as primary media origin + self-hosted WOFF2 fonts/SVGs in `public/`?
-- [ ] **4. Routes & Contact (`ADR-09-04`):** Approve adding **`/privacidade`** (10 public routes total), keeping `308` legacy redirects, retiring `/qr-scanner`, and replacing `formsubmit.co` with a **Next.js 16 Server Action** (Resend / webhook)?
-- [ ] **5. Admin Isolation (`ADR-09-05`):** Approve **100% exclusion of `/admin`** from Phase 1 public runtime (`ADR-002`)?
-- [ ] **6. Auth & Credential Rotation (`ADR-09-06`):** Confirm immediate rotation of exposed passwords in legacy `auth-login.md:140` and approve **zero public auth middleware in Phase 1**?
-- [ ] **7. Caching (`ADR-09-07`):** Approve `generateStaticParams()` + Next.js 16 `'use cache'` / `cacheTag` / `cacheLife` + `/api/revalidate`?
-- [ ] **8. Motion & WebGL (`ADR-09-08`):** Approve WebGL at `--z-layer-3d: 15` (strictly below `--z-layer-content: 20`), `<WebGLBoundary />` CSS fallbacks, `GHOST_EASE` reveals, and critically-damped non-bouncy springs for UI gestures only?
-- [ ] **9. Case Migration (`ADR-09-09`):** Approve retiring `PortfolioModal` in favor of unified `<CaseBlockRenderer />` (`/projetos/[slug]` Flagship 8-stage / Showcase 5-stage)?
-- [ ] **10. Staged Cutover & Facts (`ADR-09-10` & `FACT-01`):** Approve 2-gate staged deployment (`Staging -> Gate 14-B -> DNS cutover`) and confirm canonical career tenure (**10 anos** vs. **12+ anos**)?
+- [x] **1. Hosting (`ADR-09-01`):** Approved portable Next.js 16 App Router architecture compatible with **Vercel** staging/production and Cloudflare R2 CDN.
+- [x] **2. Database (`ADR-09-02`):** Approved **Local Validated Snapshots (`src/lib/data/snapshots/`)** synced from read-only Supabase/D1 for fast zero-latency public rendering + Supabase/D1 Admin sync.
+- [x] **3. Media CDN (`ADR-09-03`):** Approved **Cloudflare R2 (`https://assets.portfoliodanilo.com`)** as primary media origin + self-hosted fonts/SVGs in `public/`.
+- [x] **4. Routes & Contact (`ADR-09-04`):** Approved lean public navigation (`/`, `/sobre`, `/portfolio`, `/projects/[slug]` + `/projetos/[slug]` alias, `/contato`, `/privacidade` — no standalone `/lab` menu route per Discovery Block I1), dark Ghost (`#040013`) contact section, canonical email `danilo@portfoliodanilo.com`, fast WhatsApp CTA, and CV download in Footer + `/sobre`.
+- [x] **5. Admin Specification (`ADR-09-05`):** Approved adherence to the 10-module `/admin` architecture in `.context/OLD-DOCS-PORTFOLIO-PAGES/04-ADMIN/` (Discovery Block I2), decoupled from public page bundles.
+- [x] **6. Auth & Credential Rotation (`ADR-09-06`):** Plaintext passwords scrubbed from `auth-login.md:140` (`SEC-01`) and zero public auth middleware enforced on public routes.
+- [x] **7. Caching (`ADR-09-07`):** Approved `generateStaticParams()` + Next.js 16 caching + `/api/revalidate`.
+- [x] **8. Motion & WebGL (`ADR-09-08`):** Approved Hero 3D Ghost centered over *"Você não vê o design."* with cursor/touch occlusion-reveal (Discovery Block B1), scroll-reactive 3D Ghost/glow on `/sobre` between `about-origin` and `o-que-eu-faco`, `<WebGLBoundary />` fallbacks, and `GHOST_EASE`.
+- [x] **9. Case Migration (`ADR-09-09`):** Approved guided editorial case structure (*Desafio → Papel & Direção → Criação/Execução → Entrega*), disabling simultaneous multi-video autoplay, and adding "Próximo Case / Projetos Relacionados".
+- [x] **10. Staged Cutover & Facts (`ADR-09-10` & `FACT-01`):** Approved 2-gate staged deployment and confirmed canonical career tenure: **`"mais de 12 anos de estrada"` (`12+ anos`)**.

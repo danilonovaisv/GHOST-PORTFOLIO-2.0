@@ -1,0 +1,1 @@
+globalThis.__RSC_MANIFEST=(globalThis.__RSC_MANIFEST||{});globalThis.__RSC_MANIFEST["/api/site-assets/route"]={"moduleLoading":{"prefix":"/_next/"},"ssrModuleMapping":{},"edgeSSRModuleMapping":{},"clientModules":{},"entryCSSFiles":{"/Users/danilonovais/GHOST-PORTFOLIO-2.0/src/app/api/site-assets/route":[]},"rscModuleMapping":{},"edgeRscModuleMapping":{}};
