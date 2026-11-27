@@ -43,3 +43,23 @@ This repository uses a unified, IDE-agnostic intelligence architecture. Do not d
 4. **Never report a Quality Gate (`QG-01`–`QG-15`) as `PASS` without command execution evidence.**
 5. **Respect Human Approval Gates (`REVIEW_REQUIRED` and `HUMAN_CONFIRMATION`).**
 
+---
+
+## 3. Context Navigation Protocol (Graphify + Mother Brain)
+
+Para compreensão arquitetural, fluxos de dados, decisões e implementação, obedeça rigorosamente à hierarquia:
+
+1. **Camada 1 — Graphify (Estrutura e Relacionamentos):**
+   - Consulte o grafo local (`graphify-out/`) antes de leitura massiva de código: `graphify query "<pergunta>"`.
+   - Inspecione conexões e dependências com `graphify path "<A>" "<B>"` e impacto com `graphify affected "<Simbolo>"`.
+   - Consulte `graphify-out/GRAPH_REPORT.md` e `graphify-out/graph.html` para visão macro da topologia.
+   - *Guardrail Inviolável:* Nunca use o Graphify como substituto do código-fonte real.
+
+2. **Camada 2 — Mother Brain (Decisões, Contexto e Memória Canônica):**
+   - Consulte o vault canônico em `/Users/danilonovais/OBSIDIAN` (`02-projects/ghost-portfolio-2/project.md`, `00-system/registries/projects.yaml`, ADRs e histórico persistente) para decisões arquiteturais e contexto cross-project.
+   - *Guardrail Inviolável:* Nunca use o Mother Brain como substituto do estado atual e do código na árvore de trabalho do projeto.
+
+3. **Camada 3 — Arquivos-Fonte (Edição e Implementação):**
+   - Inspecione arquivos de código (`src/`, `tests/`, etc.) pontualmente, quando for necessário editar código ou quando as camadas anteriores forem insuficientes.
+
+
