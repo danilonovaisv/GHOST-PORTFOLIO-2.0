@@ -7,6 +7,13 @@
       "skillPath": "skills/api-and-interface-design/SKILL.md",
       "computedHash": "f8cb4ee59fe787bf94bfe40086ca4652d3cb738e16805d10acca2da3b80a001e"
     },
+    "background-removal": {
+      "source": "awesome-genmedia/skills",
+      "commit": "e4e641e21e59561fab7ab2bb7d90889e04aed84e",
+      "sourceType": "github",
+      "skillPath": "background-removal/SKILL.md",
+      "computedHash": "3f7ecc62f150fe1640cdc40b7973d99614b01a3922af71d5f6d9448ccd21aa2f"
+    },
     "browser-testing-with-devtools": {
       "source": "addyosmani/agent-skills",
       "sourceType": "github",
@@ -74,6 +81,13 @@
       "skillPath": "skills/doubt-driven-development/SKILL.md",
       "computedHash": "bc1bb71936eb44e88bdae4699abe02756747eb8f36c2d38135721fa7f3d25085"
     },
+    "face-swap": {
+      "source": "awesome-genmedia/skills",
+      "commit": "e4e641e21e59561fab7ab2bb7d90889e04aed84e",
+      "sourceType": "github",
+      "skillPath": "face-swap/SKILL.md",
+      "computedHash": "cf66083a367cd505b34bc869ed8bf68a3efd353af24c2695c2e63f714d82695d"
+    },
     "frontend-ui-engineering": {
       "source": "addyosmani/agent-skills",
       "sourceType": "github",
@@ -99,6 +113,27 @@
       "skillPath": "skills/idea-refine/SKILL.md",
       "computedHash": "f93acea3b4a197e2fda976bc9b7aa1aafedfd819fe190c7b33e70eaf745820fb"
     },
+    "image-editing": {
+      "source": "awesome-genmedia/skills",
+      "commit": "e4e641e21e59561fab7ab2bb7d90889e04aed84e",
+      "sourceType": "github",
+      "skillPath": "image-editing/SKILL.md",
+      "computedHash": "ec6d9ed777b7a3622bb16f70a0f2cca1047947254784acf0f33d5a5f6d769f2d"
+    },
+    "image-generation": {
+      "source": "awesome-genmedia/skills",
+      "commit": "e4e641e21e59561fab7ab2bb7d90889e04aed84e",
+      "sourceType": "github",
+      "skillPath": "image-generation/SKILL.md",
+      "computedHash": "aa5ddb6ab9718b1ce8e9942c3fdf3cf970d870c988f45bc6c095b6ff1d3ac143"
+    },
+    "image-upscaling": {
+      "source": "awesome-genmedia/skills",
+      "commit": "e4e641e21e59561fab7ab2bb7d90889e04aed84e",
+      "sourceType": "github",
+      "skillPath": "image-upscaling/SKILL.md",
+      "computedHash": "3f76c2655920cad29b7a2f17ad82d25403cde935d515c483f0a3513fc5752977"
+    },
     "incremental-implementation": {
       "source": "addyosmani/agent-skills",
       "sourceType": "github",
@@ -110,6 +145,20 @@
       "sourceType": "github",
       "skillPath": "skills/interview-me/SKILL.md",
       "computedHash": "68615337944c1d56cd9db6b934e247ff1d67600dd9db3d41cc9bf7236b9d986c"
+    },
+    "lyrics-generation": {
+      "source": "awesome-genmedia/skills",
+      "commit": "e4e641e21e59561fab7ab2bb7d90889e04aed84e",
+      "sourceType": "github",
+      "skillPath": "lyrics-generation/SKILL.md",
+      "computedHash": "e36ff3e4e57bc666fbb29b28d121e42e74847035911e75cb68fc12bc382eb94a"
+    },
+    "music-generation": {
+      "source": "awesome-genmedia/skills",
+      "commit": "e4e641e21e59561fab7ab2bb7d90889e04aed84e",
+      "sourceType": "github",
+      "skillPath": "music-generation/SKILL.md",
+      "computedHash": "148b80d288125bc1a7dbcff194a4d0ebbdf5658878b6179d298fe4d8199d46f5"
     },
     "observability-and-instrumentation": {
       "source": "addyosmani/agent-skills",
@@ -141,6 +190,20 @@
       "skillPath": "skills/shipping-and-launch/SKILL.md",
       "computedHash": "ae9b095cfb74edd0d2b63c24aaca99e5a2f95b50527a7508841b501eabd3820a"
     },
+    "song-generation": {
+      "source": "awesome-genmedia/skills",
+      "commit": "e4e641e21e59561fab7ab2bb7d90889e04aed84e",
+      "sourceType": "github",
+      "skillPath": "song-generation/SKILL.md",
+      "computedHash": "c1cbd3827cd4022067f6fb09aabd8840518e7564072a5611470ea8ef8e41f33f"
+    },
+    "sound-effects": {
+      "source": "awesome-genmedia/skills",
+      "commit": "e4e641e21e59561fab7ab2bb7d90889e04aed84e",
+      "sourceType": "github",
+      "skillPath": "sound-effects/SKILL.md",
+      "computedHash": "a2ed7172a709c4537e7d288a205bc00cb8567fb27c04b6b90c6db2422f7d7520"
+    },
     "source-driven-development": {
       "source": "addyosmani/agent-skills",
       "sourceType": "github",
@@ -153,17 +216,59 @@
       "skillPath": "skills/spec-driven-development/SKILL.md",
       "computedHash": "e1ac9b69a18c946b903623ea9a07953e783758c60274bf63bea713b54504bed4"
     },
+    "speech-to-text": {
+      "source": "awesome-genmedia/skills",
+      "commit": "e4e641e21e59561fab7ab2bb7d90889e04aed84e",
+      "sourceType": "github",
+      "skillPath": "speech-to-text/SKILL.md",
+      "computedHash": "4a4d4f26e29b5a6809148ed42d07abcfa6f76b767aded6bfe3ffb9dcd250b561"
+    },
     "test-driven-development": {
       "source": "addyosmani/agent-skills",
       "sourceType": "github",
       "skillPath": "skills/test-driven-development/SKILL.md",
       "computedHash": "60f294cc1ededf0d006811f4be199a415493fc048b6058c5b66193fba114a173"
     },
+    "text-to-speech": {
+      "source": "awesome-genmedia/skills",
+      "commit": "e4e641e21e59561fab7ab2bb7d90889e04aed84e",
+      "sourceType": "github",
+      "skillPath": "text-to-speech/SKILL.md",
+      "computedHash": "c4bc2cfceedb0dfc1b60f86d75eeaf38f7e75a4d4f965c2ede8b441e52d54223"
+    },
     "using-agent-skills": {
       "source": "addyosmani/agent-skills",
       "sourceType": "github",
       "skillPath": "skills/using-agent-skills/SKILL.md",
       "computedHash": "64ee1ea9d458df9cd5cdbf40dd0961a0322d9be6b85e45f9de8abae65b4fe7b1"
+    },
+    "veo3-1-first-last-frame-to-video": {
+      "source": "awesome-genmedia/skills",
+      "commit": "e4e641e21e59561fab7ab2bb7d90889e04aed84e",
+      "sourceType": "github",
+      "skillPath": "models/veo3-1-first-last-frame-to-video/SKILL.md",
+      "computedHash": "c03c276cdc75d3c74aed457b65023f8e042b1a5ed1a8b706654ace9d18527d13"
+    },
+    "video-editing": {
+      "source": "awesome-genmedia/skills",
+      "commit": "e4e641e21e59561fab7ab2bb7d90889e04aed84e",
+      "sourceType": "github",
+      "skillPath": "video-editing/SKILL.md",
+      "computedHash": "0c183ea35078add8b9d4388d185694431acb883185741aea14ea644e53436971"
+    },
+    "video-generation": {
+      "source": "awesome-genmedia/skills",
+      "commit": "e4e641e21e59561fab7ab2bb7d90889e04aed84e",
+      "sourceType": "github",
+      "skillPath": "video-generation/SKILL.md",
+      "computedHash": "e9d6dc5cad1ed8c7b94e9fb1c1f7608ba8c29785fecef8b99184946d18d94e6d"
+    },
+    "voice-generation": {
+      "source": "awesome-genmedia/skills",
+      "commit": "e4e641e21e59561fab7ab2bb7d90889e04aed84e",
+      "sourceType": "github",
+      "skillPath": "voice-generation/SKILL.md",
+      "computedHash": "d91e2ff3ae586585aefe092837226f3df5151a991a5e6c77499cb0a8bde4a4e3"
     }
   }
 }
