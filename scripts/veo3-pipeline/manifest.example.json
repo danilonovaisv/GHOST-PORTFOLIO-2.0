@@ -1,0 +1,39 @@
+{
+  "schema_version": "3.0.0",
+  "model_id": "veo-3.1-generate-001",
+  "default_ingredients": [
+    "public/sobre-images/01-references/mascot/GhostMascot.png",
+    "public/sobre-images/01-references/character-sheets/person_generation.jpg"
+  ],
+  "scenes": [
+    {
+      "scene_id": "clip-01",
+      "api_configuration": {
+        "model_id": "veo-3.1-generate-001",
+        "duration_seconds": 8,
+        "aspect_ratio": "16:9",
+        "resolution": "1080p",
+        "person_generation": "allow_adult"
+      },
+      "visual_anchors": {
+        "start_frame": "public/sobre-images/02-keyframes/KF-00.png",
+        "end_frame": "public/sobre-images/02-keyframes/KF-01.png"
+      },
+      "cinematography": {
+        "lens_and_optics": "35mm cinema prime, T2.0, steady medium-deep depth of field",
+        "camera_path": "Continuous slow axial dolly-in along a motorized linear rail at constant speed"
+      },
+      "physics_and_action": {
+        "kinetic_timeline": [
+          {
+            "timestamp": "[00:00-00:08]",
+            "motion": "Seated @CreativeLead breathes calmly with subtle finger taps while @GhostMascot hovers gently on the left with soft cloth ripples."
+          }
+        ]
+      },
+      "quality_control": {
+        "negative_prompt": "cuts, jump cut, ghost turning orange, missing headphones, subtitles"
+      }
+    }
+  ]
+}

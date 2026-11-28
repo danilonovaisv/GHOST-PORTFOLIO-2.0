@@ -1,435 +1,338 @@
 {
-  "schema_version": "2.0.0",
+  "schema_version": "3.0.0",
   "project": {
     "name": "GHOST-PORTFOLIO-2.0 (/sobre Single-Take)",
     "source_bible": "public/sobre-images/MASTER-PRODUCTION-BIBLE.md",
+    "audit_report": "public/sobre-images/VEO-3.1-AUDIT-REPORT.md",
     "target_surface": "Google Flow / Veo 3.1 First-and-Last-Frame Interpolation",
-    "model_variants": {
-      "prototype": "veo-3.1-fast",
-      "master": "veo-3.1-quality",
-      "api_slug": "veo3-1-first-last-frame-to-video"
-    },
-    "global_technical_spec": {
-      "mode": "first-and-last-frame",
+    "api_configuration_default": {
+      "model_id": "veo-3.1-generate-001",
+      "prototype_model": "veo-3.1-fast",
+      "duration_seconds": 8,
       "aspect_ratio": "16:9",
       "resolution": "1080p",
       "fps": 24,
-      "clip_duration_seconds": 8,
-      "total_clips": 6,
-      "total_runtime_seconds": 48,
+      "person_generation": "allow_adult",
       "audio_modes": {
         "native_audio_reel": {
           "generate_audio": true,
-          "use_field": "audio_design.native_audio_block"
+          "use_field": "audio_domain"
         },
         "web_scroll_scrub": {
           "generate_audio": false,
           "credit_savings": "33%",
-          "use_field": "audio_design.scroll_scrub_silent_override"
+          "use_field": "audio_domain.scroll_scrub_silent_override"
         }
       }
-    },
-    "canonical_handles": {
-      "@danilo-character-sheet": "Seated protagonist anchored exclusively by Start Frame and End Frame pixels (zero static re-description in motion prompts).",
-      "@GhostMascot": "Floating mascot anchored exclusively by Start Frame and End Frame pixels (zero static re-description in motion prompts).",
-      "@GhostStudio": "Fixed dark office set anchored exclusively by Start Frame and End Frame pixels (zero static re-description in motion prompts)."
     }
   },
-  "audit_non_conformity_matrix": [
-    {
-      "id": "NC-01",
-      "severity": "CRITICAL",
-      "rule_violated": "Princípio do Motion-Lock (Anti-Redescrição Estática)",
-      "affected_clips": ["clip-01", "clip-02", "clip-03", "clip-04", "clip-05", "clip-06"],
-      "finding": "Prompts VID-01 a VID-06 no MASTER-PRODUCTION-BIBLE.md redescrevem repetidamente traços estáticos já travados nos keyframes (cabelo castanho ondulado, óculos de acetato com hastes azul-royal, blazer azul-marinho, camiseta branca, tatuagens, tecido branco tramado do Ghost, olhos ovais pretos, fone over-ear com anel magenta, brilho âmbar), gerando competição latente com Start/End Frame e risco de visual drift.",
-      "remediation": "Removida 100% da redescrição estática nos campos motion_lock_prompt e google_flow_ready_prompt; mantidos apenas verbos cinéticos, forças físicas (inércia, arrasto do tecido, paralaxe especular, transição de plano focal) e referências diretas aos quadros âncora."
-    },
-    {
-      "id": "NC-02",
-      "severity": "HIGH",
-      "rule_violated": "Trajetória Espacial da Câmera (Movimento Único Dominante)",
-      "affected_clips": ["clip-01", "clip-03", "clip-05", "clip-06"],
-      "finding": "Quatro clipes combinavam trajetórias compostas concorrentes no mesmo bloco de 8s (ex: axial dolly-in + 5-degree shift em clip-01; descending arc + dolly-in em clip-03; diagonal pedestal-up + dolly-in em clip-05; diagonal pull-back + centering orbit em clip-06), o que eleva o risco de micro-cortes no transformador de difusão 3D.",
-      "remediation": "Cada clipe foi destilado para exatamente UM vetor motorizado dominante de velocidade linear constante."
-    },
-    {
-      "id": "NC-03",
-      "severity": "HIGH",
-      "rule_violated": "Encadeamento Sequencial e Handover de Cenas",
-      "affected_clips": ["clip-01", "clip-02", "clip-03", "clip-04", "clip-05", "clip-06"],
-      "finding": "Faltava contrato explícito de handover cinético entre Cena N e Cena N+1 (vetores de velocidade de entrada/saída, continuidade de momento do @GhostMascot, tipo de transição física e regra de emenda FFmpeg).",
-      "remediation": "Adicionado objeto handover_contract determinístico em cada cena mapeando entry_state, exit_state, transition_type e continuidade física com o clipe adjacente."
-    },
-    {
-      "id": "NC-04",
-      "severity": "MEDIUM",
-      "rule_violated": "Áudio Nativo e Proteção contra Legendas",
-      "affected_clips": ["clip-01", "clip-02", "clip-03", "clip-04", "clip-05", "clip-06"],
-      "finding": "Os prompts anteriores definiam apenas silêncio absoluto sem pistas físicas SFX/Ambient noise para renders com áudio nativo do Veo 3.1, e o negative prompt não incluía os tokens obrigatórios exatos 'no subtitles, no text overlays, no captions, floating text, warped packaging, visual drift'.",
-      "remediation": "Mapeadas pistas físicas sincronizadas (SFX: e Ambient noise:) para modo áudio nativo, preservando override opcional para scroll-scrub silencioso, e padronizado o bloco obrigatório de negative_prompt em todas as 6 cenas."
-    }
-  ],
-  "google_flow_agent_memory": "SYSTEM DIRECTIVE: VEO 3.1 FIRST AND LAST FRAME MOTION-LOCK INTERPOLATION. SURFACE: Google Flow. MODEL: Veo 3.1. MODE: First and Last Frame. ASPECT RATIO: 16:9. DURATION: 8s. RULE 1 (MOTION-LOCK): Start Frame and End Frame are absolute visual anchors for identity, wardrobe, props, typography, and lighting; never re-synthesize or alter static elements. Animate exclusively physical camera trajectory, natural micro-motion, cloth inertia, optical depth rack, and specular light shifts. RULE 2 (SINGLE CAMERA PATH): Execute exactly one constant-velocity motorized camera move per clip with zero cuts, zero fades, and zero camera resets. RULE 3 (TEXT & PROP LOCK): Preserve existing diegetic text and rigid prop orientations (including the back-facing vintage camera on the left desk); render zero new text, captions, or subtitles.",
-  "global_negative_prompt": "no subtitles, no text overlays, no captions, floating text, warped packaging, visual drift, cuts, jump cut, cross-dissolve, fade to black, scene change, morphing, flickering lights, distorted hands, shaky handheld camera, fast whip pan, heavy motion blur, rotated camera prop, altered reflections",
+  "google_flow_agent_memory": "SYSTEM DIRECTIVE: VEO 3.1 FIRST AND LAST FRAME MOTION-LOCK INTERPOLATION. SURFACE: Google Flow. MODEL: veo-3.1-generate-001. MODE: First and Last Frame. ASPECT RATIO: 16:9. DURATION: 8s. PERSON GENERATION: allow_adult. RULE 1 (MOTION-LOCK): Start Frame and End Frame are absolute visual anchors for identity, wardrobe, props, typography, and lighting; never re-synthesize or alter static elements. Animate exclusively physical camera trajectory, natural micro-motion, cloth inertia, optical depth rack, and specular light shifts. RULE 2 (SINGLE CAMERA PATH): Execute exactly one constant-velocity motorized camera move per clip with zero cuts, zero fades, and zero camera resets. RULE 3 (TEXT & PROP LOCK): Preserve existing diegetic text and rigid prop orientations (including the back-facing vintage camera on the left desk); render zero new text, captions, or subtitles.",
+  "global_negative_prompt": "no subtitles, no text overlays, no captions, floating text, warped packaging, visual drift, cuts, jump cut, cross-dissolve, fade to black, scene change, morphing, flickering lights, distorted hands, shaky camera, fast whip pan, heavy motion blur, rotated camera prop, front lens facing viewer, altered reflections",
   "scenes": [
     {
-      "clip_id": "clip-01",
+      "scene_id": "clip-01",
       "scene_number": 1,
       "editorial_moment": "01 - Presença (0% - 16%)",
+      "api_configuration": {
+        "model_id": "veo-3.1-generate-001",
+        "duration_seconds": 8,
+        "aspect_ratio": "16:9",
+        "resolution": "1080p",
+        "person_generation": "allow_adult"
+      },
       "visual_anchors": {
-        "first_frame": "KF-00.png",
-        "last_frame": "KF-01.png",
-        "storyboard_midpoint_ref": "storyboard-clip-01-3x1.png",
-        "storyboard_status": "PENDING_GENERATION"
+        "start_frame": "public/sobre-images/03-clips/clip-01/KF-00.png",
+        "end_frame": "public/sobre-images/03-clips/clip-01/KF-01.png",
+        "storyboard_midpoint_ref": null,
+        "storyboard_status": "NOT_REQUIRED_95_PERCENT_OVERLAP",
+        "motion_lock_enforced": true
       },
-      "camera_path": {
-        "dominant_movement": "continuous slow axial dolly-in",
-        "rig_physics": "motorized linear rail dolly moving straight forward along the central optical axis at constant velocity",
-        "focal_behavior": "steady medium-deep focus holding both foreground and midground sharp as parallax expands subtly",
-        "motion_intensity": "low"
+      "cinematography": {
+        "shot_type": "Medium-wide establishing frontal shot",
+        "lens_and_optics": "35mm cinema prime, T2.0, steady medium-deep depth of field",
+        "camera_path": "Continuous slow axial dolly-in along a motorized linear rail at constant speed connecting Start Frame to End Frame"
       },
-      "kinetic_physics": {
-        "subject_motion": "@danilo-character-sheet breathes steadily with minimal chest expansion, subtle finger taps across the keyboard, and a gradual slight head inclination toward the screen.",
-        "mascot_motion": "@GhostMascot hovers with gentle vertical buoyancy oscillation, slow aerodynamic ripple traveling down its hanging fabric hem, and soft inertia drift.",
-        "environment_and_light": "Specular reflections glide smoothly across the polished tabletop in strict geometric sync with forward camera translation; practical studio lights remain flicker-free."
+      "physics_and_action": {
+        "transition_mechanism": "Trajetória de Câmera (Continuous Axial Push-In & Specular Parallax)",
+        "kinetic_timeline": [
+          {
+            "timestamp": "[00:00-00:03]",
+            "motion": "Camera initiates a smooth constant-velocity axial dolly-in from the Start Frame; seated subject maintains calm breathing with subtle finger taps; floating mascot rises gently in slow vertical buoyancy oscillation with minimal hem ripple."
+          },
+          {
+            "timestamp": "[00:03-00:06]",
+            "motion": "Axial push-in continues steadily as foreground desk props expand with natural optical parallax and specular reflections glide smoothly across the reflective tabletop; mascot settles into gentle downward hover drift."
+          },
+          {
+            "timestamp": "[00:06-00:08]",
+            "motion": "Camera glides cleanly into End Frame framing with zero deceleration jolt; seated subject inclines slightly forward toward the screen while mascot stabilizes in calm buoyancy ready for rightward momentum."
+          }
+        ]
       },
-      "handover_contract": {
-        "previous_clip": null,
-        "next_clip": "clip-02",
-        "transition_type": "Continuous Optical Depth & Specular Handover",
-        "entry_state": {
-          "camera_velocity_vector": "0.0 -> +Z slow constant linear push",
-          "ghost_momentum_vector": "stationary vertical idle hover on left midground",
-          "lighting_direction": "locked key left-blue / rear-cyan / right-amber practicals"
-        },
-        "exit_state": {
-          "camera_velocity_vector": "+Z slow linear push transitioning smoothly into clip-02 orbital arc",
-          "ghost_momentum_vector": "gentle upward-right buoyancy bias preparing rightward glide",
-          "lighting_direction": "locked key left-blue / rear-cyan / right-amber practicals"
-        },
-        "ffmpeg_splice_rule": "first clip (no start trim)"
-      },
-      "audio_design": {
-        "dialogue": null,
-        "sfx": "Soft tactile mechanical laptop keystrokes, subtle whisper of light fabric fluttering gently in still air.",
-        "ambient_noise": "Quiet late-night creative studio room tone with faint low-frequency electronics hum.",
-        "native_audio_block": "SFX: Soft tactile laptop keystrokes and faint delicate fabric rustle in still air. Ambient noise: Quiet dark studio room tone with subtle low-frequency electronics hum.",
+      "audio_domain": {
+        "sfx": "SFX: Soft tactile mechanical keystrokes and faint delicate fabric flutter in still air.",
+        "ambient_noise": "Ambient noise: Quiet late-night studio room tone with subtle steady low-frequency electronics hum.",
+        "dialogue": "None",
         "scroll_scrub_silent_override": "AUDIO: Intentional silence."
       },
-      "google_flow_ready_prompt": "Continuous single-take interpolation from Start Frame to End Frame with zero cuts. Camera executes one continuous slow axial dolly-in along a motorized linear rail at constant speed, gradually expanding natural foreground parallax. @danilo-character-sheet breathes calmly with minimal keyboard typing micro-motion and a slight downward head inclination toward the laptop screen. @GhostMascot floats in gentle vertical buoyancy oscillation with slow aerodynamic cloth ripples along its lower hem. Specular highlights glide smoothly across the reflective desk surface in physical sync with the forward camera motion while all static set geometry and practical lighting remain rigidly locked. SFX: Soft tactile laptop keystrokes and faint delicate fabric rustle in still air. Ambient noise: Quiet dark studio room tone with subtle low-frequency electronics hum.",
-      "negative_prompt": "no subtitles, no text overlays, no captions, floating text, warped packaging, visual drift, cuts, jump cut, cross-dissolve, fade to black, scene change, morphing, flickering lights, distorted hands, shaky handheld camera, fast whip pan, heavy motion blur, rotated camera prop, altered reflections",
-      "eachlabs_api_payload": {
-        "model": "veo3-1-first-last-frame-to-video",
-        "version": "0.0.1",
-        "input": {
-          "first_frame_url": "KF-00.png",
-          "last_frame_url": "KF-01.png",
-          "prompt": "Continuous single-take interpolation from Start Frame to End Frame with zero cuts. Camera executes one continuous slow axial dolly-in along a motorized linear rail at constant speed, gradually expanding natural foreground parallax. @danilo-character-sheet breathes calmly with minimal keyboard typing micro-motion and a slight downward head inclination toward the laptop screen. @GhostMascot floats in gentle vertical buoyancy oscillation with slow aerodynamic cloth ripples along its lower hem. Specular highlights glide smoothly across the reflective desk surface in physical sync with the forward camera motion while all static set geometry and practical lighting remain rigidly locked. SFX: Soft tactile laptop keystrokes and faint delicate fabric rustle in still air. Ambient noise: Quiet dark studio room tone with subtle low-frequency electronics hum.",
-          "duration": 8,
-          "resolution": "1080p",
-          "aspect_ratio": "16:9",
-          "generate_audio": false
-        }
+      "google_flow_ready_prompt": "Continuous single-take interpolation from Start Frame to End Frame with zero cuts. Camera executes one continuous slow axial dolly-in along a motorized linear rail at constant speed connecting Start Frame to End Frame. [00:00-00:03] Camera initiates a smooth constant-velocity axial dolly-in; seated subject maintains calm breathing with subtle finger taps; floating mascot rises gently in slow vertical buoyancy oscillation with minimal hem ripple. [00:03-00:06] Axial push-in continues steadily as foreground desk props expand with natural optical parallax and specular reflections glide smoothly across the reflective tabletop; mascot settles into gentle downward hover drift. [00:06-00:08] Camera glides cleanly into End Frame framing with zero deceleration jolt; seated subject inclines slightly forward toward the screen while mascot stabilizes in calm buoyancy. SFX: Soft tactile mechanical keystrokes and faint delicate fabric flutter in still air. Ambient noise: Quiet late-night studio room tone with subtle steady low-frequency electronics hum.",
+      "quality_control": {
+        "negative_prompt": "no subtitles, no text overlays, no captions, floating text, warped packaging, visual drift, cuts, jump cut, morphing, flickering lights, distorted hands, shaky camera"
       }
     },
     {
-      "clip_id": "clip-02",
+      "scene_id": "clip-02",
       "scene_number": 2,
       "editorial_moment": "02 - Manifesto Ghost (16% - 33%)",
+      "api_configuration": {
+        "model_id": "veo-3.1-generate-001",
+        "duration_seconds": 8,
+        "aspect_ratio": "16:9",
+        "resolution": "1080p",
+        "person_generation": "allow_adult"
+      },
       "visual_anchors": {
-        "first_frame": "KF-01.png",
-        "last_frame": "KF-02.png",
-        "storyboard_midpoint_ref": "storyboard-clip-02-3x1.png",
-        "storyboard_status": "APPROVED"
+        "start_frame": "public/sobre-images/03-clips/clip-02/KF-01.png",
+        "end_frame": "public/sobre-images/03-clips/clip-02/KF-02.png",
+        "storyboard_midpoint_ref": "public/sobre-images/04-storyboards/storyboard-clip-02-3x1.png",
+        "storyboard_status": "APPROVED_2172x724",
+        "motion_lock_enforced": true
       },
-      "camera_path": {
-        "dominant_movement": "continuous smooth rightward orbital arc",
-        "rig_physics": "motorized curved track arcing steadily rightward around the desk axis at constant angular velocity",
-        "focal_behavior": "progressive optical rack focus tightening onto @GhostMascot and the laptop plane while foreground desk edge softens naturally",
-        "motion_intensity": "low-medium"
+      "cinematography": {
+        "shot_type": "Medium shot progressing to medium-close",
+        "lens_and_optics": "35mm to 45mm cinema prime feel, T1.8, progressive rack focus tightening on midground",
+        "camera_path": "Continuous smooth rightward orbital arc along a motorized curved track at constant angular velocity connecting Start Frame to End Frame"
       },
-      "kinetic_physics": {
-        "subject_motion": "@danilo-character-sheet remains steadily concentrated on the screen with calm breathing and minimal wrist movement.",
-        "mascot_motion": "@GhostMascot glides smoothly rightward through the air toward the shoulder plane, pitching gradually forward under subtle rotational inertia while air drag sweeps its lower cloth folds trailing slightly behind the glide vector.",
-        "environment_and_light": "Screen reflections shift subtly across eyeglasses and tabletop as the orbital angle progresses; all wall surfaces and desk props stay rigidly anchored in world space."
+      "physics_and_action": {
+        "transition_mechanism": "Trajetória de Câmera (Continuous Orbital Parallax Glide)",
+        "kinetic_timeline": [
+          {
+            "timestamp": "[00:00-00:03]",
+            "motion": "Camera smoothly transitions into a rightward curved orbital arc; floating mascot accelerates gently rightward from left midground as subtle air drag trails its lower cloth folds behind the glide vector."
+          },
+          {
+            "timestamp": "[00:03-00:06]",
+            "motion": "Mid-arc orbital parallax shifts background wall planes smoothly; mascot glides across the midground toward the subject's shoulder while pitching gradually forward under smooth rotational inertia; seated subject stays calmly focused with steady breathing."
+          },
+          {
+            "timestamp": "[00:06-00:08]",
+            "motion": "Camera arrives cleanly into End Frame medium-close framing with foreground desk edge softening naturally; mascot decelerates into a poised forward-tilted hover beside the shoulder as screen reflections settle."
+          }
+        ]
       },
-      "handover_contract": {
-        "previous_clip": "clip-01",
-        "next_clip": "clip-03",
-        "transition_type": "Continuous Parallax Glide",
-        "entry_state": {
-          "camera_velocity_vector": "inherits forward momentum from clip-01 into smooth rightward orbital arc",
-          "ghost_momentum_vector": "initiates smooth +X rightward airborne glide from left midground",
-          "lighting_direction": "locked key left-blue / rear-cyan / right-amber practicals"
-        },
-        "exit_state": {
-          "camera_velocity_vector": "steady rightward orbital arc settling at medium-close left-of-center vantage",
-          "ghost_momentum_vector": "forward-tilted hover beside shoulder, poised for downward descent",
-          "lighting_direction": "locked key left-blue / rear-cyan / right-amber practicals"
-        },
-        "ffmpeg_splice_rule": "trim=start_frame=1"
-      },
-      "audio_design": {
-        "dialogue": null,
-        "sfx": "Soft airy whoosh of slow airborne glide, faint gentle cloth flutter as fabric trails the movement.",
-        "ambient_noise": "Quiet dark studio room tone with subtle steady electronics hum.",
-        "native_audio_block": "SFX: Soft airy whoosh of a slow weightless glide and delicate trailing cloth flutter. Ambient noise: Quiet dark studio room tone with subtle low-frequency electronics hum.",
+      "audio_domain": {
+        "sfx": "SFX: Soft airy whoosh of slow airborne glide and delicate trailing cloth flutter.",
+        "ambient_noise": "Ambient noise: Quiet dark studio room tone with subtle low-frequency electronics hum.",
+        "dialogue": "None",
         "scroll_scrub_silent_override": "AUDIO: Intentional silence."
       },
-      "google_flow_ready_prompt": "Continuous single-take interpolation from Start Frame to End Frame with zero cuts. Camera executes one continuous smooth rightward orbital arc along a motorized curved track at constant angular speed, smoothly shifting focus onto @GhostMascot and the laptop plane as foreground objects soften into natural optical bokeh. @danilo-character-sheet remains calmly focused with steady breathing and subtle wrist micro-motion. @GhostMascot glides fluidly rightward through the air toward the shoulder plane, pitching smoothly forward while subtle aerodynamic drag causes its trailing lower cloth folds to billow gently behind its path. Specular reflections track naturally across the reflective desk and eyeglasses without lighting flicker. SFX: Soft airy whoosh of a slow weightless glide and delicate trailing cloth flutter. Ambient noise: Quiet dark studio room tone with subtle low-frequency electronics hum.",
-      "negative_prompt": "no subtitles, no text overlays, no captions, floating text, warped packaging, visual drift, cuts, jump cut, cross-dissolve, fade to black, scene change, morphing, flickering lights, distorted hands, shaky handheld camera, fast whip pan, heavy motion blur, rotated camera prop, altered reflections",
-      "eachlabs_api_payload": {
-        "model": "veo3-1-first-last-frame-to-video",
-        "version": "0.0.1",
-        "input": {
-          "first_frame_url": "KF-01.png",
-          "last_frame_url": "KF-02.png",
-          "prompt": "Continuous single-take interpolation from Start Frame to End Frame with zero cuts. Camera executes one continuous smooth rightward orbital arc along a motorized curved track at constant angular speed, smoothly shifting focus onto @GhostMascot and the laptop plane as foreground objects soften into natural optical bokeh. @danilo-character-sheet remains calmly focused with steady breathing and subtle wrist micro-motion. @GhostMascot glides fluidly rightward through the air toward the shoulder plane, pitching smoothly forward while subtle aerodynamic drag causes its trailing lower cloth folds to billow gently behind its path. Specular reflections track naturally across the reflective desk and eyeglasses without lighting flicker. SFX: Soft airy whoosh of a slow weightless glide and delicate trailing cloth flutter. Ambient noise: Quiet dark studio room tone with subtle low-frequency electronics hum.",
-          "duration": 8,
-          "resolution": "1080p",
-          "aspect_ratio": "16:9",
-          "generate_audio": false
-        }
+      "google_flow_ready_prompt": "Continuous single-take interpolation from Start Frame to End Frame with zero cuts. Camera executes one continuous smooth rightward orbital arc along a motorized curved track at constant angular velocity connecting Start Frame to End Frame. [00:00-00:03] Camera transitions into a rightward curved orbital arc; floating mascot accelerates gently rightward from left midground as subtle air drag trails its lower cloth folds behind the glide vector. [00:03-00:06] Mid-arc orbital parallax shifts background wall planes smoothly; mascot glides across the midground toward the subject's shoulder while pitching gradually forward under smooth rotational inertia; seated subject stays calmly focused with steady breathing. [00:06-00:08] Camera arrives cleanly into End Frame medium-close framing with foreground desk edge softening naturally; mascot decelerates into a poised forward-tilted hover beside the shoulder as screen reflections settle. SFX: Soft airy whoosh of slow airborne glide and delicate trailing cloth flutter. Ambient noise: Quiet dark studio room tone with subtle low-frequency electronics hum.",
+      "quality_control": {
+        "negative_prompt": "no subtitles, no text overlays, no captions, floating text, warped packaging, visual drift, cuts, jump cut, morphing, flickering lights, distorted hands, shaky camera"
       }
     },
     {
-      "clip_id": "clip-03",
+      "scene_id": "clip-03",
       "scene_number": 3,
       "editorial_moment": "03 - O Olhar Antes da Técnica (33% - 50%)",
+      "api_configuration": {
+        "model_id": "veo-3.1-generate-001",
+        "duration_seconds": 8,
+        "aspect_ratio": "16:9",
+        "resolution": "1080p",
+        "person_generation": "allow_adult"
+      },
       "visual_anchors": {
-        "first_frame": "KF-02.png",
-        "last_frame": "KF-03.png",
-        "storyboard_midpoint_ref": "storyboard-clip-03-3x1.png",
-        "storyboard_status": "REGENERATE_WITH_FIXED_KF03"
+        "start_frame": "public/sobre-images/03-clips/clip-03/KF-02.png",
+        "end_frame": "public/sobre-images/03-clips/clip-03/KF-03.png",
+        "storyboard_midpoint_ref": "public/sobre-images/04-storyboards/storyboard-clip-03-3x1.png",
+        "storyboard_status": "APPROVED_2172x724",
+        "motion_lock_enforced": true
       },
-      "camera_path": {
-        "dominant_movement": "continuous smooth descending jib arc",
-        "rig_physics": "motorized counterbalanced jib lowering steadily in one uninterrupted downward arc from eye level to the left tabletop macro plane at constant linear speed",
-        "focal_behavior": "continuous optical rack focus pulling from midground to razor-sharp shallow depth of field on the left foreground camera body and stacked book spines while background melts into smooth bokeh",
-        "motion_intensity": "medium"
+      "cinematography": {
+        "shot_type": "Medium-close descending into low-angle tabletop close-up",
+        "lens_and_optics": "50mm to 65mm cinema prime, T1.5, smooth progressive optical rack focus into shallow depth of field",
+        "camera_path": "Continuous smooth descending jib arc lowering steadily from eye level to the left tabletop plane at constant linear speed connecting Start Frame to End Frame"
       },
-      "kinetic_physics": {
-        "subject_motion": "@danilo-character-sheet remains seated in the background with natural breathing as optical distance softens his silhouette into bokeh.",
-        "mascot_motion": "@GhostMascot descends smoothly in sync with the downward jib arc, settling directly behind the left foreground camera prop while subtle upward air resistance lifts its trailing cloth hem softly before settling.",
-        "environment_and_light": "The vintage camera prop and stacked books remain 100% rigid and immobile in their exact back-facing orientation; warm underglow reflections slide smoothly across the textured camera leatherette and glossy desk surface."
+      "physics_and_action": {
+        "transition_mechanism": "In-Object Zoom (Continuous Descending Jib Arc & Optical Macro Focal Rack)",
+        "kinetic_timeline": [
+          {
+            "timestamp": "[00:00-00:03]",
+            "motion": "Motorized jib initiates a smooth downward arc from eye level; floating mascot begins descending in synchronized vertical glide while upward air resistance softly ripples its lower hem."
+          },
+          {
+            "timestamp": "[00:03-00:06]",
+            "motion": "Camera sweeps through mid-descent as the left tabletop foreground grows smoothly in frame and optical focus racks forward off the background seated subject, melting the rear studio into soft optical bokeh."
+          },
+          {
+            "timestamp": "[00:06-00:08]",
+            "motion": "Jib settles cleanly at End Frame low tabletop height with razor-sharp focus locked on the immobile left foreground prop and specular underglow sliding smoothly across the tabletop; mascot stabilizes hovering directly behind."
+          }
+        ]
       },
-      "handover_contract": {
-        "previous_clip": "clip-02",
-        "next_clip": "clip-04",
-        "transition_type": "In-Object Macro Focal Rack",
-        "entry_state": {
-          "camera_velocity_vector": "eye-level medium-close transitioning smoothly into -Y downward jib arc",
-          "ghost_momentum_vector": "tilted midground hover transitioning into smooth downward descent",
-          "lighting_direction": "locked key left-blue / rear-cyan / right-amber practicals"
-        },
-        "exit_state": {
-          "camera_velocity_vector": "low tabletop height achieved, aligned horizontally for clip-04 lateral truck-right",
-          "ghost_momentum_vector": "low hover behind left tabletop prop, poised for lateral glide across desk",
-          "lighting_direction": "locked key left-blue / rear-cyan / right-amber practicals"
-        },
-        "ffmpeg_splice_rule": "trim=start_frame=1"
-      },
-      "audio_design": {
-        "dialogue": null,
-        "sfx": "Gentle downward air displacement as @GhostMascot descends, subtle soft fabric settle, faint resonant closeness of quiet tabletop space.",
-        "ambient_noise": "Soft muffled studio room tone deepening slightly as camera approaches the desk plane.",
-        "native_audio_block": "SFX: Gentle downward air displacement and soft fabric settle near the desk surface. Ambient noise: Soft quiet studio room tone with subtle low-frequency hum.",
+      "audio_domain": {
+        "sfx": "SFX: Gentle downward air displacement and soft fabric settle near the solid tabletop surface.",
+        "ambient_noise": "Ambient noise: Soft muffled studio room tone deepening slightly with proximity to the desk.",
+        "dialogue": "None",
         "scroll_scrub_silent_override": "AUDIO: Intentional silence."
       },
-      "google_flow_ready_prompt": "Continuous single-take interpolation from Start Frame to End Frame with zero cuts. Camera executes one continuous smooth descending jib arc at constant linear velocity from eye level down to the left tabletop close-up plane, pulling optical focus sharply onto the immobile back-facing vintage camera body and stacked books while @danilo-character-sheet and the rear studio dissolve into soft natural bokeh. In synchronized downward motion, @GhostMascot glides smoothly down behind the camera prop as gentle upward air resistance ripples its lower cloth hem before settling into calm hover. Warm specular highlights shift physically across the rigid camera casing and glossy tabletop with zero prop rotation or light flicker. SFX: Gentle downward air displacement and soft fabric settle near the desk surface. Ambient noise: Soft quiet studio room tone with subtle low-frequency hum.",
-      "negative_prompt": "no subtitles, no text overlays, no captions, floating text, warped packaging, visual drift, cuts, jump cut, cross-dissolve, fade to black, scene change, morphing, flickering lights, distorted hands, shaky handheld camera, fast whip pan, heavy motion blur, rotated camera prop, front lens facing viewer, altered reflections",
-      "eachlabs_api_payload": {
-        "model": "veo3-1-first-last-frame-to-video",
-        "version": "0.0.1",
-        "input": {
-          "first_frame_url": "KF-02.png",
-          "last_frame_url": "KF-03.png",
-          "prompt": "Continuous single-take interpolation from Start Frame to End Frame with zero cuts. Camera executes one continuous smooth descending jib arc at constant linear velocity from eye level down to the left tabletop close-up plane, pulling optical focus sharply onto the immobile back-facing vintage camera body and stacked books while @danilo-character-sheet and the rear studio dissolve into soft natural bokeh. In synchronized downward motion, @GhostMascot glides smoothly down behind the camera prop as gentle upward air resistance ripples its lower cloth hem before settling into calm hover. Warm specular highlights shift physically across the rigid camera casing and glossy tabletop with zero prop rotation or light flicker. SFX: Gentle downward air displacement and soft fabric settle near the desk surface. Ambient noise: Soft quiet studio room tone with subtle low-frequency hum.",
-          "duration": 8,
-          "resolution": "1080p",
-          "aspect_ratio": "16:9",
-          "generate_audio": false
-        }
+      "google_flow_ready_prompt": "Continuous single-take interpolation from Start Frame to End Frame with zero cuts. Camera executes one continuous smooth descending jib arc lowering steadily from eye level to the left tabletop plane at constant linear speed connecting Start Frame to End Frame. [00:00-00:03] Motorized jib initiates a smooth downward arc from eye level; floating mascot begins descending in synchronized vertical glide while upward air resistance softly ripples its lower hem. [00:03-00:06] Camera sweeps through mid-descent as the left tabletop foreground grows smoothly in frame and optical focus racks forward off the background seated subject, melting the rear studio into soft optical bokeh. [00:06-00:08] Jib settles cleanly at End Frame low tabletop height with razor-sharp focus locked on the immobile left foreground prop and specular underglow sliding smoothly across the tabletop; mascot stabilizes hovering directly behind. SFX: Gentle downward air displacement and soft fabric settle near the solid tabletop surface. Ambient noise: Soft muffled studio room tone deepening slightly with proximity to the desk.",
+      "quality_control": {
+        "negative_prompt": "no subtitles, no text overlays, no captions, floating text, warped packaging, visual drift, cuts, jump cut, morphing, flickering lights, rotated camera prop, front lens facing viewer, shaky camera"
       }
     },
     {
-      "clip_id": "clip-04",
+      "scene_id": "clip-04",
       "scene_number": 4,
       "editorial_moment": "04 - Do Traço à Direção (50% - 67%)",
+      "api_configuration": {
+        "model_id": "veo-3.1-generate-001",
+        "duration_seconds": 8,
+        "aspect_ratio": "16:9",
+        "resolution": "1080p",
+        "person_generation": "allow_adult"
+      },
       "visual_anchors": {
-        "first_frame": "KF-03.png",
-        "last_frame": "KF-04.png",
-        "storyboard_midpoint_ref": "storyboard-clip-04-3x1.png",
-        "storyboard_status": "PENDING_GENERATION"
+        "start_frame": "public/sobre-images/03-clips/clip-04/KF-03.png",
+        "end_frame": "public/sobre-images/03-clips/clip-04/KF-04.png",
+        "storyboard_midpoint_ref": "public/sobre-images/04-storyboards/storyboard-clip-04-3x1.png",
+        "storyboard_status": "APPROVED_2172x724_END_FRAME_SOVEREIGN",
+        "motion_lock_enforced": true
       },
-      "camera_path": {
-        "dominant_movement": "continuous low-angle parallel tracking shot (truck right)",
-        "rig_physics": "motorized tabletop slider gliding horizontally from left to right at constant linear speed with locked low horizon line",
-        "focal_behavior": "continuous foreground focal plane sliding smoothly past the center laptop and locking sharply onto the right-side mug, flat phone, and cylindrical pen holder",
-        "motion_intensity": "medium"
+      "cinematography": {
+        "shot_type": "Low-angle tabletop close-up lateral tracking shot",
+        "lens_and_optics": "50mm cinema prime, T1.8, locked low horizon with continuous shallow foreground focal plane",
+        "camera_path": "Continuous low-angle parallel tracking shot (truck right) along a motorized tabletop slider at constant linear velocity connecting Start Frame to End Frame"
       },
-      "kinetic_physics": {
-        "subject_motion": "@danilo-character-sheet remains in soft background bokeh behind the laptop with subtle typing finger motion.",
-        "mascot_motion": "@GhostMascot glides laterally from left to right across the midground behind the laptop in parallel with the slider, cloth trailing smoothly behind its horizontal velocity vector before decelerating gently behind the right-side pen holder.",
-        "environment_and_light": "Crisp elongated specular reflections sweep continuously across the glossy black desk plane and brushed metallic cylinder as parallax moves left to right; all tabletop objects remain completely stationary."
+      "physics_and_action": {
+        "transition_mechanism": "Trajetória de Câmera (Parallel Tabletop Tracking & Specular Reflection Sweep)",
+        "kinetic_timeline": [
+          {
+            "timestamp": "[00:00-00:03]",
+            "motion": "Motorized tabletop slider trucks smoothly rightward from the Start Frame; left foreground prop exits cleanly off the left edge while floating mascot accelerates gently into a smooth lateral glide rightward."
+          },
+          {
+            "timestamp": "[00:03-00:06]",
+            "motion": "Slider skims continuously past the center workstation in front of the softly blurred seated subject; elongated specular reflections sweep smoothly across the glossy tabletop while mascot glides steadily across midground bokeh from left to right with soft trailing cloth drag."
+          },
+          {
+            "timestamp": "[00:06-00:08]",
+            "motion": "Camera arrives cleanly into End Frame right-foreground composition, locking crisp optical focus onto the immobile right tabletop cluster as mascot decelerates smoothly into calm hover directly behind it."
+          }
+        ]
       },
-      "handover_contract": {
-        "previous_clip": "clip-03",
-        "next_clip": "clip-05",
-        "transition_type": "Tabletop Specular Reflection Sweep",
-        "entry_state": {
-          "camera_velocity_vector": "low tabletop height transitioning seamlessly into +X horizontal slider track",
-          "ghost_momentum_vector": "low left hover accelerating gently into smooth +X lateral glide",
-          "lighting_direction": "locked key left-blue / rear-cyan / right-amber practicals"
-        },
-        "exit_state": {
-          "camera_velocity_vector": "low right-tabletop close-up ready to lift vertically in clip-05",
-          "ghost_momentum_vector": "calm hover behind right pen holder, poised for upward ascent",
-          "lighting_direction": "locked key left-blue / rear-cyan / right-amber practicals"
-        },
-        "ffmpeg_splice_rule": "trim=start_frame=1"
-      },
-      "audio_design": {
-        "dialogue": null,
-        "sfx": "Smooth hushed air glide panning subtly left to right, faint muted keyboard taps in background distance.",
-        "ambient_noise": "Steady quiet dark studio room tone with soft low-frequency hum.",
-        "native_audio_block": "SFX: Smooth hushed airborne glide panning softly left to right with distant muted keyboard taps. Ambient noise: Steady quiet dark studio room tone.",
+      "audio_domain": {
+        "sfx": "SFX: Smooth hushed airborne glide panning softly left to right with faint muted distant keystrokes.",
+        "ambient_noise": "Ambient noise: Steady quiet dark studio room tone with subtle low-frequency hum.",
+        "dialogue": "None",
         "scroll_scrub_silent_override": "AUDIO: Intentional silence."
       },
-      "google_flow_ready_prompt": "Continuous single-take interpolation from Start Frame to End Frame with zero cuts. Camera executes one continuous low-angle parallel tracking shot trucking smoothly rightward along a motorized tabletop slider at constant linear velocity, skimming across the glossy desk past the center laptop and locking crisp shallow focus onto the right-side mug, flat smartphone, and brushed-metal pen holder. @danilo-character-sheet remains in soft background bokeh with subtle typing motion. In parallel lateral flight, @GhostMascot glides fluidly from left to right behind the laptop with soft cloth drag trailing its horizontal momentum, decelerating gently into calm hover behind the pen holder. Elongated specular reflections sweep cleanly across the polished tabletop and metallic cylinder with zero jitter or light flicker. SFX: Smooth hushed airborne glide panning softly left to right with distant muted keyboard taps. Ambient noise: Steady quiet dark studio room tone.",
-      "negative_prompt": "no subtitles, no text overlays, no captions, floating text, warped packaging, visual drift, cuts, jump cut, cross-dissolve, fade to black, scene change, morphing, flickering lights, distorted hands, shaky handheld camera, fast whip pan, heavy motion blur, rotated camera prop, altered reflections",
-      "eachlabs_api_payload": {
-        "model": "veo3-1-first-last-frame-to-video",
-        "version": "0.0.1",
-        "input": {
-          "first_frame_url": "KF-03.png",
-          "last_frame_url": "KF-04.png",
-          "prompt": "Continuous single-take interpolation from Start Frame to End Frame with zero cuts. Camera executes one continuous low-angle parallel tracking shot trucking smoothly rightward along a motorized tabletop slider at constant linear velocity, skimming across the glossy desk past the center laptop and locking crisp shallow focus onto the right-side mug, flat smartphone, and brushed-metal pen holder. @danilo-character-sheet remains in soft background bokeh with subtle typing motion. In parallel lateral flight, @GhostMascot glides fluidly from left to right behind the laptop with soft cloth drag trailing its horizontal momentum, decelerating gently into calm hover behind the pen holder. Elongated specular reflections sweep cleanly across the polished tabletop and metallic cylinder with zero jitter or light flicker. SFX: Smooth hushed airborne glide panning softly left to right with distant muted keyboard taps. Ambient noise: Steady quiet dark studio room tone.",
-          "duration": 8,
-          "resolution": "1080p",
-          "aspect_ratio": "16:9",
-          "generate_audio": false
-        }
+      "google_flow_ready_prompt": "Continuous single-take interpolation from Start Frame to End Frame with zero cuts. Camera executes one continuous low-angle parallel tracking shot trucking smoothly rightward along a motorized tabletop slider at constant linear velocity connecting Start Frame to End Frame. [00:00-00:03] Motorized tabletop slider trucks rightward from Start Frame; left foreground prop exits cleanly off the left edge while floating mascot accelerates gently into a smooth lateral glide rightward. [00:03-00:06] Slider skims continuously past the center workstation in front of the softly blurred seated subject; elongated specular reflections sweep smoothly across the glossy tabletop while mascot glides steadily across midground bokeh from left to right with soft trailing cloth drag. [00:06-00:08] Camera arrives cleanly into End Frame right-foreground composition, locking crisp optical focus onto the immobile right tabletop cluster as mascot decelerates smoothly into calm hover directly behind it. SFX: Smooth hushed airborne glide panning softly left to right with faint muted distant keystrokes. Ambient noise: Steady quiet dark studio room tone with subtle low-frequency hum.",
+      "quality_control": {
+        "negative_prompt": "no subtitles, no text overlays, no captions, floating text, warped packaging, visual drift, cuts, jump cut, morphing, flickering lights, distorted hands, shaky camera, rotated camera prop"
       }
     },
     {
-      "clip_id": "clip-05",
+      "scene_id": "clip-05",
       "scene_number": 5,
       "editorial_moment": "05 - A Descoberta do Invisível (67% - 84%)",
+      "api_configuration": {
+        "model_id": "veo-3.1-generate-001",
+        "duration_seconds": 8,
+        "aspect_ratio": "16:9",
+        "resolution": "1080p",
+        "person_generation": "allow_adult"
+      },
       "visual_anchors": {
-        "first_frame": "KF-04.png",
-        "last_frame": "KF-05.png",
-        "storyboard_midpoint_ref": "storyboard-clip-05-3x1.png",
-        "storyboard_status": "APPROVED"
+        "start_frame": "public/sobre-images/03-clips/clip-05/KF-04.png",
+        "end_frame": "public/sobre-images/03-clips/clip-05/KF-05.png",
+        "storyboard_midpoint_ref": "public/sobre-images/04-storyboards/storyboard-clip-05-3x1.png",
+        "storyboard_status": "APPROVED_2172x724",
+        "motion_lock_enforced": true
       },
-      "camera_path": {
-        "dominant_movement": "continuous smooth vertical pedestal-up",
-        "rig_physics": "motorized gimbal column lifting steadily upward at constant linear speed past the foreground desk tools toward the rear workstation plane",
-        "focal_behavior": "progressive rack focus releasing the foreground pen holder into bottom-edge bokeh and locking sharply onto @GhostMascot, the glowing rear widescreen monitor, and the chrome figurine",
-        "motion_intensity": "medium"
+      "cinematography": {
+        "shot_type": "Low-angle tabletop close-up ascending into medium rear-workstation shot",
+        "lens_and_optics": "50mm cinema prime, T2.0, progressive rack focus releasing foreground into bokeh and locking on midground and rear plane",
+        "camera_path": "Continuous smooth ascending diagonal crane arc rising steadily upward and slightly leftward at constant linear speed connecting Start Frame to End Frame"
       },
-      "kinetic_physics": {
-        "subject_motion": "@danilo-character-sheet exits naturally off the left edge of frame through pure camera elevation.",
-        "mascot_motion": "@GhostMascot ascends smoothly upward into center-left midground and executes a slow controlled yaw rotation toward the rear monitor, cloth hem flowing softly under gentle upward acceleration.",
-        "environment_and_light": "Liquid-smooth specular reflections roll across the curved metallic surfaces of the chrome desk figurine as the camera elevates; monitor illumination and pendant light remain completely steady."
+      "physics_and_action": {
+        "transition_mechanism": "Trajetória de Câmera & Luz/Sombra (Ascending Crane Arc & Focal-Plane Lift)",
+        "kinetic_timeline": [
+          {
+            "timestamp": "[00:00-00:03]",
+            "motion": "Motorized crane begins a smooth ascending diagonal arc upward from the Start Frame; foreground desk cluster drops softly downward out of frame into bokeh as seated subject exits naturally off the left edge."
+          },
+          {
+            "timestamp": "[00:03-00:06]",
+            "motion": "Crane continues rising steadily as optical focus racks crisply onto the rear workstation plane; floating mascot ascends smoothly toward center-left midground while initiating a slow controlled yaw rotation toward the right display, hem rippling under gentle upward inertia."
+          },
+          {
+            "timestamp": "[00:06-00:08]",
+            "motion": "Camera arrives smoothly into End Frame elevation with sharp focus locked across the floating mascot and rear plane; liquid-smooth specular highlights roll gently across the rear desk surfaces before settling without flicker."
+          }
+        ]
       },
-      "handover_contract": {
-        "previous_clip": "clip-04",
-        "next_clip": "clip-06",
-        "transition_type": "Vertical Focal-Plane Lift",
-        "entry_state": {
-          "camera_velocity_vector": "low right-tabletop close-up transitioning smoothly into +Y vertical pedestal-up",
-          "ghost_momentum_vector": "hover behind pen holder transitioning into smooth upward ascent",
-          "lighting_direction": "locked key left-blue / rear-cyan / right-amber practicals"
-        },
-        "exit_state": {
-          "camera_velocity_vector": "mid-elevation framing on rear monitor plane, poised for wide pull-back",
-          "ghost_momentum_vector": "calm hover facing rear monitor in 3/4 profile",
-          "lighting_direction": "locked key left-blue / rear-cyan / right-amber practicals"
-        },
-        "ffmpeg_splice_rule": "trim=start_frame=1"
-      },
-      "audio_design": {
-        "dialogue": null,
-        "sfx": "Soft rising airy breeze of upward float and gentle fabric flutter settling as @GhostMascot turns toward the display.",
-        "ambient_noise": "Clean subtle electronic hum near the rear widescreen workstation inside a quiet studio.",
-        "native_audio_block": "SFX: Soft rising airy breeze and delicate cloth flutter as @GhostMascot ascends and turns smoothly. Ambient noise: Clean subtle electronic hum near the rear workstation in a quiet studio.",
+      "audio_domain": {
+        "sfx": "SFX: Soft rising airy breeze of upward glide and delicate cloth flutter settling smoothly.",
+        "ambient_noise": "Ambient noise: Clean subtle electronic hum near the rear workstation inside a quiet dark studio.",
+        "dialogue": "None",
         "scroll_scrub_silent_override": "AUDIO: Intentional silence."
       },
-      "google_flow_ready_prompt": "Continuous single-take interpolation from Start Frame to End Frame with zero cuts. Camera executes one continuous smooth vertical pedestal-up along a motorized gimbal column at constant linear speed, rising past the foreground desk tools as they drop smoothly out of the lower frame in soft bokeh while optical focus racks crisply onto @GhostMascot, the glowing rear widescreen monitor, and the chrome figurine. @GhostMascot ascends gracefully into the center-left midground and performs a slow controlled yaw rotation toward the rear monitor, its hanging cloth folds rippling gently under subtle upward inertia. Metallic specular reflections glide smoothly across the curved chrome figurine while all studio lighting remains steady and flicker-free. SFX: Soft rising airy breeze and delicate cloth flutter as @GhostMascot ascends and turns smoothly. Ambient noise: Clean subtle electronic hum near the rear workstation in a quiet studio.",
-      "negative_prompt": "no subtitles, no text overlays, no captions, floating text, warped packaging, visual drift, cuts, jump cut, cross-dissolve, fade to black, scene change, morphing, flickering lights, distorted hands, shaky handheld camera, fast whip pan, heavy motion blur, rotated camera prop, altered reflections",
-      "eachlabs_api_payload": {
-        "model": "veo3-1-first-last-frame-to-video",
-        "version": "0.0.1",
-        "input": {
-          "first_frame_url": "KF-04.png",
-          "last_frame_url": "KF-05.png",
-          "prompt": "Continuous single-take interpolation from Start Frame to End Frame with zero cuts. Camera executes one continuous smooth vertical pedestal-up along a motorized gimbal column at constant linear speed, rising past the foreground desk tools as they drop smoothly out of the lower frame in soft bokeh while optical focus racks crisply onto @GhostMascot, the glowing rear widescreen monitor, and the chrome figurine. @GhostMascot ascends gracefully into the center-left midground and performs a slow controlled yaw rotation toward the rear monitor, its hanging cloth folds rippling gently under subtle upward inertia. Metallic specular reflections glide smoothly across the curved chrome figurine while all studio lighting remains steady and flicker-free. SFX: Soft rising airy breeze and delicate cloth flutter as @GhostMascot ascends and turns smoothly. Ambient noise: Clean subtle electronic hum near the rear workstation in a quiet studio.",
-          "duration": 8,
-          "resolution": "1080p",
-          "aspect_ratio": "16:9",
-          "generate_audio": false
-        }
+      "google_flow_ready_prompt": "Continuous single-take interpolation from Start Frame to End Frame with zero cuts. Camera executes one continuous smooth ascending diagonal crane arc rising steadily upward and slightly leftward at constant linear speed connecting Start Frame to End Frame. [00:00-00:03] Motorized crane begins a smooth ascending diagonal arc upward; foreground desk cluster drops softly downward out of frame into bokeh as seated subject exits naturally off the left edge. [00:03-00:06] Crane continues rising steadily as optical focus racks crisply onto the rear workstation plane; floating mascot ascends smoothly toward center-left midground while initiating a slow controlled yaw rotation toward the right display, hem rippling under gentle upward inertia. [00:06-00:08] Camera arrives smoothly into End Frame elevation with sharp focus locked across the floating mascot and rear plane; liquid-smooth specular highlights roll gently across the rear desk surfaces before settling without flicker. SFX: Soft rising airy breeze of upward glide and delicate cloth flutter settling smoothly. Ambient noise: Clean subtle electronic hum near the rear workstation inside a quiet dark studio.",
+      "quality_control": {
+        "negative_prompt": "no subtitles, no text overlays, no captions, floating text, warped packaging, visual drift, cuts, jump cut, morphing, flickering lights, shaky camera, altered reflections"
       }
     },
     {
-      "clip_id": "clip-06",
+      "scene_id": "clip-06",
       "scene_number": 6,
       "editorial_moment": "06 - Expansão com Propósito (84% - 100%)",
+      "api_configuration": {
+        "model_id": "veo-3.1-generate-001",
+        "duration_seconds": 8,
+        "aspect_ratio": "16:9",
+        "resolution": "1080p",
+        "person_generation": "allow_adult"
+      },
       "visual_anchors": {
-        "first_frame": "KF-05.png",
-        "last_frame": "KF-06.png",
-        "storyboard_midpoint_ref": "storyboard-clip-06-3x1.png",
-        "storyboard_status": "APPROVED"
+        "start_frame": "public/sobre-images/03-clips/clip-06/KF-05.png",
+        "end_frame": "public/sobre-images/03-clips/clip-06/KF-06.png",
+        "storyboard_midpoint_ref": "public/sobre-images/04-storyboards/storyboard-clip-06-3x1.png",
+        "storyboard_status": "APPROVED_2172x724",
+        "motion_lock_enforced": true
       },
-      "camera_path": {
-        "dominant_movement": "continuous smooth wide diagonal pull-back",
-        "rig_physics": "motorized gimbal dolly retreating steadily backward and slightly leftward along one straight diagonal rail at constant linear speed",
-        "focal_behavior": "smooth transition into balanced deep focus encompassing the full studio width, @danilo-character-sheet, @GhostMascot, and all foreground/background props",
-        "motion_intensity": "medium"
+      "cinematography": {
+        "shot_type": "Medium rear-workstation shot widening to full architectural establishing shot",
+        "lens_and_optics": "35mm cinema prime feel, T2.4, smooth expansion into balanced deep focus",
+        "camera_path": "Continuous smooth wide diagonal pull-back along a motorized dolly rail at constant linear velocity connecting Start Frame to End Frame"
       },
-      "kinetic_physics": {
-        "subject_motion": "@danilo-character-sheet re-enters cleanly from the left as the frame widens, seated calmly with natural breathing and minimal typing motion.",
-        "mascot_motion": "@GhostMascot rotates gently back toward the front axis and settles into a calm, steady weightless hover on the right midground beside @danilo-character-sheet, cloth folds damping smoothly to rest.",
-        "environment_and_light": "Full-desk specular reflections expand harmoniously as the wide architectural frame stabilizes; all props and practical lighting settle into calm equilibrium."
+      "physics_and_action": {
+        "transition_mechanism": "Trajetória de Câmera (Wide Spatial Resolution Pull-Back)",
+        "kinetic_timeline": [
+          {
+            "timestamp": "[00:00-00:03]",
+            "motion": "Motorized dolly begins a smooth diagonal pull-back from the Start Frame; floating mascot initiates a gentle counter-rotation back toward the front axis while maintaining calm weightless hover."
+          },
+          {
+            "timestamp": "[00:03-00:06]",
+            "motion": "Continuous pull-back widens the spatial field smoothly as the seated subject re-enters naturally from the left side working with calm breathing and subtle typing micro-motion; depth of field expands steadily across foreground and rear planes."
+          },
+          {
+            "timestamp": "[00:06-00:08]",
+            "motion": "Camera settles cleanly into the full architectural End Frame establishing shot; floating mascot damps softly into serene idle hover on the right midground while full-tabletop specular reflections stabilize in equilibrium."
+          }
+        ]
       },
-      "handover_contract": {
-        "previous_clip": "clip-05",
-        "next_clip": null,
-        "transition_type": "Wide Spatial Resolution Pull-Back",
-        "entry_state": {
-          "camera_velocity_vector": "mid-elevation rear workstation framing transitioning smoothly into diagonal pull-back",
-          "ghost_momentum_vector": "3/4 profile hover facing rear monitor",
-          "lighting_direction": "locked key left-blue / rear-cyan / right-amber practicals"
-        },
-        "exit_state": {
-          "camera_velocity_vector": "full wide architectural establishing shot decelerating gently to visual rest at 100% scroll",
-          "ghost_momentum_vector": "steady serene idle hover on right midground beside @danilo-character-sheet",
-          "lighting_direction": "locked key left-blue / rear-cyan / right-amber practicals"
-        },
-        "ffmpeg_splice_rule": "trim=start_frame=1"
-      },
-      "audio_design": {
-        "dialogue": null,
-        "sfx": "Soft expansive air glide settling into quiet stillness, gentle damping rustle of cloth coming to rest.",
-        "ambient_noise": "Balanced spacious dark studio room tone opening subtly as the camera pulls wide.",
-        "native_audio_block": "SFX: Soft expansive air glide settling gently into stillness with delicate cloth damping. Ambient noise: Balanced spacious dark studio room tone.",
+      "audio_domain": {
+        "sfx": "SFX: Soft expansive air glide settling gently into quiet stillness with delicate fabric damping.",
+        "ambient_noise": "Ambient noise: Balanced spacious dark studio room tone opening subtly as the frame widens.",
+        "dialogue": "None",
         "scroll_scrub_silent_override": "AUDIO: Intentional silence."
       },
-      "google_flow_ready_prompt": "Continuous single-take interpolation from Start Frame to End Frame with zero cuts. Camera executes one continuous smooth wide diagonal pull-back along a motorized dolly rail at constant linear velocity, widening smoothly from the rear workstation to restore the complete architectural studio framing in balanced deep focus. @danilo-character-sheet re-enters naturally from the left side seated calmly with subtle breathing and keyboard micro-motion. @GhostMascot turns smoothly back toward the front axis and settles into a serene weightless hover on the right midground beside @danilo-character-sheet as its lower cloth folds damp softly to gentle idle motion. Full-tabletop specular reflections expand smoothly and stabilize with zero lighting flicker or prop drift. SFX: Soft expansive air glide settling gently into stillness with delicate cloth damping. Ambient noise: Balanced spacious dark studio room tone.",
-      "negative_prompt": "no subtitles, no text overlays, no captions, floating text, warped packaging, visual drift, cuts, jump cut, cross-dissolve, fade to black, scene change, morphing, flickering lights, distorted hands, shaky handheld camera, fast whip pan, heavy motion blur, rotated camera prop, altered reflections",
-      "eachlabs_api_payload": {
-        "model": "veo3-1-first-last-frame-to-video",
-        "version": "0.0.1",
-        "input": {
-          "first_frame_url": "KF-05.png",
-          "last_frame_url": "KF-06.png",
-          "prompt": "Continuous single-take interpolation from Start Frame to End Frame with zero cuts. Camera executes one continuous smooth wide diagonal pull-back along a motorized dolly rail at constant linear velocity, widening smoothly from the rear workstation to restore the complete architectural studio framing in balanced deep focus. @danilo-character-sheet re-enters naturally from the left side seated calmly with subtle breathing and keyboard micro-motion. @GhostMascot turns smoothly back toward the front axis and settles into a serene weightless hover on the right midground beside @danilo-character-sheet as its lower cloth folds damp softly to gentle idle motion. Full-tabletop specular reflections expand smoothly and stabilize with zero lighting flicker or prop drift. SFX: Soft expansive air glide settling gently into stillness with delicate cloth damping. Ambient noise: Balanced spacious dark studio room tone.",
-          "duration": 8,
-          "resolution": "1080p",
-          "aspect_ratio": "16:9",
-          "generate_audio": false
-        }
+      "google_flow_ready_prompt": "Continuous single-take interpolation from Start Frame to End Frame with zero cuts. Camera executes one continuous smooth wide diagonal pull-back along a motorized dolly rail at constant linear velocity connecting Start Frame to End Frame. [00:00-00:03] Motorized dolly begins a smooth diagonal pull-back; floating mascot initiates a gentle counter-rotation back toward the front axis while maintaining calm weightless hover. [00:03-00:06] Continuous pull-back widens the spatial field smoothly as the seated subject re-enters naturally from the left side working with calm breathing and subtle typing micro-motion; depth of field expands steadily across foreground and rear planes. [00:06-00:08] Camera settles cleanly into the full architectural End Frame establishing shot; floating mascot damps softly into serene idle hover on the right midground while full-tabletop specular reflections stabilize in equilibrium. SFX: Soft expansive air glide settling gently into quiet stillness with delicate fabric damping. Ambient noise: Balanced spacious dark studio room tone opening subtly as the frame widens.",
+      "quality_control": {
+        "negative_prompt": "no subtitles, no text overlays, no captions, floating text, warped packaging, visual drift, cuts, jump cut, morphing, flickering lights, distorted hands, shaky camera, rotated camera prop"
       }
     }
   ]
