@@ -86,6 +86,13 @@
       "skillPath": "skills/git-workflow-and-versioning/SKILL.md",
       "computedHash": "860b88bf82d823eaed15b9b9fa9ce4273f94c7bdcf3aeaa3e6649eb578763d4b"
     },
+    "google-flow-scripting": {
+      "source": "agbelemi/google-flow-scripting-skill",
+      "commit": "6e97dbb280c8349b7757210c061888817e0cbd1f",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "e75c82cc48ade52406ed505a9a6e68d5f3582f503dd2070448b66c4f1059bec9"
+    },
     "idea-refine": {
       "source": "addyosmani/agent-skills",
       "sourceType": "github",
