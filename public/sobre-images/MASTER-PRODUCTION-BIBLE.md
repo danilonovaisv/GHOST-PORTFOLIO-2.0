@@ -306,7 +306,7 @@ Return ONLY the completed 3x1 storyboard contact-sheet image.
 
 ### 6.2 Google Flow Agent Memory Block (Sanitized — Paste Once in `Settings -> Memory`)
 ```text
-SYSTEM DIRECTIVE: GOOGLE FLOW VEO 3.1 FIRST AND LAST FRAME INTERPOLATION
+seguindo SYSTEM DIRECTIVE: GOOGLE FLOW VEO 3.1 FIRST AND LAST FRAME INTERPOLATION
 
 SURFACE: Google Flow
 MODEL: Veo 3.1 Fast / Veo 3.1 Quality
@@ -321,7 +321,7 @@ AUDIO: Intentional silence.
 - Use exactly one smooth, constant-velocity motorized camera trajectory (gimbal, slider, dolly, pedestal, or gentle orbital arc) for bidirectional scroll scrub.
 
 2. VISUAL CONTINUITY, ACCESSORIES, AND LIGHTING LOCK
-- Maintain consistent appearance and wardrobe for @CreativeLead directly from the attached Start Frame, Storyboard, and End Frame: wavy dark-brown hair, light stubble, transparent acetate eyeglasses with royal-blue temples, navy-blue blazer, white crew-neck t-shirt, silver chain, wristwatch, and forearm tattoos.
+- Maintain consistent appearance and wardrobe for @danilo-character-sheet directly from the attached Start Frame, Storyboard, and End Frame: wavy dark-brown hair, light stubble, transparent acetate eyeglasses with royal-blue temples, navy-blue blazer, white crew-neck t-shirt, silver chain, wristwatch, and forearm tattoos.
 - Maintain consistent design for @GhostMascot: translucent white woven fabric with soft folds, two vertical matte-black oval eyes, matte-black over-ear headphones with glowing neon magenta earcup ring, and warm golden-amber underglow beneath its wavy hem. Never turn orange; never remove headphones.
 - Maintain consistent @GhostStudio practical lighting and prop orientations (including the back-facing vintage analog camera on the left desk): void-black shadows, electric blue and ghost cyan neon and monitor glow, and warm amber pendant light.
 

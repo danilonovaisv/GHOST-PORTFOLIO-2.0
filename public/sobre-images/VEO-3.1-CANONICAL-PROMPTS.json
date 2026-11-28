@@ -1,0 +1,277 @@
+{
+  "schema_version": "3.0.0",
+  "audit_standard": "Google Veo 3.1 6-Pillar Technical Pre-Render Audit",
+  "model_id": "veo-3.1-generate-001",
+  "scenes": [
+    {
+      "scene_id": "clip-01",
+      "api_configuration": {
+        "model_id": "veo-3.1-generate-001",
+        "duration_seconds": 8,
+        "aspect_ratio": "16:9",
+        "resolution": "1080p",
+        "person_generation": "allow_adult"
+      },
+      "visual_anchors": {
+        "start_frame": "public/sobre-images/02-keyframes/KF-00.png",
+        "end_frame": "public/sobre-images/02-keyframes/KF-01.png",
+        "motion_lock_enforced": true
+      },
+      "cinematography": {
+        "shot_type": "Medium-wide establishing frontal shot",
+        "lens_and_optics": "35mm cinema prime, T2.0, steady medium-deep depth of field",
+        "camera_path": "Continuous slow axial dolly-in along a motorized linear rail at constant speed connecting Start Frame to End Frame"
+      },
+      "physics_and_action": {
+        "transition_mechanism": "Trajetória de Câmera (Continuous Axial Push-In & Specular Parallax)",
+        "kinetic_timeline": [
+          {
+            "timestamp": "[00:00-00:03]",
+            "motion": "Camera initiates a smooth constant-velocity axial dolly-in from the Start Frame; seated subject maintains calm breathing with subtle finger taps; floating mascot rises gently in slow vertical buoyancy oscillation with minimal hem ripple."
+          },
+          {
+            "timestamp": "[00:03-00:06]",
+            "motion": "Axial push-in continues steadily as foreground desk props expand with natural optical parallax and specular reflections glide smoothly across the reflective tabletop; mascot settles into gentle downward hover drift."
+          },
+          {
+            "timestamp": "[00:06-00:08]",
+            "motion": "Camera glides cleanly into End Frame framing with zero deceleration jolt; seated subject inclines slightly forward toward the screen while mascot stabilizes in calm buoyancy ready for rightward momentum."
+          }
+        ]
+      },
+      "audio_domain": {
+        "sfx": "SFX: Soft tactile mechanical keystrokes and faint delicate fabric flutter in still air.",
+        "ambient_noise": "Ambient noise: Quiet late-night studio room tone with subtle steady low-frequency electronics hum.",
+        "dialogue": "None"
+      },
+      "quality_control": {
+        "negative_prompt": "no subtitles, no text overlays, no captions, floating text, warped packaging, visual drift, cuts, jump cut, morphing, flickering lights, distorted hands, shaky camera"
+      }
+    },
+    {
+      "scene_id": "clip-02",
+      "api_configuration": {
+        "model_id": "veo-3.1-generate-001",
+        "duration_seconds": 8,
+        "aspect_ratio": "16:9",
+        "resolution": "1080p",
+        "person_generation": "allow_adult"
+      },
+      "visual_anchors": {
+        "start_frame": "public/sobre-images/02-keyframes/KF-01.png",
+        "end_frame": "public/sobre-images/02-keyframes/KF-02.png",
+        "motion_lock_enforced": true
+      },
+      "cinematography": {
+        "shot_type": "Medium shot progressing to medium-close",
+        "lens_and_optics": "35mm to 45mm cinema prime feel, T1.8, progressive rack focus tightening on midground",
+        "camera_path": "Continuous smooth rightward orbital arc along a motorized curved track at constant angular velocity connecting Start Frame to End Frame"
+      },
+      "physics_and_action": {
+        "transition_mechanism": "Trajetória de Câmera (Continuous Orbital Parallax Glide)",
+        "kinetic_timeline": [
+          {
+            "timestamp": "[00:00-00:03]",
+            "motion": "Camera smoothly transitions into a rightward curved orbital arc; floating mascot accelerates gently rightward from left midground as subtle air drag trails its lower cloth folds behind the glide vector."
+          },
+          {
+            "timestamp": "[00:03-00:06]",
+            "motion": "Mid-arc orbital parallax shifts background wall planes smoothly; mascot glides across the midground toward the subject's shoulder while pitching gradually forward under smooth rotational inertia; seated subject stays calmly focused with steady breathing."
+          },
+          {
+            "timestamp": "[00:06-00:08]",
+            "motion": "Camera arrives cleanly into End Frame medium-close framing with foreground desk edge softening naturally; mascot decelerates into a poised forward-tilted hover beside the shoulder as screen reflections settle."
+          }
+        ]
+      },
+      "audio_domain": {
+        "sfx": "SFX: Soft airy whoosh of slow airborne glide and delicate trailing cloth flutter.",
+        "ambient_noise": "Ambient noise: Quiet dark studio room tone with subtle low-frequency electronics hum.",
+        "dialogue": "None"
+      },
+      "quality_control": {
+        "negative_prompt": "no subtitles, no text overlays, no captions, floating text, warped packaging, visual drift, cuts, jump cut, morphing, flickering lights, distorted hands, shaky camera"
+      }
+    },
+    {
+      "scene_id": "clip-03",
+      "api_configuration": {
+        "model_id": "veo-3.1-generate-001",
+        "duration_seconds": 8,
+        "aspect_ratio": "16:9",
+        "resolution": "1080p",
+        "person_generation": "allow_adult"
+      },
+      "visual_anchors": {
+        "start_frame": "public/sobre-images/02-keyframes/KF-02.png",
+        "end_frame": "public/sobre-images/02-keyframes/KF-03.png",
+        "motion_lock_enforced": true
+      },
+      "cinematography": {
+        "shot_type": "Medium-close descending into low-angle tabletop close-up",
+        "lens_and_optics": "50mm to 65mm cinema prime, T1.5, smooth progressive optical rack focus into shallow depth of field",
+        "camera_path": "Continuous smooth descending jib arc lowering steadily from eye level to the left tabletop plane at constant linear speed connecting Start Frame to End Frame"
+      },
+      "physics_and_action": {
+        "transition_mechanism": "In-Object Zoom (Continuous Descending Jib Arc & Optical Macro Focal Rack)",
+        "kinetic_timeline": [
+          {
+            "timestamp": "[00:00-00:03]",
+            "motion": "Motorized jib initiates a smooth downward arc from eye level; floating mascot begins descending in synchronized vertical glide while upward air resistance softly ripples its lower hem."
+          },
+          {
+            "timestamp": "[00:03-00:06]",
+            "motion": "Camera sweeps through mid-descent as the left tabletop foreground grows smoothly in frame and optical focus racks forward off the background seated subject, melting the rear studio into soft optical bokeh."
+          },
+          {
+            "timestamp": "[00:06-00:08]",
+            "motion": "Jib settles cleanly at End Frame low tabletop height with razor-sharp focus locked on the immobile left foreground prop and specular underglow sliding smoothly across the tabletop; mascot stabilizes hovering directly behind."
+          }
+        ]
+      },
+      "audio_domain": {
+        "sfx": "SFX: Gentle downward air displacement and soft fabric settle near the solid tabletop surface.",
+        "ambient_noise": "Ambient noise: Soft muffled studio room tone deepening slightly with proximity to the desk.",
+        "dialogue": "None"
+      },
+      "quality_control": {
+        "negative_prompt": "no subtitles, no text overlays, no captions, floating text, warped packaging, visual drift, cuts, jump cut, morphing, flickering lights, rotated camera prop, front lens facing viewer, shaky camera"
+      }
+    },
+    {
+      "scene_id": "clip-04",
+      "api_configuration": {
+        "model_id": "veo-3.1-generate-001",
+        "duration_seconds": 8,
+        "aspect_ratio": "16:9",
+        "resolution": "1080p",
+        "person_generation": "allow_adult"
+      },
+      "visual_anchors": {
+        "start_frame": "public/sobre-images/02-keyframes/KF-03.png",
+        "end_frame": "public/sobre-images/02-keyframes/KF-04.png",
+        "motion_lock_enforced": true
+      },
+      "cinematography": {
+        "shot_type": "Low-angle tabletop close-up lateral tracking shot",
+        "lens_and_optics": "50mm cinema prime, T1.8, locked low horizon with continuous shallow foreground focal plane",
+        "camera_path": "Continuous low-angle parallel tracking shot (truck right) along a motorized tabletop slider at constant linear velocity connecting Start Frame to End Frame"
+      },
+      "physics_and_action": {
+        "transition_mechanism": "Trajetória de Câmera (Parallel Tabletop Tracking & Specular Reflection Sweep)",
+        "kinetic_timeline": [
+          {
+            "timestamp": "[00:00-00:03]",
+            "motion": "Motorized tabletop slider trucks smoothly rightward from the Start Frame; left foreground prop exits cleanly off the left edge while floating mascot accelerates gently into a smooth lateral glide rightward."
+          },
+          {
+            "timestamp": "[00:03-00:06]",
+            "motion": "Slider skims continuously past the center workstation in front of the softly blurred seated subject; elongated specular reflections sweep smoothly across the glossy tabletop while mascot glides steadily across midground bokeh from left to right with soft trailing cloth drag."
+          },
+          {
+            "timestamp": "[00:06-00:08]",
+            "motion": "Camera arrives cleanly into End Frame right-foreground composition, locking crisp optical focus onto the immobile right tabletop cluster as mascot decelerates smoothly into calm hover directly behind it."
+          }
+        ]
+      },
+      "audio_domain": {
+        "sfx": "SFX: Smooth hushed airborne glide panning softly left to right with faint muted distant keystrokes.",
+        "ambient_noise": "Ambient noise: Steady quiet dark studio room tone with subtle low-frequency hum.",
+        "dialogue": "None"
+      },
+      "quality_control": {
+        "negative_prompt": "no subtitles, no text overlays, no captions, floating text, warped packaging, visual drift, cuts, jump cut, morphing, flickering lights, distorted hands, shaky camera, rotated camera prop"
+      }
+    },
+    {
+      "scene_id": "clip-05",
+      "api_configuration": {
+        "model_id": "veo-3.1-generate-001",
+        "duration_seconds": 8,
+        "aspect_ratio": "16:9",
+        "resolution": "1080p",
+        "person_generation": "allow_adult"
+      },
+      "visual_anchors": {
+        "start_frame": "public/sobre-images/02-keyframes/KF-04.png",
+        "end_frame": "public/sobre-images/02-keyframes/KF-05.png",
+        "motion_lock_enforced": true
+      },
+      "cinematography": {
+        "shot_type": "Low-angle tabletop close-up ascending into medium rear-workstation shot",
+        "lens_and_optics": "50mm cinema prime, T2.0, progressive rack focus releasing foreground into bokeh and locking on midground and rear plane",
+        "camera_path": "Continuous smooth ascending diagonal crane arc rising steadily upward and slightly leftward at constant linear speed connecting Start Frame to End Frame"
+      },
+      "physics_and_action": {
+        "transition_mechanism": "Trajetória de Câmera & Luz/Sombra (Ascending Crane Arc & Focal-Plane Lift)",
+        "kinetic_timeline": [
+          {
+            "timestamp": "[00:00-00:03]",
+            "motion": "Motorized crane begins a smooth ascending diagonal arc upward from the Start Frame; foreground desk cluster drops softly downward out of frame into bokeh as seated subject exits naturally off the left edge."
+          },
+          {
+            "timestamp": "[00:03-00:06]",
+            "motion": "Crane continues rising steadily as optical focus racks crisply onto the rear workstation plane; floating mascot ascends smoothly toward center-left midground while initiating a slow controlled yaw rotation toward the right display, hem rippling under gentle upward inertia."
+          },
+          {
+            "timestamp": "[00:06-00:08]",
+            "motion": "Camera arrives smoothly into End Frame elevation with sharp focus locked across the floating mascot and rear plane; liquid-smooth specular highlights roll gently across the rear desk surfaces before settling without flicker."
+          }
+        ]
+      },
+      "audio_domain": {
+        "sfx": "SFX: Soft rising airy breeze of upward glide and delicate cloth flutter settling smoothly.",
+        "ambient_noise": "Ambient noise: Clean subtle electronic hum near the rear workstation inside a quiet dark studio.",
+        "dialogue": "None"
+      },
+      "quality_control": {
+        "negative_prompt": "no subtitles, no text overlays, no captions, floating text, warped packaging, visual drift, cuts, jump cut, morphing, flickering lights, shaky camera, altered reflections"
+      }
+    },
+    {
+      "scene_id": "clip-06",
+      "api_configuration": {
+        "model_id": "veo-3.1-generate-001",
+        "duration_seconds": 8,
+        "aspect_ratio": "16:9",
+        "resolution": "1080p",
+        "person_generation": "allow_adult"
+      },
+      "visual_anchors": {
+        "start_frame": "public/sobre-images/02-keyframes/KF-05.png",
+        "end_frame": "public/sobre-images/02-keyframes/KF-06.png",
+        "motion_lock_enforced": true
+      },
+      "cinematography": {
+        "shot_type": "Medium rear-workstation shot widening to full architectural establishing shot",
+        "lens_and_optics": "35mm cinema prime feel, T2.4, smooth expansion into balanced deep focus",
+        "camera_path": "Continuous smooth wide diagonal pull-back along a motorized dolly rail at constant linear velocity connecting Start Frame to End Frame"
+      },
+      "physics_and_action": {
+        "transition_mechanism": "Trajetória de Câmera (Wide Spatial Resolution Pull-Back)",
+        "kinetic_timeline": [
+          {
+            "timestamp": "[00:00-00:03]",
+            "motion": "Motorized dolly begins a smooth diagonal pull-back from the Start Frame; floating mascot initiates a gentle counter-rotation back toward the front axis while maintaining calm weightless hover."
+          },
+          {
+            "timestamp": "[00:03-00:06]",
+            "motion": "Continuous pull-back widens the spatial field smoothly as the seated subject re-enters naturally from the left side working with calm breathing and subtle typing micro-motion; depth of field expands steadily across foreground and rear planes."
+          },
+          {
+            "timestamp": "[00:06-00:08]",
+            "motion": "Camera settles cleanly into the full architectural End Frame establishing shot; floating mascot damps softly into serene idle hover on the right midground while full-tabletop specular reflections stabilize in equilibrium."
+          }
+        ]
+      },
+      "audio_domain": {
+        "sfx": "SFX: Soft expansive air glide settling gently into quiet stillness with delicate fabric damping.",
+        "ambient_noise": "Ambient noise: Balanced spacious dark studio room tone opening subtly as the frame widens.",
+        "dialogue": "None"
+      },
+      "quality_control": {
+        "negative_prompt": "no subtitles, no text overlays, no captions, floating text, warped packaging, visual drift, cuts, jump cut, morphing, flickering lights, distorted hands, shaky camera, rotated camera prop"
+      }
+    }
+  ]
+}
