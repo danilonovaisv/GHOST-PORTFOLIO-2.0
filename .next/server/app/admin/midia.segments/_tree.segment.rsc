@@ -1,4 +1,4 @@
-:HL["/_next/static/css/79066a46f4ae2b6a.css","style"]
+:HL["/_next/static/css/b92f9bf524c8e65b.css","style"]
 :HL["https://assets.portfoliodanilo.com/portfolio-media/mercado-livre/ai-video-mp/assets-do-projeto/cover-16x9/thumb-mercado-pago-16-9.9a0285e1eb6eb784.webp","image"]
 :HL["https://assets.portfoliodanilo.com/site-assets/landing-pages/swift/master-v3-hero-0bc56401-3b58-481b-9be5-365180d22ab4.webp","image"]
 :HL["https://assets.portfoliodanilo.com/portfolio-media/zevi/branding/assets-do-projeto/cover-16x9/thumb-16-9-2.8810c51054ecf8bd.webp","image"]
@@ -17,4 +17,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":"midia","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"admin","h":96,"c":"$Q2"}]]
-0:{"b":"t2BN3XKB6KMMpJotHG9XN","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"IBs48Y4ygJYsNaLX-SUGt","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
