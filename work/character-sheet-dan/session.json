@@ -1,0 +1,56 @@
+{
+  "id": "character-sheet-dan",
+  "stage": "awaiting_choice",
+  "target_outfit": {
+    "source": "public/sobre-images/DAN-CHARACTER/PORTFOLIO-MULLETS2.jpeg",
+    "jacket": "Navy blue / royal dark tailored slim-fit blazer",
+    "inner": "Crewneck white cotton t-shirt",
+    "lower": "Infer dark tailored trousers / slim black pants and clean dark leather shoes or minimalist sneakers (to be authorized/confirmed)",
+    "accessories": "Delicate chain necklace with small pendant, analog wrist watch on left wrist, clear transparent eyeglasses with blue temples",
+    "tattoos": "Geometric honeycomb/hexagon and bee pattern tattoo on left forearm and back of hand, runic markings on fingers",
+    "hair": "Modern textured mullet haircut with choppy fringe and length at the back nape"
+  },
+  "observed_proportions": "Lean, slender athletic build, defined clavicles, visible arm and leg tattoos, fair skin tone",
+  "inferences_needed": {
+    "back_view": "Back view of the blazer (clean tailored back, double or single rear vent) and trousers",
+    "trousers_and_shoes": "Lower body clothing inferred to match the semi-formal/creative executive blazer look"
+  },
+  "originals_hashes": {
+    "target_outfit_hair": {
+      "path": "public/sobre-images/DAN-CHARACTER/PORTFOLIO-MULLETS2.jpeg",
+      "sha256": "fb296489464cb3451c233b0c04ca8951a1306e515095fd1059101642a736f238"
+    },
+    "face_front_1": {
+      "path": "public/sobre-images/DAN-CHARACTER/IMG_4042.HEIC",
+      "sha256": "6d557d932ad2294e142034ed8ff89224fddcbc35cb5d9ff53027e4f3b84b6fe9"
+    },
+    "face_front_2": {
+      "path": "public/sobre-images/DAN-CHARACTER/danilo-1.HEIC",
+      "sha256": "76a2be0e1137947c153be047138ff72442281b37bc9220f528f71a30d292c3d0"
+    },
+    "face_profile_left": {
+      "path": "public/sobre-images/DAN-CHARACTER/danilo-2.HEIC",
+      "sha256": "b4eb1428fd4c9622fd762741cf9829e2e61b9a1f2283e36ab0910420dcd7ed73"
+    },
+    "face_profile_right": {
+      "path": "public/sobre-images/DAN-CHARACTER/danilo.HEIC",
+      "sha256": "4882e703fb24a4d2ca6c31b94842a879b9a8acfeb49fa3cab4c2187d4c855f5b"
+    },
+    "body_mirror_1": {
+      "path": "public/sobre-images/DAN-CHARACTER/IMG_3948.heic",
+      "sha256": "1b78fbc607282d6491b08c859300114effed1406449e38bc1a06f53b64385616"
+    },
+    "body_mirror_2": {
+      "path": "public/sobre-images/DAN-CHARACTER/IMG_3949.heic",
+      "sha256": "3de277b10324762205cabf91d3598c1fa860ea3c5639818097ec24f20390a234"
+    },
+    "body_mirror_3": {
+      "path": "public/sobre-images/DAN-CHARACTER/IMG_3950.heic",
+      "sha256": "f767945a718badaa8e8f8a656045688085052a4042b388c9b087d44b809d4971"
+    },
+    "body_hand_detail": {
+      "path": "public/sobre-images/DAN-CHARACTER/IMG_3952.heic",
+      "sha256": "0874c717895751c02656b7fd1876235c335fe7e7541578f09133db9cd4429d39"
+    }
+  }
+}
