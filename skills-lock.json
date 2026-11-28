@@ -178,6 +178,13 @@
       "skillPath": "skills/planning-and-task-breakdown/SKILL.md",
       "computedHash": "11b51e8874c451ef4d0d18f4a56f9210310f5364cc1b176a7df1ff36014cef41"
     },
+    "scripting-and-storyboarding": {
+      "source": "social-media-skills/skills",
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "sourceType": "github",
+      "skillPath": "skills/scripting-and-storyboarding/SKILL.md",
+      "computedHash": "f55df8d155f893b5750198918c4d7cbd6e4556cfec47bc7a7f4a5273e4c68abb"
+    },
     "security-and-hardening": {
       "source": "addyosmani/agent-skills",
       "sourceType": "github",
