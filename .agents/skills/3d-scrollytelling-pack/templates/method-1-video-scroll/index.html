@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<style>
+  body { margin: 0; padding: 0; background: #08080a; color: white; font-family: sans-serif; }
+  .sc-hero { position: relative; height: 500vh; }
+  .sc-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #08080a; }
+  .sc-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 2s ease; }
+  .sc-video.is-ready { opacity: 1; }
+  .sc-loader { position: absolute; inset: 0; display: grid; place-items: center; z-index: 5; background: #08080a; transition: opacity 1s ease; }
+  .sc-loader.is-gone { opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+  <section class="sc-hero" id="sc-hero">
+    <div class="sc-sticky">
+      <video class="sc-video" id="sc-video" src="hero.mp4" muted playsinline preload="auto"></video>
+      <div class="sc-loader" id="sc-loader">Carregando Experiência...</div>
+    </div>
+  </section>
+  <script>
+    (function () {
+      var hero = document.getElementById('sc-hero');
+      var video = document.getElementById('sc-video');
+      var loader = document.getElementById('sc-loader');
+      var duration = 0, ready = false, target = 0, ticking = false;
+
+      if (video.readyState >= 1 && video.duration) duration = video.duration;
+
+      function markReady() {
+        if (ready) return;
+        ready = true;
+        duration = video.duration || 0;
+        video.classList.add('is-ready');
+        loader.classList.add('is-gone');
+        onScroll();
+      }
+
+      video.addEventListener('loadedmetadata', function(){ duration = video.duration; });
+      video.addEventListener('canplaythrough', markReady);
+      setTimeout(markReady, 6000); // fallback
+
+      function onScroll() {
+        var rect = hero.getBoundingClientRect();
+        var scrollable = hero.offsetHeight - window.innerHeight;
+        var p = scrollable > 0 ? -rect.top / scrollable : 0;
+        target = Math.min(1, Math.max(0, p));
+
+        if (document.hidden) { apply(); }
+        else if (!ticking) { ticking = true; requestAnimationFrame(apply); }
+      }
+
+      function apply() {
+        ticking = false;
+        if (duration) video.currentTime = target * duration;
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      onScroll();
+    })();
+  </script>
+</body>
+</html>
