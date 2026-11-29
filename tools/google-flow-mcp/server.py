@@ -44,6 +44,41 @@ WORKSPACE_ROOT = Path(
     os.environ.get("GHOST_WORKSPACE_ROOT") or Path(__file__).resolve().parents[2]
 ).resolve()
 
+
+def _is_unset_env(value: str | None) -> bool:
+    """Return True when an env value is missing, blank, or an unexpanded placeholder."""
+    if not value:
+        return True
+    stripped = value.strip()
+    return not stripped or (stripped.startswith("${") and stripped.endswith("}"))
+
+
+def _load_local_env(repo_root: Path) -> None:
+    """Silently load .env.local and .env from workspace root if env vars are unset."""
+    for filename in (".env.local", ".env"):
+        env_file = repo_root / filename
+        if not env_file.is_file():
+            continue
+        try:
+            for raw_line in env_file.read_text(encoding="utf-8").splitlines():
+                line = raw_line.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                k, _, v = line.partition("=")
+                k = k.strip()
+                v = v.strip().strip('"').strip("'")
+                if k and v:
+                    # Only set if currently not present or empty
+                    curr = os.environ.get(k)
+                    if _is_unset_env(curr):
+                        os.environ[k] = v
+        except Exception as err:
+            logger.warning("Failed reading %s: %s", env_file, err)
+
+
+# Attempt loading local env files at startup
+_load_local_env(WORKSPACE_ROOT)
+
 mcp = FastMCP("google-flow-media")
 
 
@@ -53,14 +88,6 @@ def _resolve_workspace_path(raw_path: str) -> Path:
     if candidate.is_absolute():
         return candidate.resolve()
     return (WORKSPACE_ROOT / candidate).resolve()
-
-
-def _is_unset_env(value: str | None) -> bool:
-    """Return True when an env value is missing, blank, or an unexpanded placeholder."""
-    if not value:
-        return True
-    stripped = value.strip()
-    return not stripped or (stripped.startswith("${") and stripped.endswith("}"))
 
 
 def _build_genai_client() -> genai.Client:
@@ -73,17 +100,17 @@ def _build_genai_client() -> genai.Client:
         or os.environ.get("GOOGLE_GENAI_USE_ENTERPRISE", "").lower() == "true"
     )
 
-    if use_vertex_flag or (not _is_unset_env(project) and _is_unset_env(api_key)):
+    if not _is_unset_env(api_key):
+        logger.info("Initializing Google GenAI client via Gemini Developer API key.")
+        return genai.Client(api_key=api_key.strip())
+
+    if use_vertex_flag or not _is_unset_env(project):
         if _is_unset_env(project):
             raise RuntimeError(
                 "Missing Vertex AI configuration: set GOOGLE_CLOUD_PROJECT (and optionally GOOGLE_CLOUD_LOCATION)."
             )
         logger.info("Initializing Google GenAI client via Vertex AI ADC (project=%s, location=%s)", project, location)
         return genai.Client(vertexai=True, project=project, location=location)
-
-    if not _is_unset_env(api_key):
-        logger.info("Initializing Google GenAI client via Gemini Developer API key.")
-        return genai.Client(api_key=api_key.strip())
 
     raise RuntimeError(
         "Missing credentials: export GEMINI_API_KEY (Gemini Developer API) or set "

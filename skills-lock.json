@@ -106,6 +106,13 @@
       "computedHash": "ed0577a6473f4c90b809115925b34402658d320a4da3e47a7614fbe6733a1a82",
       "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74"
     },
+    "gemini-omni": {
+      "source": "WorkWeonline/hermes-agent-OpenMontage",
+      "commit": "08e2151fa02de28a5d6a312b3d575692bf147ad7",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/gemini-omni/SKILL.md",
+      "computedHash": "f76b6bf69d6ac70e23de3570011ed238944165cb22774f195bb2170c015a9c14"
+    },
     "git-workflow-and-versioning": {
       "source": "addyosmani/agent-skills",
       "sourceType": "github",
