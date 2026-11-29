@@ -1,0 +1,19 @@
+[project]
+name = "google-flow-mcp"
+version = "0.1.0"
+description = "Local MCP server for Imagen 4 / Gemini Image, Veo 3.1 video generation & interpolation, and FFmpeg frame extraction."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "google-genai>=1.10.0",
+    "mcp>=1.2.0,<2.0.0",
+    "pillow>=10.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
