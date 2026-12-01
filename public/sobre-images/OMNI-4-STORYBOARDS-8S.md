@@ -1,267 +1,131 @@
-# 4 Storyboards Editoriais (`3:4` · 8 Painéis Cada) + Prompts Gemini Omni (`8s` por Clipe)
+# Memória do Projeto & Roteiro Omni 1.2 Flash — 4 Storyboards (`8s` cada)
 
-> **Estratégia de Produção:** Em vez de comprimir todo o percurso em 1 único vídeo, o *single-take* de **32 segundos** é dividido em **4 blocos de 8 segundos** (`Storyboard 01` a `04`), cada um guiado por uma prancha `3:4 Portrait` com **8 micro-beats** (grid `2×4`).  
-> **Regra de Continuidade Zero-Cut:** O painel `08` de cada storyboard é idêntico ao painel `01` do storyboard seguinte — e, ao gerar no Gemini Omni (`Add a storyboard`), você sempre anexa a **prancha do storyboard** + o **último frame extraído do vídeo anterior** (ou `KF-00.png` no Storyboard 01).
-
----
-
-## Mapa Geral dos 4 Blocos (`00s → 32s`)
-
-| Bloco | Duração | Arco Narrativo | Keyframes Cobertos | Emenda com o Próximo |
-| :---: | :---: | :--- | :---: | :--- |
-| **Storyboard 01** | `00–08s` | Presença & Órbita Manifesto | `KF-00` → `KF-01` → `KF-02` | Termina no início do *tilt-down* (`KF-02`) |
-| **Storyboard 02** | `08–16s` | O Olhar Antes da Técnica (Macro) | `KF-02` → `KF-03` | Termina iniciando o *truck-right* (`KF-03`) |
-| **Storyboard 03** | `16–24s` | Do Traço à Direção & Ascensão | `KF-03` → `KF-04` → entrada `KF-05` | Termina subindo para o Bearbrick/monitor |
-| **Storyboard 04** | `24–32s` | O Invisível & Convergência Total | `KF-05` → `KF-06` | Fecha em plano geral arquitetural vivo (`KF-06`) |
+> **Superfície:** Google Flow (`Omni Flash 1.2` · `16:9` · `720p` · `8s` por clipe = `32s` total)  
+> **Referências Fixas do Projeto:**
+>
+> - **Protagonista:** `@person_generation` ([`person_generation.png`](file:///Users/danilonovais/GHOST-PORTFOLIO-2.0/public/sobre-images/01-references/person_generation.png))
+> - **Mascote:** `@GhostMascot` ([`GhostMascot.png`](file:///Users/danilonovais/GHOST-PORTFOLIO-2.0/public/sobre-images/01-references/mascot/GhostMascot.png))
+> - **Cenário Principal:** [`cenario.png`](file:///Users/danilonovais/GHOST-PORTFOLIO-2.0/public/sobre-images/01-references/cenario.png)
+> - **Cenário Multi-Ângulos (2×2):** [`cenario-angulos.png`](file:///Users/danilonovais/GHOST-PORTFOLIO-2.0/public/sobre-images/01-references/cenario-angulos.png)
+> - **Storyboards (`04-storyboards/`):** `STORYBOARD 01 · PRESENCE & ORBIT.png` a `STORYBOARD 04 · CONVERGENCE.png`
 
 ---
 
-## STORYBOARD 01 (`00–08s`) — Presença & Órbita Manifesto
+## 1. Instrução para Adicionar na `Memória` do Google Flow
 
-### 1A. Prompt para Gerar a Prancha `3:4` (Nano Banana Pro / GPT Image 2)
-> **Anexar:** `cenario.png`, `GhostMascot.png`, `person_generation.jpg`, `KF-00.png`, `KF-01.png`, `KF-02.png`
-
-```text
-GENERATE THE STORYBOARD IMAGE NOW.
-
-TITLE:
-GHOST PORTFOLIO 2.0
-STORYBOARD 01 · PRESENCE & ORBIT
-
-FORMAT:
-• Single-page premium editorial storyboard
-• 3:4 Portrait presentation sheet on a crisp pure white (#FFFFFF) background with thin light-grey panel borders
-• Creative Direction & Scrollytelling campaign
-• Client & production presentation
-• 8 cinematic 16:9 widescreen micro-beat scenes arranged in a clean 2-column by 4-row grid with bold numbered captions underneath each frame
-
-HEADER:
-• Top-left and top-right minimal black monochrome line icons (cinema camera, 35mm lens, timeline scrub, ghost emblem)
-• Centered modern luxury sans-serif typography: "GHOST PORTFOLIO 2.0" (bold) above "STORYBOARD 01 · PRESENCE & ORBIT" (thin)
-• Three rounded-rectangle black-outline info cards:
-  1. "CLIENT: DANILO NOVAIS"
-  2. "ACT I: 00s - 08s"
-  3. "FORMAT: SINGLE-TAKE 8s"
-• Top-right bulleted block titled "WHY THIS STYLE WORKS":
-  • INSTANT PRESENCE
-  • GHOST COMPANIONSHIP
-  • ORBITAL PARALLAX
-  • ZERO-CUT MOMENTUM
-
-STORYBOARD (8 Micro-Beats inside @GhostStudio with void-black shadows, electric blue #0048ff, cyan #4fe6ff, warm amber pendant light, @CreativeLead in navy blazer + white t-shirt + clear glasses, and floating white woven-fabric @GhostMascot with black oval eyes, black headphones with neon magenta ring, and warm amber underglow):
-1. "01. OPENING LOCK - Centered frontal studio frame (0s)."
-   Matching KF-00.png: @CreativeLead centered behind the open silver laptop; @GhostMascot already present floating calmly on the left at shoulder height.
-2. "02. EYE CONTACT - Subtle confident look & breathing (1s)."
-   @CreativeLead gazes calmly toward the laptop/lens with natural presence; @GhostMascot hovers with soft cloth ripple and amber glow on the books below.
-3. "03. AXIAL DOLLY-IN - Smooth 6% forward push (2s)."
-   Camera glides straight forward toward the desk; foreground vintage camera and black mug grow slightly larger with natural parallax.
-4. "04. INWARD DRIFT - Ghost begins gliding right (3s)."
-   Matching KF-01.png: @GhostMascot drifts inward from the left midground toward the open silver laptop while @CreativeLead focuses on the screen.
-5. "05. ORBIT INITIATION - Camera curves smoothly left (4s)."
-   Camera transitions seamlessly into a leftward orbital arc around the front of the desk; @GhostMascot glides past the left edge of the laptop.
-6. "06. WALL REVEAL - Single manifesto panel in view (5s)."
-   Leftward parallax frames the single dark left wall ("DESIGN, NÃO É SÓ ESTÉTICA.") clearly behind @GhostMascot with zero wall duplication.
-7. "07. SCREEN PEEK - Ghost leans beside shoulder (6-7s)."
-   Matching KF-02.png: @GhostMascot tilts 25 degrees forward beside @CreativeLead's right shoulder, peeking curiously at the glowing laptop screen.
-8. "08. TILT HANDOFF - Rack focus & downward cue (8s)."
-   Optical rack focus locks onto @GhostMascot and the laptop edge as the camera subtly begins tilting downward toward the left desk.
-
-STYLE:
-Clean Apple keynote presentation layout, crisp white & black editorial typography, ultra-realistic 35mm dark studio cinematography inside each 16:9 frame, 8K clarity, zero watermarks.
-```
-
-### 1B. Prompt para o Gemini Omni (`Add a storyboard` · `8s`)
-> **Anexar:** Prancha `Storyboard 01` + `KF-00.png` (quadro inicial) + `cenario.png`
+Copie o bloco abaixo, cole em **`Configurações do agente -> Memória`**, **ative o toggle** e anexe em **`+ Adicionar referência`** os 4 ativos-base (`@person_generation`, `@GhostMascot`, `cenario.png`, `cenario-angulos.png`):
 
 ```text
-Show me this story as one continuous, unbroken 8-second 35mm single-take video starting from KF-00.png inside @GhostStudio, with zero cuts, zero fades, and zero duplicated walls. Follow the attached 8-panel storyboard strictly in order starting top left (01 through 08), moving left to right, row by row, along one smooth motorized gimbal trajectory: 0-3s slow axial dolly-in as @CreativeLead works calmly at the silver laptop and @GhostMascot hovers on the left; 3-7s seamless curved leftward orbit revealing the single left wall panel ("DESIGN, NÃO É SÓ ESTÉTICA.") as @GhostMascot glides beside @CreativeLead's shoulder and tilts forward to peek at the screen; 7-8s subtle rack focus and gentle beginning of a downward tilt toward the left desk. Keep @CreativeLead and @GhostMascot (translucent white woven fabric, two black oval eyes, black headphones with glowing magenta ring, warm amber underglow) completely consistent. Audio: quiet studio room tone, no speech, no music. No subtitles or text overlays.
+MEMÓRIA DO PROJETO — PORTFÓLIO /SOBRE (GEMINI OMNI 1.2 FLASH · SINGLE-TAKE 32s)
+
+1. OBJETIVO, FORMATO E REGRA DE CONTINUIDADE (<FIRST_FRAME>)
+- Projeto: Sequência cinematográfica contínua única (single-take, zero cortes) dividida em 4 clipes de 8 segundos (32s totais, 16:9, 720p, 24fps) guiados por storyboards 3:4 de 8 painéis.
+- Regra de <FIRST_FRAME>: Todo comando deve iniciar exatamente a partir da imagem marcada como <FIRST_FRAME>. No Bloco 01, <FIRST_FRAME> é o quadro inicial de abertura (KF-00.png). Nos Blocos 02, 03 e 04, <FIRST_FRAME> é obrigatoriamente o último frame exportado do vídeo anterior, herdando posição exata da câmera, velocidade, foco, iluminação e trajetória do @GhostMascot.
+- Execução do Storyboard: Quando uma prancha de storyboard (STORYBOARD 01..04) estiver anexada, seguir rigorosamente os 8 painéis da esquerda para a direita, linha por linha, em movimento contínuo e linear de gimbal/slider motorizado, sem cortes, fades ou saltos.
+
+2. PERSONAGENS TRAVADOS
+- @person_generation: Diretor criativo sereno e confiante (~44 anos), porte atlético esguio, cabelo mullet ondulado castanho-escuro texturizado, barba leve com bigode e cavanhaque, óculos de acetato transparente, blazer azul-marinho estruturado, camiseta branca gola careca, corrente prateada fina, relógio metálico no pulso esquerdo, pulseira fina no pulso direito e tatuagem geométrica na mão/antebraço esquerdo. Movimentos contidos e naturais (respiração sutil, digitação discreta, olhar para o laptop prata). Nunca alterar figurino, óculos ou rosto.
+- @GhostMascot: Pequeno fantasma flutuante de tecido branco tramado translúcido com dobras suaves e barra inferior ondulada, dois olhos ovais pretos verticais foscos, fones de ouvido over-ear pretos com anel LED neon magenta brilhante na lateral externa e brilho âmbar dourado quente emanando sob a barra do tecido. NUNCA mudar a cor para laranja translúcido, NUNCA remover ou alterar os fones magenta e NUNCA esconder ambos os olhos por completo.
+
+3. CENÁRIO, ÂNGULOS E ESTILO VISUAL (cenario.png + cenario-angulos.png)
+- Geometria única da sala: usar cenario.png (visão frontal) e cenario-angulos.png (grade 2x2 com órbita esquerda, tabletop direito, estação traseira e plano amplo superior) como verdade espacial absoluta da sala.
+- Paleta & Iluminação Ghost Design System: sombras profundas em void-black e navy escuro, luz prática azul elétrica e ciano vinda do laptop prata, neon hexagonal esquerdo e monitor traseiro, mais luz prática âmbar quente da luminária pendente direita e da base do @GhostMascot, com reflexos realistas na mesa preta espelhada.
+- Props fixos (PROIBIDO duplicar ou inventar novos):
+  * Parede esquerda: palmeira + neon azul hexagonal + painel preto único com "DESIGN, NÃO É SÓ ESTÉTICA." e lista "ESTRATÉGIA / IDEIAS / PESSOAS / TECNOLOGIA / RESULTADOS".
+  * Mesa esquerda: câmera analógica vintage preta sobre os livros "BRAND" e "CREATIVE DIRECTION".
+  * Mesa direita: caneca preta "IDEAS / PEOPLE / IMPACT", smartphone deitado e porta-canetas metálico cilíndrico.
+  * Fundo direito: mural de referências com pôster "GOOD IDEAS BETTER RESULTS", luminária pendente âmbar, monitor widescreen azul e UM ÚNICO Bearbrick cromado.
+
+4. PROIBIÇÕES ABSOLUTAS & ÁUDIO
+- PROIBIDO: cortes (cuts, jump cuts, fades), duplicar a parede "DESIGN, NÃO É SÓ ESTÉTICA.", criar um segundo Bearbrick, criar luminárias ou cadernos extras, alterar textos impressos, usar câmera tremida ou adicionar legendas, títulos ou overlays.
+- ÁUDIO: Som ambiente contínuo e sutil de estúdio (ou silêncio limpo), sem fala, sem narração e sem música.
 ```
 
 ---
 
-## STORYBOARD 02 (`08–16s`) — O Olhar Antes da Técnica (Macro)
+## 2. Mapa de Anexos por Bloco (`00s → 32s`)
 
-### 2A. Prompt para Gerar a Prancha `3:4` (Nano Banana Pro / GPT Image 2)
-> **Anexar:** `cenario.png`, `GhostMascot.png`, `KF-02.png`, `KF-03.png`
+| Bloco | Duração | `<FIRST_FRAME>` (Quadro Inicial) | Storyboard Anexado (`04-storyboards/`) | Referências Fixas |
+| :---: | :---: | :--- | :--- | :--- |
+| **01** | `00–08s` | `02-keyframes/KF-00.png` | `STORYBOARD 01 · PRESENCE & ORBIT.png` | `@person_generation`, `@GhostMascot`, `cenario.png`, `cenario-angulos.png` |
+| **02** | `08–16s` | **Último frame do Bloco 01** | `STORYBOARD 02 · THE EYE (MACRO).png` | `@person_generation`, `@GhostMascot`, `cenario.png`, `cenario-angulos.png` |
+| **03** | `16–24s` | **Último frame do Bloco 02** | `STORYBOARD 03 · CRAFT & ASCENT.png` | `@person_generation`, `@GhostMascot`, `cenario.png`, `cenario-angulos.png` |
+| **04** | `24–32s` | **Último frame do Bloco 03** | `STORYBOARD 04 · CONVERGENCE.png` | `@person_generation`, `@GhostMascot`, `cenario.png`, `cenario-angulos.png` |
 
-```text
-GENERATE THE STORYBOARD IMAGE NOW.
+---
 
-TITLE:
-GHOST PORTFOLIO 2.0
-STORYBOARD 02 · THE EYE (MACRO)
+## 3. Prompts Prontos para o Gemini Omni 1.2 Flash (Com `<FIRST_FRAME>`)
 
-FORMAT:
-• Single-page premium editorial storyboard
-• 3:4 Portrait presentation sheet on a crisp pure white (#FFFFFF) background with thin light-grey panel borders
-• Creative Direction & Scrollytelling campaign
-• Client & production presentation
-• 8 cinematic 16:9 widescreen micro-beat scenes arranged in a clean 2-column by 4-row grid with bold numbered captions underneath each frame
+### Bloco 01 (`00–08s`) — Presença & Órbita Manifesto
 
-HEADER:
-• Top-left and top-right minimal black monochrome line icons (35mm lens, vintage camera, macro focus, ghost emblem)
-• Centered modern luxury sans-serif typography: "GHOST PORTFOLIO 2.0" (bold) above "STORYBOARD 02 · THE EYE (MACRO)" (thin)
-• Three rounded-rectangle black-outline info cards:
-  1. "CLIENT: DANILO NOVAIS"
-  2. "ACT II-A: 08s - 16s"
-  3. "FORMAT: SINGLE-TAKE 8s"
-• Top-right bulleted block titled "WHY THIS STYLE WORKS":
-  • TACTILE SCALE SHIFT
-  • SHALLOW DOF BOKEH
-  • ANALOG METAPHOR
-  • SEAMLESS HANDOFF
-
-STORYBOARD (8 Micro-Beats inside @GhostStudio with void-black shadows, electric blue #0048ff, cyan #4fe6ff, warm amber glow, and @GhostMascot):
-1. "01. INHERITED ANGLE - Left orbit & tilt start (0s)."
-   Matching KF-02.png: eye-level three-quarter framing with @GhostMascot leaning beside @CreativeLead's shoulder as the camera begins tilting down.
-2. "02. DESCENT BEGINS - Camera drops toward desk (1s)."
-   Smooth gimbal descent below laptop height; the vintage black analog camera and stacked books enter larger in the lower-left foreground.
-3. "03. GHOST DESCENT - Floating down behind camera (2s)."
-   @GhostMascot glides smoothly downward from shoulder height toward the left desk, while @CreativeLead softens into blue background bokeh.
-4. "04. RACK FOCUS - Depth narrows onto books (3-4s)."
-   Shallow 50mm T1.5 focus pulls crisply onto the hardcover book spines ("BRAND" on top, "CREATIVE DIRECTION" below) reflected on the glossy desk.
-5. "05. LENS APPROACH - Ghost inspects vintage camera (5s)."
-   @GhostMascot hovers low right behind the vintage analog camera, tilting its head down toward the lens as its warm amber underglow kisses the metal top plate.
-6. "06. MACRO DETAIL - Glass lens & neon reflection (6s)."
-   Matching KF-03.png: crisp macro close-up on the vintage black analog camera lens catching electric-blue neon and magenta headphone ring reflections.
-7. "07. TACTILE HOLD - Amber rim across book textures (7s)."
-   Brief poised macro hold showing rich matte leatherette camera texture, crisp book lettering, and @GhostMascot softly breathing in mid-bokeh behind it.
-8. "08. TRACKING CUE - Smooth start of truck-right (8s)."
-   Keeping low desk-level horizon, camera subtly initiates a smooth lateral glide to the right toward the silver laptop edge.
-
-STYLE:
-Clean Apple keynote presentation layout, crisp white & black editorial typography, ultra-realistic shallow-depth 50mm studio cinematography inside each 16:9 frame, 8K clarity, zero watermarks.
-```
-
-### 2B. Prompt para o Gemini Omni (`Add a storyboard` · `8s`)
-> **Anexar:** Prancha `Storyboard 02` + **Último frame do vídeo 01** + `cenario.png`
+- **Anexar no Google Flow:**
+  - `<FIRST_FRAME>`: `public/sobre-images/02-keyframes/KF-00.png`
+  - Storyboard: `public/sobre-images/04-storyboards/STORYBOARD 01 · PRESENCE & ORBIT.png`
+  - Referências: `@person_generation`, `@GhostMascot`, `cenario.png`, `cenario-angulos.png`
 
 ```text
-Show me this story as one continuous, unbroken 8-second single-take video continuing directly from the exact final frame of the previous clip inside @GhostStudio, with zero cuts and zero fades. Follow the attached 8-panel storyboard strictly in order starting top left (01 through 08), moving left to right, row by row: 0-3s smooth gimbal tilt-down and dolly-in from eye level to the lower-left glossy black desk as @CreativeLead softens into blue bokeh and @GhostMascot descends smoothly behind the vintage camera; 3-7s shallow-depth 50mm macro close-up locked crisply on the vintage black analog camera resting on the "BRAND" and "CREATIVE DIRECTION" books while @GhostMascot hovers low behind the lens illuminating the camera top with its warm amber underglow and reflecting its magenta headphone ring in the glass; 7-8s smooth transition into the start of a low-angle rightward tracking glide across the desk. Keep @GhostMascot (white woven fabric, black oval eyes, magenta-ring black headphones, warm amber underglow) completely consistent. Audio: quiet studio room tone, no speech, no music. No subtitles or text overlays.
+<FIRST_FRAME> One continuous, mechanically stabilized 35mm full-frame 8-second single-take video inside the exact dark studio defined by cenario.png and cenario-angulos.png, with zero cuts, zero fades, and zero duplicated walls or props. Start directly from the attached <FIRST_FRAME> and follow the attached 8-panel storyboard (STORYBOARD 01 · PRESENCE & ORBIT.png) strictly in order starting top left (01 through 08), moving left to right, row by row. Use @person_generation for the seated creative director and @GhostMascot for the floating ghost.
+
+0-3s: Starting from <FIRST_FRAME>, @person_generation sits centered behind the open silver laptop in his navy blazer, white t-shirt, and clear eyeglasses, gazing calmly toward the laptop/lens with natural breathing and subtle typing, while @GhostMascot is already floating calmly on the left midground at shoulder height with translucent white woven fabric, two black oval eyes, black headphones with glowing magenta ring, and warm amber underglow reflecting on the books below. The camera performs a smooth, constant-speed axial dolly-in (~6% closer) as @GhostMascot drifts gently inward toward the laptop.
+3-7s: Seamlessly blend the forward dolly into a slow curved leftward orbital arc around the front of the desk (matching the left-orbit spatial layout of cenario-angulos.png). Parallax cleanly reveals the single original dark left wall panel ("DESIGN, NÃO É SÓ ESTÉTICA.") behind @GhostMascot without duplicating any wall or text. @GhostMascot glides beside @person_generation's right shoulder and tilts ~25 degrees forward to peek curiously at the glowing laptop screen.
+7-8s: Perform a smooth optical rack focus onto @GhostMascot and the laptop edge while gently initiating a downward tilt toward the left foreground desk. Keep void-black shadows, electric-blue laptop glow, cyan rim lights, and warm amber pendant light steady.
+
+Audio: quiet studio room tone, no speech, no music. No titles, subtitles, captions, or extra text overlays.
 ```
 
 ---
 
-## STORYBOARD 03 (`16–24s`) — Do Traço à Direção & Ascensão
+### Bloco 02 (`08–16s`) — O Olhar Antes da Técnica (Macro)
 
-### 3A. Prompt para Gerar a Prancha `3:4` (Nano Banana Pro / GPT Image 2)
-> **Anexar:** `cenario.png`, `GhostMascot.png`, `KF-03.png`, `KF-04.png`
-
-```text
-GENERATE THE STORYBOARD IMAGE NOW.
-
-TITLE:
-GHOST PORTFOLIO 2.0
-STORYBOARD 03 · CRAFT & ASCENT
-
-FORMAT:
-• Single-page premium editorial storyboard
-• 3:4 Portrait presentation sheet on a crisp pure white (#FFFFFF) background with thin light-grey panel borders
-• Creative Direction & Scrollytelling campaign
-• Client & production presentation
-• 8 cinematic 16:9 widescreen micro-beat scenes arranged in a clean 2-column by 4-row grid with bold numbered captions underneath each frame
-
-HEADER:
-• Top-left and top-right minimal black monochrome line icons (slider rail, pen tool, desk mug, ghost emblem)
-• Centered modern luxury sans-serif typography: "GHOST PORTFOLIO 2.0" (bold) above "STORYBOARD 03 · CRAFT & ASCENT" (thin)
-• Three rounded-rectangle black-outline info cards:
-  1. "CLIENT: DANILO NOVAIS"
-  2. "ACT II-B: 16s - 24s"
-  3. "FORMAT: SINGLE-TAKE 8s"
-• Top-right bulleted block titled "WHY THIS STYLE WORKS":
-  • MOTORIZED SLIDER FLOW
-  • PARALLEL GHOST FLIGHT
-  • GLOSSY REFLECTIONS
-  • UPWARD TRANSITION
-
-STORYBOARD (8 Micro-Beats inside @GhostStudio with void-black shadows, electric blue #0048ff, cyan #4fe6ff, warm amber pendant light, @CreativeLead, and @GhostMascot):
-1. "01. MACRO DEPARTURE - Low desk camera exits left (0s)."
-   Matching KF-03.png: low desk-level close-up on the vintage analog camera and books as the camera begins gliding rightward.
-2. "02. TABLETOP GLIDE - Passing silver laptop front (1-2s)."
-   Low-angle motorized slider skims across the glossy black tabletop past the front edge of the open silver laptop, with @CreativeLead's typing hands softly blurred above.
-3. "03. PARALLEL FLIGHT - Ghost crosses behind laptop (3s)."
-   Mid-crossing view: @GhostMascot glides fluidly from left to right behind @CreativeLead and the laptop while the right-side mug enters the frame.
-4. "04. RIGHT ARRIVAL - Mug & pen holder enter focus (4s)."
-   Focus sharpens onto the matte-black mug ("IDEAS / PEOPLE / IMPACT") and flat dark smartphone on the glossy desk as the vintage camera is completely gone.
-5. "05. CRAFT TOOLS LOCK - Pen holder & Ghost hover (5s)."
-   Matching KF-04.png: crisp close-up on the black mug, smartphone, and brushed metal pen holder filled with pens, with @GhostMascot hovering calmly behind the pen holder.
-6. "06. PEDESTAL CURVE - Camera begins rising upward (6s)."
-   Slider motion curves smoothly upward into a gentle pedestal-up; the mug and smartphone begin dropping out of the lower edge.
-7. "07. FOREGROUND CLEAR - Pen holder drops in bokeh (7s)."
-   Camera rises past the top tips of the pens; the horizontal blue LED strip and chrome bear figurine begin emerging in the rear-right background.
-8. "08. REAR LOCK - Ascending toward blue monitor (8s)."
-   Progressive rack focus shifts from the desk plane toward @GhostMascot rising diagonally into the rear-right workstation.
-
-STYLE:
-Clean Apple keynote presentation layout, crisp white & black editorial typography, ultra-realistic motorized slider cinematography inside each 16:9 frame, 8K clarity, zero watermarks.
-```
-
-### 3B. Prompt para o Gemini Omni (`Add a storyboard` · `8s`)
-> **Anexar:** Prancha `Storyboard 03` + **Último frame do vídeo 02** + `cenario.png`
+- **Anexar no Google Flow:**
+  - `<FIRST_FRAME>`: **Último frame exportado do vídeo do Bloco 01**
+  - Storyboard: `public/sobre-images/04-storyboards/STORYBOARD 02 · THE EYE (MACRO).png`
+  - Referências: `@person_generation`, `@GhostMascot`, `cenario.png`, `cenario-angulos.png`
 
 ```text
-Show me this story as one continuous, unbroken 8-second single-take video continuing directly from the exact final frame of the previous clip inside @GhostStudio, with zero cuts and zero fades. Follow the attached 8-panel storyboard strictly in order starting top left (01 through 08), moving left to right, row by row: 0-3s low-angle motorized slider truck-right tracking smoothly across the glossy black desk past the open silver laptop and @CreativeLead's typing hands while @GhostMascot glides in parallel behind the laptop from left to right; 3-6s crisp close-up focus locked on the matte-black mug ("IDEAS / PEOPLE / IMPACT"), flat smartphone, and brushed metal pen holder on the right while @GhostMascot hovers calmly behind the pen holder; 6-8s smooth upward curve into a gentle gimbal pedestal-up rising past the pen holder toward the rear blue LED strip and chrome figurine. Keep @CreativeLead and @GhostMascot (translucent white woven fabric, two black oval eyes, magenta-ring black headphones, warm amber underglow) completely consistent. Audio: quiet studio room tone, no speech, no music. No subtitles or text overlays.
+<FIRST_FRAME> One continuous, unbroken 8-second single-take video continuing directly from the attached <FIRST_FRAME> (the exact final frame of the previous clip) inside the exact studio geometry of cenario.png and cenario-angulos.png, with zero cuts, zero fades, and zero props added. Follow the attached 8-panel storyboard (STORYBOARD 02 · THE EYE (MACRO).png) strictly in order starting top left (01 through 08), moving left to right, row by row. Keep @person_generation and @GhostMascot completely consistent.
+
+0-3s: Inheriting the exact eye-level framing and downward tilt momentum of <FIRST_FRAME>, execute a smooth gimbal descent and dolly-in toward the lower-left foreground of the glossy black reflective desk. As the camera drops below laptop height, @person_generation softens into rich electric-blue background bokeh while @GhostMascot floats smoothly downward from shoulder height toward the left desk.
+3-7s: Narrow into a shallow-depth 50mm T1.5 macro close-up locked crisply onto the vintage black analog camera resting on the two stacked hardcover books ("BRAND" on top, "CREATIVE DIRECTION" below), matching the left-desk spatial alignment in cenario-angulos.png. @GhostMascot hovers low just behind the vintage camera, tilting its head down to inspect the lens while its warm golden-amber underglow illuminates the camera top plate and book spines and its glowing magenta headphone ring reflects softly on the glass lens.
+7-8s: Hold crisp tactile focus across the matte leatherette camera texture and book lettering while smoothly initiating a low-angle rightward tracking glide across the glossy desk toward the silver laptop edge.
+
+Audio: uninterrupted quiet studio room tone, no speech, no music. No subtitles, captions, or altered book titles.
 ```
 
 ---
 
-## STORYBOARD 04 (`24–32s`) — O Invisível & Convergência Total
+### Bloco 03 (`16–24s`) — Do Traço à Direção & Ascensão
 
-### 4A. Prompt para Gerar a Prancha `3:4` (Nano Banana Pro / GPT Image 2)
-> **Anexar:** `cenario.png`, `GhostMascot.png`, `person_generation.jpg`, `KF-05.png`, `KF-06.png`
+- **Anexar no Google Flow:**
+  - `<FIRST_FRAME>`: **Último frame exportado do vídeo do Bloco 02**
+  - Storyboard: `public/sobre-images/04-storyboards/STORYBOARD 03 · CRAFT & ASCENT.png`
+  - Referências: `@person_generation`, `@GhostMascot`, `cenario.png`, `cenario-angulos.png`
 
 ```text
-GENERATE THE STORYBOARD IMAGE NOW.
+<FIRST_FRAME> Continue seamlessly in a single continuous 8-second 1080p shot with zero cuts inside the exact studio geometry of cenario.png and cenario-angulos.png, following STORYBOARD 03 · CRAFT & ASCENT.png as a pacing reference without adding extra props. Preserve the exact dark glossy black marble desk, silver MacBook, studio lighting, @person_generation (mid-40s man with transparent eyeglasses, dark-brown wavy mullet, light goatee, navy blazer, white crew-neck t-shirt), and @GhostMascot (translucent white woven sheet, two vertical matte-black oval eyes, matte-black over-ear headphones with glowing neon magenta rings, warm amber underglow).
 
-TITLE:
-GHOST PORTFOLIO 2.0
-STORYBOARD 04 · CONVERGENCE
+[0.0-2.5s] From the <FIRST_FRAME> beside the vintage camera on "BRAND" and "CREATIVE DIRECTION" books, the motorized slider glides smoothly right at medium-low height (keep @person_generation's full head and eyeglasses comfortably inside the upper frame without cropping). @GhostMascot floats smoothly right behind the silver MacBook as @person_generation types calmly.
+[2.5-5.0s] Smooth continuous lateral glide right past the laptop toward the single matte-black mug reading "IDEAS PEOPLE IMPACT", smartphone, and single brushed-steel pen holder. @GhostMascot arcs smoothly above and behind the mug without pausing. Do not duplicate mugs or pen holders; do not add extra desk lamps.
+[5.0-8.0s] Without stopping or freezing, the camera executes a smooth, uninterrupted pedestal ascent and slight pull-back: rising past the pen holder into soft bokeh and framing the rear dual monitors, the single chrome Bearbrick on the glowing blue shelf, and @person_generation clearly visible in the left-midground working at his laptop, while @GhostMascot hovers cleanly on the right with full headroom above its headphones.
 
-FORMAT:
-• Single-page premium editorial storyboard
-• 3:4 Portrait presentation sheet on a crisp pure white (#FFFFFF) background with thin light-grey panel borders
-• Creative Direction & Scrollytelling campaign
-• Client & production presentation
-• 8 cinematic 16:9 widescreen micro-beat scenes arranged in a clean 2-column by 4-row grid with bold numbered captions underneath each frame
-
-HEADER:
-• Top-left and top-right minimal black monochrome line icons (widescreen monitor, pendant light, wide-angle lens, ghost emblem)
-• Centered modern luxury sans-serif typography: "GHOST PORTFOLIO 2.0" (bold) above "STORYBOARD 04 · CONVERGENCE" (thin)
-• Three rounded-rectangle black-outline info cards:
-  1. "CLIENT: DANILO NOVAIS"
-  2. "ACT III: 24s - 32s"
-  3. "FORMAT: SINGLE-TAKE 8s"
-• Top-right bulleted block titled "WHY THIS STYLE WORKS":
-  • ARCHITECTURAL REVEAL
-  • CURATORIAL POISE
-  • FULL-STUDIO SYNTHESIS
-  • LIVING HERO HOLD
-
-STORYBOARD (8 Micro-Beats inside @GhostStudio with void-black shadows, electric blue #0048ff, cyan #4fe6ff, warm amber pendant light, @CreativeLead, and @GhostMascot):
-1. "01. PEDESTAL ARRIVAL - Rising to rear workstation (0s)."
-   Camera rises cleanly to eye-level with the rear-right workstation; the warm amber pendant lamp and blue rear monitor fill the right frame.
-2. "02. SILENT CURATOR - Ghost faces blue monitor (1-2s)."
-   Matching KF-05.png: @GhostMascot hovers center-left facing right toward the glowing blue widescreen monitor with clean abstract cyan light trails, single chrome bear figurine below, and moodboard ("GOOD IDEAS BETTER RESULTS") above.
-3. "03. DIAGONAL PULL-BACK - Widening away from wall (3s)."
-   Camera begins a smooth diagonal backward pull-back and gentle leftward orbit away from the rear monitor.
-4. "04. DIRECTOR RE-ENTRY - Creative lead enters left (4s)."
-   @CreativeLead re-enters the left-center frame seated calmly at his open silver laptop while @GhostMascot begins curving back toward him.
-5. "05. RETURN FLIGHT - Ghost arcs beside director (5s)."
-   @GhostMascot glides gracefully through the air from the rear monitor back toward the right side of @CreativeLead in quiet synergy.
-6. "06. ECOSYSTEM REVEAL - All studio landmarks align (6s)."
-   Wide 35mm framing reveals left palm and blue neon, single left manifesto wall ("DESIGN, NÃO É SÓ ESTÉTICA."), vintage camera + books on left desk, mug + pen holder on right desk, and rear monitor.
-7. "07. HERO SETTLE - Deceleration to balanced wide (7s)."
-   Matching KF-06.png: camera decelerates smoothly into a balanced architectural wide shot with @CreativeLead centered and @GhostMascot hovering serenely on his right.
-8. "08. LIVING FINALE - Calm breathing & ambient glow (8s)."
-   Final composed wide hold with subtle living breathing, gentle cloth buoyancy, and crisp blue and amber reflections across the glossy black desk.
-
-STYLE:
-Clean Apple keynote presentation layout, crisp white & black editorial typography, ultra-realistic 35mm architectural cinematography inside each 16:9 frame, 8K clarity, zero watermarks.
+Audio: uninterrupted quiet studio room tone, no speech, no music. No subtitles, captions, or invented props.
 ```
 
-### 4B. Prompt para o Gemini Omni (`Add a storyboard` · `8s`)
-> **Anexar:** Prancha `Storyboard 04` + **Último frame do vídeo 03** + `cenario.png`
+---
+
+### Bloco 04 (`24–32s`) — O Invisível & Convergência Total
+
+- **Anexar no Google Flow:**
+  - `<FIRST_FRAME>`: **Último frame exportado do novo vídeo do Bloco 03 (`1920x1080`)**
+  - Storyboard: `public/sobre-images/04-storyboards/STORYBOARD 04 · CONVERGENCE.png`
+  - Referências: `@person_generation`, `@GhostMascot`, `cenario.png`, `cenario-angulos.png`
 
 ```text
-Show me this story as one continuous, unbroken 8-second 35mm single-take video continuing directly from the exact final frame of the previous clip inside @GhostStudio, with zero cuts, zero fades, zero extra figurines, and zero duplicated walls. Follow the attached 8-panel storyboard strictly in order starting top left (01 through 08), moving left to right, row by row: 0-2s complete the pedestal-up onto the rear-right workstation with @GhostMascot hovering calmly facing the glowing blue widescreen monitor (clean abstract cyan light trails, warm amber pendant lamp, moodboard, and single chrome bear figurine below); 2-6s smooth diagonal gimbal pull-back and gentle centering orbit widening to reintroduce @CreativeLead seated calmly at the center silver laptop while @GhostMascot glides gracefully back to hover on his right midground; 6-8s gentle deceleration into the balanced wide architectural shot of the complete studio with subtle breathing and soft cloth buoyancy. Keep @CreativeLead and @GhostMascot (translucent white woven fabric, two black oval eyes, magenta-ring black headphones, warm amber underglow) completely consistent. Audio: quiet studio room tone, no speech, no music. No subtitles or text overlays.
+<FIRST_FRAME> Continue seamlessly in a single continuous 8-second 1080p shot with zero cuts. Strict visual lock to <FIRST_FRAME> and cenario.png: keep the exact glossy black marble desk (never light wood), the exact wall poster reading "DESIGN, NÃO É SÓ ESTÉTICA.", and @person_generation's exact identity (mid-40s man with transparent eyeglasses, dark-brown wavy mullet, light goatee, navy-blue blazer, white crew-neck t-shirt). Keep @GhostMascot's exact translucent white fabric, two vertical black oval eyes, matte-black headphones with glowing neon magenta rings, and warm golden-amber underglow.
+
+[0.0-2.5s] Starting directly from <FIRST_FRAME>, the camera smoothly pulls back diagonally to the center-front axis while @GhostMascot glides in a graceful arc from the right workstation toward the center-right beside @person_generation.
+[2.5-5.5s] Continuous smooth dolly pull-back revealing the full studio symmetrically: vintage analog camera on "BRAND" and "CREATIVE DIRECTION" books on the left, @person_generation centered at his silver MacBook, single matte-black "IDEAS PEOPLE IMPACT" mug and single metal pen holder on the right, and the rear blue widescreen monitor with a single chrome Bearbrick under the warm amber pendant lamp. Do not add neon hexagons, palm plants, or duplicate mugs, cameras, or Bearbricks.
+[5.5-8.0s] The camera decelerates smoothly into a balanced wide hero frame and holds a living breathing finale until second 8.0: @GhostMascot gently bobs and tilts its head with soft fabric sway, neon magenta headphone glow pulses subtly, and @person_generation subtly glances up from the laptop screen toward the camera with a calm confident expression (no freeze frame).
+
+Audio: uninterrupted quiet studio room tone, no speech, no music. No subtitles, captions, or extra text overlays.
 ```
