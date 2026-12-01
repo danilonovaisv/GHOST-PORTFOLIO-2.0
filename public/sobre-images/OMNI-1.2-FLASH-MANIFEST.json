@@ -1,0 +1,339 @@
+{
+  "surface": "flow",
+  "model": "Omni Flash 1.2",
+  "flow_plan": "paid",
+  "scenes": [
+    {
+      "id": "OMNI-01",
+      "title": "Presença & Abertura",
+      "duration_s": 5,
+      "ratio": "16:9",
+      "mode": "ingredients",
+      "references": [
+        {
+          "asset": "@person_generation",
+          "role": "identidade do protagonista",
+          "kind": "character"
+        },
+        {
+          "asset": "@GhostMascot",
+          "role": "identidade do mascote Ghost",
+          "kind": "character"
+        },
+        {
+          "asset": "public/sobre-images/01-references/cenario.png",
+          "role": "arquitetura e objetos do estúdio",
+          "kind": "image"
+        },
+        {
+          "asset": "public/sobre-images/02-keyframes/KF-00.png",
+          "role": "abertura exata da cena 01",
+          "kind": "image"
+        },
+        {
+          "asset": "public/sobre-images/02-keyframes/KF-01.png",
+          "role": "posição de chegada da cena 01",
+          "kind": "image"
+        }
+      ],
+      "start_state": "Plano médio frontal (KF-00.png): @person_generation centrado atrás do MacBook prata e @GhostMascot já presente à esquerda na altura do ombro.",
+      "end_state": "Plano médio ~6% mais próximo (KF-01.png) no mesmo eixo frontal, com @GhostMascot iniciando deriva suave em direção ao notebook e câmera iniciando curva para a esquerda.",
+      "join_from_previous": "cut",
+      "beats": [
+        {
+          "start": 0,
+          "end": 2,
+          "action": "Abertura com @person_generation e @GhostMascot presentes; início do dolly-in axial lento."
+        },
+        {
+          "start": 2,
+          "end": 5,
+          "action": "Dolly-in contínuo até KF-01.png; @GhostMascot flutua suavemente e inicia deslocamento em direção ao notebook."
+        }
+      ],
+      "audio": "Quiet studio room tone, no speech, no music.",
+      "text_policy": "Preservar apenas textos diegéticos de cenario.png; zero legendas ou overlays.",
+      "prompt": "One continuous, mechanically stabilized 35mm full-frame medium frontal shot in a single unbroken take, no cuts. Use cenario.png for the exact dark studio architecture and props. Use @person_generation for the seated creative director and @GhostMascot for the floating ghost. At the opening frame (matching KF-00.png), @person_generation sits centered behind the open silver MacBook while @GhostMascot is already floating calmly on the left midground at shoulder height with glowing magenta headphone ring and warm amber underglow. 0-2s: The camera begins a slow axial dolly-in (~6% closer) as @person_generation looks calmly toward the laptop with subtle breathing and quiet typing. 2-5s: Continue the steady axial push-in toward KF-01.png while @GhostMascot bobs gently and begins drifting inward toward the laptop, keeping both black oval eyes, translucent white woven fabric, and magenta-ring headphones sharp. End maintaining subtle forward momentum for a leftward orbit. Audio: quiet studio room tone, no speech, no music. No titles, subtitles, or extra text overlays."
+    },
+    {
+      "id": "OMNI-02",
+      "title": "Manifesto Ghost & Órbita",
+      "duration_s": 5,
+      "ratio": "16:9",
+      "mode": "ingredients",
+      "references": [
+        {
+          "asset": "@person_generation",
+          "role": "identidade do protagonista",
+          "kind": "character"
+        },
+        {
+          "asset": "@GhostMascot",
+          "role": "identidade do mascote Ghost",
+          "kind": "character"
+        },
+        {
+          "asset": "public/sobre-images/01-references/cenario.png",
+          "role": "arquitetura e objetos do estúdio",
+          "kind": "image"
+        },
+        {
+          "asset": "public/sobre-images/04-storyboards/storyboard-clip-02-3x1.png",
+          "role": "storyboard 3x1 da cena 02",
+          "kind": "image"
+        },
+        {
+          "asset": "public/sobre-images/02-keyframes/KF-02.png",
+          "role": "posição final da cena 02",
+          "kind": "image"
+        }
+      ],
+      "start_state": "Plano médio ~6% mais próximo (KF-01.png) no mesmo eixo frontal, com @GhostMascot iniciando deriva suave em direção ao notebook e câmera iniciando curva para a esquerda.",
+      "end_state": "Órbita à esquerda revelando o painel único da parede esquerda, @GhostMascot inclinado espiando a tela do MacBook (KF-02.png) e câmera iniciando tilt-down para a mesa esquerda.",
+      "join_from_previous": "match",
+      "beats": [
+        {
+          "start": 0,
+          "end": 2,
+          "action": "Continuar do último frame de OMNI-01 em órbita suave para a esquerda; @GhostMascot desliza até o ombro de @person_generation."
+        },
+        {
+          "start": 2,
+          "end": 4,
+          "action": "Revelar o painel único da parede esquerda sem duplicar paredes; @GhostMascot inclina-se para espiar a tela."
+        },
+        {
+          "start": 4,
+          "end": 5,
+          "action": "Rack focus no @GhostMascot e notebook enquanto a câmera inicia tilt-down para a mesa esquerda."
+        }
+      ],
+      "audio": "Uninterrupted quiet room tone, no speech, no music.",
+      "text_policy": "Preservar apenas textos diegéticos de cenario.png; zero legendas ou overlays.",
+      "prompt": "One continuous 35mm cinematic shot continuing directly from the exact final frame of the previous scene in one unbroken single take, no cuts and no room reconstruction. Follow the attached 3x1 storyboard (storyboard-clip-02-3x1.png) left to right, finishing at KF-02.png. Use @person_generation, @GhostMascot, and cenario.png. 0-2s: Blend the forward momentum into a slow curved leftward orbit as @GhostMascot glides rightward toward the shoulder of @person_generation. 2-4s: Reveal the single original dark left wall panel cleanly behind @GhostMascot without duplicating any wall or text; @GhostMascot tilts 20 degrees forward beside the MacBook peeking at the screen, keeping translucent white fabric, two black oval eyes, magenta headphone ring, and warm amber underglow intact. 4-5s: Smooth optical rack focus toward @GhostMascot and the laptop while initiating a gentle downward tilt toward the left foreground desk. Audio: uninterrupted quiet room tone, no speech, no music. No subtitles, captions, or invented text."
+    },
+    {
+      "id": "OMNI-03",
+      "title": "O Olhar Antes da Técnica",
+      "duration_s": 5,
+      "ratio": "16:9",
+      "mode": "ingredients",
+      "references": [
+        {
+          "asset": "@person_generation",
+          "role": "identidade do protagonista",
+          "kind": "character"
+        },
+        {
+          "asset": "@GhostMascot",
+          "role": "identidade do mascote Ghost",
+          "kind": "character"
+        },
+        {
+          "asset": "public/sobre-images/01-references/cenario.png",
+          "role": "arquitetura e objetos do estúdio",
+          "kind": "image"
+        },
+        {
+          "asset": "public/sobre-images/04-storyboards/storyboard-clip-03-3x1.png",
+          "role": "storyboard 3x1 da cena 03",
+          "kind": "image"
+        },
+        {
+          "asset": "public/sobre-images/02-keyframes/KF-03.png",
+          "role": "posição final macro da cena 03",
+          "kind": "image"
+        }
+      ],
+      "start_state": "Órbita à esquerda revelando o painel único da parede esquerda, @GhostMascot inclinado espiando a tela do MacBook (KF-02.png) e câmera iniciando tilt-down para a mesa esquerda.",
+      "end_state": "Close-up macro na câmera analógica vintage e nos livros BRAND / CREATIVE DIRECTION (KF-03.png), @GhostMascot baixo atrás da câmera e câmera iniciando tracking para a direita.",
+      "join_from_previous": "match",
+      "beats": [
+        {
+          "start": 0,
+          "end": 2,
+          "action": "Continuar tilt-down e dolly-in até o primeiro plano esquerdo da mesa preta reflexiva."
+        },
+        {
+          "start": 2,
+          "end": 4,
+          "action": "Foco macro na câmera analógica e livros BRAND / CREATIVE DIRECTION; @GhostMascot desce atrás da lente."
+        },
+        {
+          "start": 4,
+          "end": 5,
+          "action": "Iniciar transição suave para tracking lateral à direita rente à mesa."
+        }
+      ],
+      "audio": "Uninterrupted quiet room tone, no speech, no music.",
+      "text_policy": "Preservar apenas textos diegéticos de cenario.png; zero legendas ou overlays.",
+      "prompt": "One continuous 35mm-to-50mm shallow-depth cinematic shot continuing directly from the exact final frame of the previous scene in one unbroken single take, no cuts. Follow the attached 3x1 storyboard (storyboard-clip-03-3x1.png) left to right, arriving at KF-03.png. Use @person_generation, @GhostMascot, and cenario.png. 0-2s: Continue the downward gimbal tilt and gentle dolly-in toward the lower-left desk surface as @person_generation softens into rich blue bokeh. 2-4s: Lock macro close-up focus onto the vintage black analog camera resting on the stacked books (BRAND and CREATIVE DIRECTION); @GhostMascot hovers low just behind the vintage camera, tilting down to inspect the lens while its warm amber underglow lights the camera top and its magenta headphone ring reflects softly on the glass. 4-5s: Blend smoothly into a low-angle rightward tracking glide across the desk. Audio: uninterrupted quiet room tone, no speech, no music. No subtitles or captions."
+    },
+    {
+      "id": "OMNI-04",
+      "title": "Do Traço à Direção",
+      "duration_s": 5,
+      "ratio": "16:9",
+      "mode": "ingredients",
+      "references": [
+        {
+          "asset": "@person_generation",
+          "role": "identidade do protagonista",
+          "kind": "character"
+        },
+        {
+          "asset": "@GhostMascot",
+          "role": "identidade do mascote Ghost",
+          "kind": "character"
+        },
+        {
+          "asset": "public/sobre-images/01-references/cenario.png",
+          "role": "arquitetura e objetos do estúdio",
+          "kind": "image"
+        },
+        {
+          "asset": "public/sobre-images/04-storyboards/storyboard-clip-04-3x1.png",
+          "role": "storyboard 3x1 da cena 04",
+          "kind": "image"
+        },
+        {
+          "asset": "public/sobre-images/02-keyframes/KF-04.png",
+          "role": "posição final da cena 04",
+          "kind": "image"
+        }
+      ],
+      "start_state": "Close-up macro na câmera analógica vintage e nos livros BRAND / CREATIVE DIRECTION (KF-03.png), @GhostMascot baixo atrás da câmera e câmera iniciando tracking para a direita.",
+      "end_state": "Close-up na caneca IDEAS PEOPLE IMPACT e porta-canetas à direita (KF-04.png), @GhostMascot pairando atrás do porta-canetas e câmera iniciando pedestal-up.",
+      "join_from_previous": "match",
+      "beats": [
+        {
+          "start": 0,
+          "end": 2,
+          "action": "Truck-right baixo pela mesa espelhada passando pelo MacBook e mãos de @person_generation."
+        },
+        {
+          "start": 2,
+          "end": 4,
+          "action": "Foco na caneca preta, smartphone e porta-canetas; @GhostMascot desliza em paralelo até atrás do porta-canetas."
+        },
+        {
+          "start": 4,
+          "end": 5,
+          "action": "Iniciar curva suave para pedestal-up em direção ao monitor traseiro."
+        }
+      ],
+      "audio": "Uninterrupted quiet room tone, no speech, no music.",
+      "text_policy": "Preservar apenas textos diegéticos de cenario.png; zero legendas ou overlays.",
+      "prompt": "One continuous low-angle motorized slider tracking shot continuing directly from the exact final frame of the previous scene in one unbroken single take, no cuts. Follow the attached 3x1 storyboard (storyboard-clip-04-3x1.png) left to right, arriving at KF-04.png. Use @person_generation, @GhostMascot, and cenario.png. 0-2s: Glide smoothly rightward at desk level past the open silver MacBook and the typing hands of @person_generation in soft background bokeh. 2-4s: Arrive in crisp close-up focus on the matte-black mug (IDEAS / PEOPLE / IMPACT), flat smartphone, and brushed metal pen holder on the right foreground, while @GhostMascot glides in parallel behind the laptop to hover calmly behind the pen holder with white woven fabric, two black oval eyes, magenta headphone ring, and warm amber underglow intact. 4-5s: Curve smoothly upward into a gentle pedestal-up toward the rear workstation. Audio: uninterrupted quiet room tone, no speech, no music. No subtitles, captions, or invented props."
+    },
+    {
+      "id": "OMNI-05",
+      "title": "O Invisível que Conduz",
+      "duration_s": 5,
+      "ratio": "16:9",
+      "mode": "ingredients",
+      "references": [
+        {
+          "asset": "@GhostMascot",
+          "role": "identidade do mascote Ghost",
+          "kind": "character"
+        },
+        {
+          "asset": "public/sobre-images/01-references/cenario.png",
+          "role": "arquitetura e objetos do estúdio",
+          "kind": "image"
+        },
+        {
+          "asset": "public/sobre-images/04-storyboards/storyboard-clip-05-3x1.png",
+          "role": "storyboard 3x1 da cena 05",
+          "kind": "image"
+        },
+        {
+          "asset": "public/sobre-images/02-keyframes/KF-05.png",
+          "role": "posição final da cena 05",
+          "kind": "image"
+        }
+      ],
+      "start_state": "Close-up na caneca IDEAS PEOPLE IMPACT e porta-canetas à direita (KF-04.png), @GhostMascot pairando atrás do porta-canetas e câmera iniciando pedestal-up.",
+      "end_state": "Plano médio no monitor traseiro azul, estatueta cromada única e luminária âmbar com @GhostMascot observando o monitor (KF-05.png) e câmera iniciando pull-back.",
+      "join_from_previous": "match",
+      "beats": [
+        {
+          "start": 0,
+          "end": 2,
+          "action": "Pedestal-up contínuo saindo do porta-canetas com rack focus para a estação traseira."
+        },
+        {
+          "start": 2,
+          "end": 4,
+          "action": "Enquadrar monitor azul, luminária âmbar, mural e Bearbrick cromado único; @GhostMascot gira suavemente para o monitor."
+        },
+        {
+          "start": 4,
+          "end": 5,
+          "action": "Iniciar pull-back diagonal suave de retorno ao plano geral."
+        }
+      ],
+      "audio": "Uninterrupted quiet room tone, no speech, no music.",
+      "text_policy": "Preservar apenas textos diegéticos de cenario.png; zero legendas ou overlays.",
+      "prompt": "One continuous gimbal pedestal-up and gentle diagonal dolly-in continuing directly from the exact final frame of the previous scene in one unbroken single take, no cuts. Follow the attached 3x1 storyboard (storyboard-clip-05-3x1.png) left to right, arriving at KF-05.png. Use @GhostMascot and cenario.png with zero extra figurines or misspelled screen text. 0-2s: Elevate smoothly past the pen holder with progressive optical rack focus toward the rear-right workstation. 2-4s: Frame the warm amber pendant lamp, moodboard wall, glowing blue widescreen monitor with clean abstract cyan light trails, and single chrome bear figurine below, while @GhostMascot rises diagonally into center-left midground and turns gently toward the monitor with both black oval eyes, white woven fabric, magenta headphone ring, and warm amber underglow sharp. 4-5s: Initiate a gentle diagonal pull-back away from the rear monitor. Audio: uninterrupted quiet room tone, no speech, no music. No subtitles or captions."
+    },
+    {
+      "id": "OMNI-06",
+      "title": "Convergência Total",
+      "duration_s": 5,
+      "ratio": "16:9",
+      "mode": "ingredients",
+      "references": [
+        {
+          "asset": "@person_generation",
+          "role": "identidade do protagonista",
+          "kind": "character"
+        },
+        {
+          "asset": "@GhostMascot",
+          "role": "identidade do mascote Ghost",
+          "kind": "character"
+        },
+        {
+          "asset": "public/sobre-images/01-references/cenario.png",
+          "role": "arquitetura e objetos do estúdio",
+          "kind": "image"
+        },
+        {
+          "asset": "public/sobre-images/04-storyboards/storyboard-clip-06-3x1.png",
+          "role": "storyboard 3x1 da cena 06",
+          "kind": "image"
+        },
+        {
+          "asset": "public/sobre-images/02-keyframes/KF-06.png",
+          "role": "plano geral final da cena 06",
+          "kind": "image"
+        }
+      ],
+      "start_state": "Plano médio no monitor traseiro azul, estatueta cromada única e luminária âmbar com @GhostMascot observando o monitor (KF-05.png) e câmera iniciando pull-back.",
+      "end_state": "Plano geral arquitetural equilibrado do escritório completo (KF-06.png) com @person_generation ao centro e @GhostMascot pairando serenamente ao seu lado direito.",
+      "join_from_previous": "match",
+      "beats": [
+        {
+          "start": 0,
+          "end": 2,
+          "action": "Pull-back diagonal contínuo reintroduzindo @person_generation ao centro atrás do MacBook."
+        },
+        {
+          "start": 2,
+          "end": 4,
+          "action": "Estabilizar plano amplo unificado com todos os props originais; @GhostMascot retorna ao lado direito de @person_generation."
+        },
+        {
+          "start": 4,
+          "end": 5,
+          "action": "Desaceleração suave com respiração viva e flutuação serena."
+        }
+      ],
+      "audio": "Uninterrupted quiet room tone, no speech, no music.",
+      "text_policy": "Preservar apenas textos diegéticos de cenario.png; zero legendas ou overlays.",
+      "prompt": "One continuous 35mm gimbal diagonal pull-back and gentle centering orbit continuing directly from the exact final frame of the previous scene in one unbroken single take, no cuts. Follow the attached 3x1 storyboard (storyboard-clip-06-3x1.png) left to right, completing at KF-06.png. Use @person_generation, @GhostMascot, and cenario.png with zero extra figurines, zero extra lamps, and zero duplicated walls. 0-2s: Pull smoothly backward and slightly left to reintroduce @person_generation seated calmly behind the open silver MacBook. 2-4s: Settle into balanced deep focus showing the complete unified studio while @GhostMascot glides gracefully back to hover beside @person_generation on the right midground, keeping translucent white fabric, two black oval eyes, magenta headphone ring, and warm amber underglow sharp. 4-5s: Decelerate gently into a composed wide hold with subtle natural breathing and cloth buoyancy. Audio: uninterrupted quiet room tone, no speech, no music. No subtitles, captions, or extra text overlays."
+    }
+  ]
+}

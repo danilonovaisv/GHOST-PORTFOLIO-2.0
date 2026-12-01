@@ -1,0 +1,91 @@
+{
+  "surface": "flow",
+  "model": "Omni Flash 1.2",
+  "flow_plan": "unknown",
+  "scenes": [
+    {
+      "duration_s": 6,
+      "ratio": "16:9",
+      "mode": "ingredients",
+      "references": [
+        {
+          "asset": "@person_generation",
+          "role": "identidade do protagonista",
+          "kind": "character"
+        },
+        {
+          "asset": "@GhostMascot",
+          "role": "identidade do mascote",
+          "kind": "character"
+        },
+        {
+          "asset": "cenario.png",
+          "role": "arquitetura e objetos do estúdio",
+          "kind": "image"
+        }
+      ],
+      "audio": "Som ambiente contínuo do estúdio, sem fala ou música.",
+      "text_policy": "Sem títulos, legendas ou outras sobreposições.",
+      "id": "GHOST-01",
+      "title": "Abertura no estúdio",
+      "start_state": "Danilo sorri e olha para a câmera, com o rosto iluminado apenas pela tela do MacBook.",
+      "end_state": "Plano médio frontal no mesmo eixo, olhar voltado ao notebook e Ghost perto da altura do ombro direito, em deslocamento suave rumo ao trackpad.",
+      "join_from_previous": "cut",
+      "beats": [
+        {
+          "start": 0,
+          "end": 2,
+          "action": "Abrir com sorriso e contato visual."
+        },
+        {
+          "start": 2,
+          "end": 6,
+          "action": "Danilo volta o olhar à tela e Ghost cruza atrás dele até o ombro direito."
+        }
+      ],
+      "prompt": "One continuous eye-level medium shot with a slow straight push-in. Use cenario.png for the studio layout. Use @person_generation for the seated director and @GhostMascot for the floating ghost. 0–2s: From the opening frame, the director looks into the lens and smiles. The room is dark, with only the MacBook screen lighting his face. @GhostMascot drifts beside his left shoulder, with any mascot glow confined to its own surface. 2–6s: The director calmly returns his gaze to the screen. @GhostMascot arcs behind him, comes around his right shoulder and is still gliding toward the trackpad at the cut. End in a frontal medium shot on the same camera axis. Audio: quiet room tone, no speech or music. No titles, captions or overlays."
+    },
+    {
+      "duration_s": 6,
+      "ratio": "16:9",
+      "mode": "ingredients",
+      "references": [
+        {
+          "asset": "@person_generation",
+          "role": "identidade do protagonista",
+          "kind": "character"
+        },
+        {
+          "asset": "@GhostMascot",
+          "role": "identidade do mascote",
+          "kind": "character"
+        },
+        {
+          "asset": "cenario.png",
+          "role": "arquitetura e objetos do estúdio",
+          "kind": "image"
+        }
+      ],
+      "audio": "Som ambiente contínuo do estúdio, sem fala ou música.",
+      "text_policy": "Sem títulos, legendas ou outras sobreposições.",
+      "id": "GHOST-02",
+      "title": "O primeiro gesto",
+      "start_state": "Plano médio frontal no mesmo eixo, olhar voltado ao notebook e Ghost perto da altura do ombro direito, em deslocamento suave rumo ao trackpad.",
+      "end_state": "Mão sobre o trackpad, Ghost pairando em movimento suave a seu lado e luz da tela fixa.",
+      "join_from_previous": "match",
+      "beats": [
+        {
+          "start": 0,
+          "end": 3,
+          "action": "Retomar o movimento do mascote enquanto a mão se aproxima do trackpad."
+        },
+        {
+          "start": 3,
+          "end": 6,
+          "action": "Mascote acompanha o toque e descreve um arco curto ao lado do notebook."
+        }
+      ],
+      "prompt": "One continuous eye-level medium shot. Resume the slow straight push-in on the same frontal axis. Use cenario.png for the studio layout. Use @person_generation for the seated director and @GhostMascot for the floating ghost. 0–3s: Start with the director looking at the MacBook and @GhostMascot already gliding from shoulder height on the director's right toward the trackpad. 3–6s: The director touches the trackpad. @GhostMascot dips with the gesture, then keeps floating in a short arc beside the laptop, clear of his face. The MacBook screen is the sole light on his face. End with his hand resting on the trackpad. Audio: continuous quiet room tone and one soft trackpad tap, no speech or music. No titles, captions or overlays."
+    }
+  ]
+}

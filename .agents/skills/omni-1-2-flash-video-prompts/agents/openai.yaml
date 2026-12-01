@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prompts de vídeo Omni 1.2 Flash"
+  short_description: "Prompts de vídeo e continuidade no Flow"
+  default_prompt: "Use $omni-1-2-flash-video-prompts para criar prompts prontos para colar no Google Flow."

@@ -190,6 +190,13 @@
       "computedHash": "3720071b84c8ee80bd5649dbc66da14a5a7b94262c672ca56bcb5b7480b463c4",
       "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74"
     },
+    "omni-flash-video": {
+      "source": "useapi/google-flow-api",
+      "commit": "fe4b21b4f3d95d50ec526ab3c5223d2a1960d625",
+      "sourceType": "github",
+      "skillPath": "skills/omni-flash-video/SKILL.md",
+      "computedHash": "c36c36b795e84be41c0b499bdf239803888582d9053fb1fde881c0a12508cb57"
+    },
     "performance-optimization": {
       "source": "addyosmani/agent-skills",
       "sourceType": "github",
