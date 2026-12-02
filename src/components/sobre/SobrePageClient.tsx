@@ -1,38 +1,31 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   Download,
-  Sparkles,
 } from 'lucide-react';
 import { useLocale } from '@/providers/LocaleProvider';
 import {
   COMPETENCY_PILLARS,
-  EDITORIAL_ORIGIN_CHAPTERS,
   OWNER_CONTACT,
-  R2_MEDIA_ASSETS,
 } from '@/lib/data/profile';
 import { getAllProjects } from '@/lib/data/projects';
 import { SiteClosure } from '@/components/layout/SiteClosure';
+import { SobreScrollytellingStage } from './SobreScrollytellingStage';
 
 /**
- * SOBRE (/sobre) Full Experience (Discovery Blocks A1 & C1-C5):
- * - C1: Personal, authorial editorial narrative
- * - C2: Atmospheric Ghost-lit editorial portrait
- * - C3: Canonical tenure "mais de 12 anos de estrada"
- * - A1: Scroll-reactive 3D Ghost/glow bridging `about-origin` and `o-que-eu-faco`
- * - C4: All 7 competency pillars preserved with redesigned primary vs. complementary visual hierarchy
+ * SOBRE (/sobre) Full Experience (Blueprint Single-Take + Discovery Blocks C4-C5):
+ * - Hero + About/Origem unified into a 6-moment single-take scroll-scrubbed stage
+ * - C4: All 7 competency pillars preserved with primary vs. complementary visual hierarchy
  * - C5: Curriculum (CV) download link placed at the end of the 7 competency pillars
  * - A1: Cinematographic, immersive Portfolio Showcase replacing static grid
  */
 export function SobrePageClient() {
   const { locale, t } = useLocale();
-  const bridgeZoneRef = useRef<HTMLDivElement | null>(null);
-  const [scrollBridgeProgress, setScrollBridgeProgress] = useState(0.25);
   const [activeShowcaseIdx, setActiveShowcaseIdx] = useState(0);
 
   const projects = getAllProjects();
@@ -41,224 +34,16 @@ export function SobrePageClient() {
     (p) => p.tier === 'complementary'
   );
 
-  // Track user scroll across `about-origin` -> `o-que-eu-faco` so the 3D Ghost/glow follows the narrative transition
-  useEffect(() => {
-    const handleScroll = () => {
-      const el = bridgeZoneRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const viewportHeight = window.innerHeight || 900;
-      const totalTravel = rect.height + viewportHeight;
-      const traveled = viewportHeight - rect.top;
-      const progress = Math.max(0, Math.min(1, traveled / totalTravel));
-      setScrollBridgeProgress(Math.round(progress * 1000) / 1000);
-    };
-
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   const currentShowcaseProject =
     projects[activeShowcaseIdx] ?? projects[0];
 
   return (
     <div className="w-full bg-[#040013] text-[#fcffff]">
-      {/* 1. EDITORIAL HERO & ATMOSPHERIC GHOST PORTRAIT (Block C1, C2, C3) */}
+      {/* 1 & 2. UNIFIED SINGLE-TAKE SCROLLYTELLING HERO + ABOUT/ORIGEM (6 Moments · 0%–100%) */}
+      <SobreScrollytellingStage />
+
+      {/* 3. `o-que-eu-faco` — 7 Competency Pillars with Visual Hierarchy + CV Download at End (Block C4 & C5) */}
       <section
-        aria-labelledby="sobre-hero-heading"
-        className="relative min-h-[90vh] w-full overflow-hidden pt-32 pb-20 border-b border-white/10"
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_72%_35%,rgba(0,72,255,0.28)_0%,rgba(8,3,31,0.8)_52%,rgba(4,0,19,1)_90%)]"
-        />
-
-        <div className="std-grid relative items-center">
-          {/* Left: Personal Editorial Manifesto */}
-          <div className="col-span-4 md:col-span-8 lg:col-span-7 space-y-6">
-            <p className="text-micro-mono text-[#4fe6ff]">
-              {t.sobre.heroEyebrow}
-            </p>
-            <h1 id="sobre-hero-heading" className="text-display text-white">
-              {t.sobre.heroTitle}{' '}
-              <span className="text-[#0048ff] block mt-2">
-                {t.sobre.heroManifesto}
-              </span>
-            </h1>
-            <p className="text-body-editorial text-[#e2e6f0] max-w-2xl">
-              {t.sobre.heroLead}
-            </p>
-
-            {/* Key Authority Proof Badges (12+ Anos Canonical) */}
-            <div className="grid grid-cols-3 gap-4 pt-6 max-w-xl">
-              <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-4">
-                <span className="block text-2xl md:text-3xl font-extrabold text-white">
-                  12+ anos
-                </span>
-                <span className="text-xs font-mono uppercase tracking-wider text-[#b4b8c5]">
-                  {locale === 'pt'
-                    ? 'de estrada & liderança'
-                    : 'of creative leadership'}
-                </span>
-              </div>
-              <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-4">
-                <span className="block text-2xl md:text-3xl font-extrabold text-[#4fe6ff]">
-                  +14 marcas
-                </span>
-                <span className="text-xs font-mono uppercase tracking-wider text-[#b4b8c5]">
-                  {locale === 'pt' ? 'líderes atendidas' : 'leading brands'}
-                </span>
-              </div>
-              <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-4">
-                <span className="block text-2xl md:text-3xl font-extrabold text-white">
-                  360° & IA
-                </span>
-                <span className="text-xs font-mono uppercase tracking-wider text-[#b4b8c5]">
-                  {locale === 'pt'
-                    ? 'estratégia à execução'
-                    : 'strategy to craft'}
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Right: Atmospheric Editorial Portrait (Block C2 — Ghost-lit aesthetic) */}
-          <div className="col-span-4 md:col-span-8 lg:col-span-5">
-            <div className="relative mx-auto max-w-md overflow-hidden rounded-3xl border border-[#0048ff]/50 bg-[#08031f] shadow-2xl shadow-[#0048ff]/25">
-              <div className="aspect-[4/5] w-full relative overflow-hidden">
-                <img
-                  src={R2_MEDIA_ASSETS.aboutEditorialPortrait}
-                  alt="Danilo Novais — Diretor de Criação"
-                  className="h-full w-full object-cover contrast-125 brightness-95"
-                />
-                {/* Dramatic Ghost Lighting Grading */}
-                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_25%,rgba(79,230,255,0.22)_0%,rgba(0,72,255,0.32)_48%,rgba(4,0,19,0.92)_100%)] mix-blend-screen" />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040013] via-transparent to-[#040013]/30" />
-              </div>
-              <div className="p-5 bg-[#040013]/95 border-t border-white/10 flex items-center justify-between">
-                <div>
-                  <p className="text-xs font-mono uppercase tracking-wider text-[#4fe6ff]">
-                    DANILO NOVAIS VILELA
-                  </p>
-                  <p className="text-sm text-[#e2e6f0] font-medium">
-                    Creative Director • Brand, Motion & AI
-                  </p>
-                </div>
-                <span className="h-2.5 w-2.5 rounded-full bg-[#4fe6ff] shadow-[0_0_12px_#4fe6ff]" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2 & 3. SCROLL-REACTIVE 3D GHOST BRIDGE ZONE: `about-origin` <-> `o-que-eu-faco` (Block A1) */}
-      <div ref={bridgeZoneRef} className="relative overflow-hidden">
-        {/* Scroll-Reactive 3D Ghost & Spectral Glow Spine Following User Scroll */}
-        <div
-          aria-hidden="true"
-          style={{
-            transform: `translate3d(${Math.sin(scrollBridgeProgress * Math.PI * 2) * 140}px, ${scrollBridgeProgress * 100}%, 0)`,
-          }}
-          className="pointer-events-none fixed top-24 right-8 md:right-16 z-20 transition-transform duration-150 ease-out"
-        >
-          <div className="relative h-32 w-32 md:h-44 md:w-44 flex items-center justify-center">
-            <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(79,230,255,0.45)_0%,rgba(0,72,255,0.35)_52%,transparent_75%)] blur-xl" />
-            <svg
-              viewBox="0 0 120 140"
-              className="relative h-20 w-20 md:h-28 md:w-28 drop-shadow-[0_0_24px_rgba(79,230,255,0.9)] opacity-85"
-            >
-              <path
-                d="M60 12 C34 12 20 34 20 64 L20 118 C20 124 27 125 32 119 C37 113 43 113 48 120 C52 126 57 126 60 120 C63 114 68 114 72 120 C77 126 83 126 88 119 C93 113 100 124 100 118 L100 64 C100 34 86 12 60 12 Z"
-                fill="#0048ff"
-                fillOpacity="0.82"
-                stroke="#4fe6ff"
-                strokeWidth="1.5"
-              />
-              <circle cx="48" cy="58" r="4" fill="#040013" stroke="#4fe6ff" strokeWidth="1.5" />
-              <circle cx="72" cy="58" r="4" fill="#040013" stroke="#4fe6ff" strokeWidth="1.5" />
-            </svg>
-          </div>
-        </div>
-
-        {/* SECTION 2A: `about-origin` — Personal Editorial Reading Experience (Block C1) */}
-        <section
-          id="about-origin"
-          aria-labelledby="about-origin-heading"
-          className="relative py-20 md:py-28 border-b border-white/10"
-        >
-          <div className="max-w-[1680px] mx-auto px-6 md:px-12 lg:px-16">
-            <div className="max-w-3xl mb-16">
-              <p className="text-micro-mono text-[#4fe6ff] mb-3">
-                {t.sobre.originEyebrow}
-              </p>
-              <h2 id="about-origin-heading" className="text-h1 text-white">
-                {t.sobre.originTitle}
-              </h2>
-            </div>
-
-            <div className="space-y-16">
-              {EDITORIAL_ORIGIN_CHAPTERS.map((chapter, idx) => (
-                <article
-                  key={chapter.id}
-                  className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
-                >
-                  <div
-                    className={`lg:col-span-6 space-y-4 ${
-                      idx % 2 === 1 ? 'lg:order-2' : ''
-                    }`}
-                  >
-                    <div className="inline-flex items-center gap-3">
-                      <span className="text-xs font-mono px-3 py-1 rounded-full bg-[#0048ff] text-white">
-                        {chapter.index}
-                      </span>
-                      <span className="text-micro-mono text-[#4fe6ff]">
-                        {chapter.eyebrow[locale]}
-                      </span>
-                    </div>
-                    <h3 className="text-h2 text-white font-bold">
-                      {chapter.title[locale]}
-                    </h3>
-                    <p className="text-body-editorial text-[#e2e6f0]">
-                      {chapter.body[locale]}
-                    </p>
-                  </div>
-
-                  <div
-                    className={`lg:col-span-6 ${
-                      idx % 2 === 1 ? 'lg:order-1' : ''
-                    }`}
-                  >
-                    <div className="overflow-hidden rounded-3xl border border-white/10 bg-[#0b0d3a] aspect-video">
-                      <img
-                        src={chapter.imageUrl}
-                        alt={chapter.title[locale]}
-                        loading="lazy"
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-
-            {/* Interactive Narrative Connector Indicator */}
-            <div className="mt-16 rounded-2xl border border-[#4fe6ff]/30 bg-gradient-to-r from-[#0048ff]/20 via-[#4fe6ff]/10 to-transparent p-6 flex items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <Sparkles className="h-5 w-5 text-[#4fe6ff] shrink-0" />
-                <span className="text-sm font-mono text-[#e2e6f0]">
-                  {t.sobre.ghostBridgeLabel}
-                </span>
-              </div>
-              <span className="text-xs font-mono text-[#4fe6ff]">
-                {Math.round(scrollBridgeProgress * 100)}%
-              </span>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 2B: `o-que-eu-faco` — 7 Competency Pillars with Visual Hierarchy + CV Download at End (Block C4 & C5) */}
-        <section
           id="o-que-eu-faco"
           aria-labelledby="what-i-do-heading"
           className="relative py-20 md:py-28 border-b border-white/10"
@@ -359,7 +144,6 @@ export function SobrePageClient() {
             </div>
           </div>
         </section>
-      </div>
 
       {/* 4. CINEMATOGRAPHIC PORTFOLIO SHOWCASE ON /SOBRE (Owner Block A1:
           "recriar a seção com uma animação mais imersiva e cinematográfica,

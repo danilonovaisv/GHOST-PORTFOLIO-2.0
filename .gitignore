@@ -62,3 +62,4 @@ Thumbs.db
 .playwright-mcp/
 .taste-skill/
 .agents/skills/*.zip
+node_modules
