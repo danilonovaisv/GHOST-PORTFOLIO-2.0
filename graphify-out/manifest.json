@@ -4668,10 +4668,10 @@
     "semantic_hash": "c118ab2a51612e836b1ecba981a03821"
   },
   "src/config/motion.ts": {
-    "mtime": 1795553507.0633197,
-    "seen": 1795818472.633343,
-    "ast_hash": "35d8542ce628232adefc026553e769b5",
-    "semantic_hash": "35d8542ce628232adefc026553e769b5"
+    "mtime": 1796445664.2410758,
+    "seen": 1796471893.7970629,
+    "ast_hash": "c4a0344a12f1909b2c89f13d052961d3",
+    "semantic_hash": ""
   },
   "src/lib/data/profile.ts": {
     "mtime": 1795553667.3092,
@@ -4985,40 +4985,28 @@
     "ast_hash": "61eebc63ab0272926566994a64fcc0e9",
     "semantic_hash": ""
   },
-  "public/sobre-images/FLOW-OPTIMIZED-PRODUCTION-PROMPTS.json": {
-    "mtime": 1795888417.5902162,
-    "seen": 1796147138.484583,
-    "ast_hash": "dae1d9837f1d7133a8c38339f9d87361",
-    "semantic_hash": ""
-  },
-  "public/sobre-images/OMNI-1.2-FLASH-MANIFEST.json": {
-    "mtime": 1796023641.35006,
-    "seen": 1796147138.4845839,
-    "ast_hash": "30aa7c4609cf0f92d33c64de4c3e0ad4",
-    "semantic_hash": ""
-  },
   "public/sobre-images/VEO-3.1-CANONICAL-PROMPTS.json": {
-    "mtime": 1795883706.8120449,
-    "seen": 1796147138.4845839,
-    "ast_hash": "f2d0e9e61ca5948fb1896f790eba6b10",
+    "mtime": 1796459363.2576487,
+    "seen": 1796471893.796181,
+    "ast_hash": "78e0384f1cb9e0866ab088b91508feb2",
     "semantic_hash": ""
   },
   "scripts/veo3-pipeline/invariants.py": {
-    "mtime": 1795885167.8068597,
-    "seen": 1796147138.484585,
-    "ast_hash": "6207d46057ea17be2b9af346120579e8",
+    "mtime": 1796453186.115256,
+    "seen": 1796471893.796181,
+    "ast_hash": "4d6ac663ec83e4ffb0987ba1af57567f",
     "semantic_hash": ""
   },
   "scripts/veo3-pipeline/manifest.example.json": {
-    "mtime": 1795885171.3202732,
-    "seen": 1796147138.484586,
-    "ast_hash": "4debb46efd94f6a84253806dc35cbffb",
+    "mtime": 1796451684.033581,
+    "seen": 1796471893.796182,
+    "ast_hash": "4ab0cedbd5de2f6d4a20ee841231c4c6",
     "semantic_hash": ""
   },
   "scripts/veo3-pipeline/pipeline.py": {
-    "mtime": 1795885876.3657837,
-    "seen": 1796147138.484587,
-    "ast_hash": "e0394bb34fa496fbbf191a12211c43a7",
+    "mtime": 1796459329.7379398,
+    "seen": 1796471893.796183,
+    "ast_hash": "b268f27974ff28f1efddc40bb7d3aacf",
     "semantic_hash": ""
   },
   "src/app/(website)/sobre/error.tsx": {
@@ -8879,18 +8867,6 @@
     "ast_hash": "bc2775095606adb3e0e0558fc0e88bcb",
     "semantic_hash": ""
   },
-  "public/sobre-images/OMNI-1.2-FLASH-PROMPTS.md": {
-    "mtime": 1796023639.449984,
-    "seen": 1796147138.4860759,
-    "ast_hash": "6722223105be9eb01fc91c9778b8fc9b",
-    "semantic_hash": ""
-  },
-  "public/sobre-images/OMNI-4-STORYBOARDS-8S.md": {
-    "mtime": 1796098212.262168,
-    "seen": 1796147138.4860768,
-    "ast_hash": "4dfd0c88383f552143dc59dc0e4e6814",
-    "semantic_hash": ""
-  },
   "public/sobre-images/README.md": {
     "mtime": 1795874069.705962,
     "seen": 1796147138.4860768,
@@ -8901,12 +8877,6 @@
     "mtime": 1795846169.9436364,
     "seen": 1796147138.486078,
     "ast_hash": "f2234c96ba0ba3e8be72c274c34c8fda",
-    "semantic_hash": ""
-  },
-  "public/sobre-images/VEO-3.1-AUDIT-REPORT.md": {
-    "mtime": 1795883705.216556,
-    "seen": 1796147138.486078,
-    "ast_hash": "10c8ddc7a064b67ce4fe2b025f153216",
     "semantic_hash": ""
   },
   "public/sobre-images/new-storytelling-video-sobre-portfolio.md": {
@@ -16278,9 +16248,9 @@
     "semantic_hash": ""
   },
   "public/sobre-images/02-keyframes/KF-00.png": {
-    "mtime": 1795877275.3851826,
-    "seen": 1796147138.4867241,
-    "ast_hash": "92fa62f485687265efb8008fc12468d2",
+    "mtime": 1796448557.041419,
+    "seen": 1796471893.85729,
+    "ast_hash": "6a475657dc9c4e43b4b71f2c19a91969",
     "semantic_hash": ""
   },
   "public/sobre-images/02-keyframes/KF-01.png": {
@@ -16553,12 +16523,6 @@
     "ast_hash": "b54a921012b59f616401141f16440cc0",
     "semantic_hash": ""
   },
-  "public/sobre-images/video-sobre-poster.jpg": {
-    "mtime": 1796105757.0531006,
-    "seen": 1796147138.486762,
-    "ast_hash": "43048e33239c66706d9eed29a20b91a5",
-    "semantic_hash": ""
-  },
   "public/sobre-images/03-clips/Animation Composer/Packs/Assets/Soft Glitchy Hiss 02 #775d851e.wav": {
     "mtime": 1777027469.434,
     "seen": 1796147138.486816,
@@ -16619,27 +16583,381 @@
     "ast_hash": "be41929480ffe64d1da5747d2e1855ae",
     "semantic_hash": ""
   },
-  "public/sobre-images/SOBRE-2.0.mp4": {
-    "mtime": 1796020289.3617718,
-    "seen": 1796147138.4868212,
-    "ast_hash": "1ad6e8ad168e0770b1aedde670f83247",
-    "semantic_hash": ""
-  },
   "public/sobre-images/video-sobre-images.mp4": {
     "mtime": 1796105517.85185,
     "seen": 1796147138.486822,
     "ast_hash": "731b04f3860529130ed1737e9709d102",
     "semantic_hash": ""
   },
-  "public/sobre-images/video-sobre-scrub-desktop.mp4": {
+  ".agents/skills/veo3-cinematic-prompt-generator/evals/eval-0-single-scene-room-transform/eval_metadata.json": {
+    "mtime": 1796439396.933209,
+    "seen": 1796471893.783075,
+    "ast_hash": "8d48389a09a8e8ecdb9e53211f896087",
+    "semantic_hash": ""
+  },
+  ".agents/skills/veo3-cinematic-prompt-generator/evals/eval-0-single-scene-room-transform/with_skill/grading.json": {
+    "mtime": 1796439502.0577974,
+    "seen": 1796471893.783077,
+    "ast_hash": "850f5fc0a8378a074e909bad69322c93",
+    "semantic_hash": ""
+  },
+  ".agents/skills/veo3-cinematic-prompt-generator/evals/eval-0-single-scene-room-transform/with_skill/timing.json": {
+    "mtime": 1796439463.2034805,
+    "seen": 1796471893.783077,
+    "ast_hash": "240b3f89e7998065e678354fde243c20",
+    "semantic_hash": ""
+  },
+  ".agents/skills/veo3-cinematic-prompt-generator/evals/eval-0-single-scene-room-transform/without_skill/grading.json": {
+    "mtime": 1796439509.0236745,
+    "seen": 1796471893.783078,
+    "ast_hash": "3be2fa87f395269386adebfb9e935b2b",
+    "semantic_hash": ""
+  },
+  ".agents/skills/veo3-cinematic-prompt-generator/evals/eval-0-single-scene-room-transform/without_skill/timing.json": {
+    "mtime": 1796439466.9583821,
+    "seen": 1796471893.783079,
+    "ast_hash": "732c147f2e4446fc0e61917ecd0fe8cf",
+    "semantic_hash": ""
+  },
+  ".agents/skills/veo3-cinematic-prompt-generator/evals/eval-1-multi-scene-character-walk/eval_metadata.json": {
+    "mtime": 1796439405.778699,
+    "seen": 1796471893.7830799,
+    "ast_hash": "a15adfdb07b005af3af54b9cd2a838d3",
+    "semantic_hash": ""
+  },
+  ".agents/skills/veo3-cinematic-prompt-generator/evals/eval-1-multi-scene-character-walk/with_skill/grading.json": {
+    "mtime": 1796439518.2938054,
+    "seen": 1796471893.783081,
+    "ast_hash": "e4edcf1548cdf3e4a9e5a05bb242dd22",
+    "semantic_hash": ""
+  },
+  ".agents/skills/veo3-cinematic-prompt-generator/evals/eval-1-multi-scene-character-walk/with_skill/timing.json": {
+    "mtime": 1796439470.6076906,
+    "seen": 1796471893.783081,
+    "ast_hash": "d387836a6d032ac4aa5ac2c9987a871e",
+    "semantic_hash": ""
+  },
+  ".agents/skills/veo3-cinematic-prompt-generator/evals/eval-1-multi-scene-character-walk/without_skill/grading.json": {
+    "mtime": 1796439528.6544952,
+    "seen": 1796471893.783082,
+    "ast_hash": "e648ba63387a420a5ecf99e65d9f7d3c",
+    "semantic_hash": ""
+  },
+  ".agents/skills/veo3-cinematic-prompt-generator/evals/eval-1-multi-scene-character-walk/without_skill/timing.json": {
+    "mtime": 1796439474.2605424,
+    "seen": 1796471893.783082,
+    "ast_hash": "1ea95d946c33abaeea7e87b73c60d0c3",
+    "semantic_hash": ""
+  },
+  ".agents/skills/veo3-cinematic-prompt-generator/evals/eval-2-cinematic-orbital-transition/eval_metadata.json": {
+    "mtime": 1796439414.5037348,
+    "seen": 1796471893.783083,
+    "ast_hash": "10fdf39a49ea9d9b1c50f53ec32e866a",
+    "semantic_hash": ""
+  },
+  ".agents/skills/veo3-cinematic-prompt-generator/evals/eval-2-cinematic-orbital-transition/with_skill/grading.json": {
+    "mtime": 1796439537.2929044,
+    "seen": 1796471893.783084,
+    "ast_hash": "9daceb637a6daf2621be6062c4aa6a99",
+    "semantic_hash": ""
+  },
+  ".agents/skills/veo3-cinematic-prompt-generator/evals/eval-2-cinematic-orbital-transition/with_skill/timing.json": {
+    "mtime": 1796439486.2491562,
+    "seen": 1796471893.783085,
+    "ast_hash": "bc5edd7f58c41f1c0d08179066f5841b",
+    "semantic_hash": ""
+  },
+  ".agents/skills/veo3-cinematic-prompt-generator/evals/eval-2-cinematic-orbital-transition/without_skill/grading.json": {
+    "mtime": 1796439543.4156795,
+    "seen": 1796471893.783085,
+    "ast_hash": "1c6cafb3686f9ad8beeaaf0a227ed806",
+    "semantic_hash": ""
+  },
+  ".agents/skills/veo3-cinematic-prompt-generator/evals/eval-2-cinematic-orbital-transition/without_skill/timing.json": {
+    "mtime": 1796439492.3247907,
+    "seen": 1796471893.783086,
+    "ast_hash": "2e32e7470ac3c01624f625ce02c2ce3a",
+    "semantic_hash": ""
+  },
+  ".agents/skills/veo3-cinematic-prompt-generator/evals/evals.json": {
+    "mtime": 1796439378.996928,
+    "seen": 1796471893.783087,
+    "ast_hash": "2584f835bf9ef72bac20f010de67c9b9",
+    "semantic_hash": ""
+  },
+  ".agents/skills/veo3-cinematic-prompt-generator/evals/iteration-1/benchmark.json": {
+    "mtime": 1796439565.4354842,
+    "seen": 1796471893.783087,
+    "ast_hash": "e5cf391f32cd831707ef2e5526b7e964",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/04-prompts-&-scripts/FLOW-OPTIMIZED-PRODUCTION-PROMPTS.json": {
+    "mtime": 1795888417.5902162,
+    "seen": 1796471893.7961779,
+    "ast_hash": "dae1d9837f1d7133a8c38339f9d87361",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/04-prompts-&-scripts/OMNI-1.2-FLASH-MANIFEST.json": {
+    "mtime": 1796023641.35006,
+    "seen": 1796471893.796179,
+    "ast_hash": "30aa7c4609cf0f92d33c64de4c3e0ad4",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/04-prompts-&-scripts/VEO-3.1-CANONICAL-PROMPTS.json": {
+    "mtime": 1795883706.8120449,
+    "seen": 1796471893.79618,
+    "ast_hash": "f2d0e9e61ca5948fb1896f790eba6b10",
+    "semantic_hash": ""
+  },
+  ".agents/skills/veo3-cinematic-prompt-generator/SKILL.md": {
+    "mtime": 1796439365.3349605,
+    "seen": 1796471893.808512,
+    "ast_hash": "55ed426679909537e3409ec6a913f4f6",
+    "semantic_hash": ""
+  },
+  ".agents/skills/veo3-cinematic-prompt-generator/evals/eval-0-single-scene-room-transform/with_skill/output.txt": {
+    "mtime": 1796439422.6251266,
+    "seen": 1796471893.808513,
+    "ast_hash": "2e7ed927e46dc211e879e5171c98294f",
+    "semantic_hash": ""
+  },
+  ".agents/skills/veo3-cinematic-prompt-generator/evals/eval-0-single-scene-room-transform/without_skill/output.txt": {
+    "mtime": 1796439428.0662222,
+    "seen": 1796471893.808514,
+    "ast_hash": "5ae2fd067b14a2c8834dd34622888a52",
+    "semantic_hash": ""
+  },
+  ".agents/skills/veo3-cinematic-prompt-generator/evals/eval-1-multi-scene-character-walk/with_skill/output.txt": {
+    "mtime": 1796439436.3835835,
+    "seen": 1796471893.808515,
+    "ast_hash": "c9fa23ab57e55651466e07c4efdb9873",
+    "semantic_hash": ""
+  },
+  ".agents/skills/veo3-cinematic-prompt-generator/evals/eval-1-multi-scene-character-walk/without_skill/output.txt": {
+    "mtime": 1796439444.490733,
+    "seen": 1796471893.808515,
+    "ast_hash": "3a1fe9fc5bd07145191b9d66bf2d4cbe",
+    "semantic_hash": ""
+  },
+  ".agents/skills/veo3-cinematic-prompt-generator/evals/eval-2-cinematic-orbital-transition/with_skill/output.txt": {
+    "mtime": 1796439454.3450043,
+    "seen": 1796471893.808516,
+    "ast_hash": "f2ef3ae76f33700bab8ee4e7b389556c",
+    "semantic_hash": ""
+  },
+  ".agents/skills/veo3-cinematic-prompt-generator/evals/eval-2-cinematic-orbital-transition/without_skill/output.txt": {
+    "mtime": 1796439458.500185,
+    "seen": 1796471893.8085172,
+    "ast_hash": "bd5bf00f9cc18897a4d878ebbe4a9b10",
+    "semantic_hash": ""
+  },
+  ".agents/skills/veo3-cinematic-prompt-generator/evals/iteration-1/benchmark.md": {
+    "mtime": 1796439580.2292447,
+    "seen": 1796471893.8085172,
+    "ast_hash": "3558a99787eb19a39a5a969ea5a883f0",
+    "semantic_hash": ""
+  },
+  ".agents/skills/veo3-cinematic-prompt-generator/evals/iteration-1/review.html": {
+    "mtime": 1796439711.6547573,
+    "seen": 1796471893.808518,
+    "ast_hash": "0a3981573b510b2bc4cb3a835bb1afc6",
+    "semantic_hash": ""
+  },
+  "artifacts/global-visual-consistency-bible.md": {
+    "mtime": 1796447462.8000824,
+    "seen": 1796471893.8147671,
+    "ast_hash": "3518fc2f3d4c700d79a0aeb67eb0eaa7",
+    "semantic_hash": ""
+  },
+  "artifacts/implementation-plan.md": {
+    "mtime": 1796447231.8762486,
+    "seen": 1796471893.814768,
+    "ast_hash": "1f18c7667ae8c10f891b9e697915181f",
+    "semantic_hash": ""
+  },
+  "artifacts/video-prompts/scene-00-presenca.md": {
+    "mtime": 1796447408.7835047,
+    "seen": 1796471893.8147898,
+    "ast_hash": "9e5801c37bc3fb99dceabfbbb2ba5428",
+    "semantic_hash": ""
+  },
+  "artifacts/video-prompts/scene-01-manifesto-ghost.md": {
+    "mtime": 1796447415.4296584,
+    "seen": 1796471893.814791,
+    "ast_hash": "4b747bee1cb37fc79eb543b466d462e4",
+    "semantic_hash": ""
+  },
+  "artifacts/video-prompts/scene-02-o-olhar.md": {
+    "mtime": 1796447422.16191,
+    "seen": 1796471893.814791,
+    "ast_hash": "2017782a2dcc19ab00963017d10e1b7c",
+    "semantic_hash": ""
+  },
+  "artifacts/video-prompts/scene-03-do-traco-a-direcao.md": {
+    "mtime": 1796447428.6666622,
+    "seen": 1796471893.814792,
+    "ast_hash": "0d6cb34fba679d8899c336022fea9020",
+    "semantic_hash": ""
+  },
+  "artifacts/video-prompts/scene-04-o-invisivel.md": {
+    "mtime": 1796447436.4602277,
+    "seen": 1796471893.8147929,
+    "ast_hash": "a77297bad9d186d7c2cf26cb30b254ac",
+    "semantic_hash": ""
+  },
+  "artifacts/video-prompts/scene-05-convergencia.md": {
+    "mtime": 1796447453.368065,
+    "seen": 1796471893.814794,
+    "ast_hash": "d2d67b7cc69ca826fe736df570a0f2e1",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/02-keyframes/PROMPT-CENA-01.md": {
+    "mtime": 1796441103.0149565,
+    "seen": 1796471893.815385,
+    "ast_hash": "58816c9d507db78ea3dd5e2cb5fc4278",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/04-prompts-&-scripts/OMNI-1.2-FLASH-PROMPTS.md": {
+    "mtime": 1796023639.449984,
+    "seen": 1796471893.815386,
+    "ast_hash": "6722223105be9eb01fc91c9778b8fc9b",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/04-prompts-&-scripts/VEO-3.1-AUDIT-REPORT.md": {
+    "mtime": 1795883705.216556,
+    "seen": 1796471893.8153868,
+    "ast_hash": "10c8ddc7a064b67ce4fe2b025f153216",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/04-prompts-&-scripts/video-prompts/scene-00-presenca.md": {
+    "mtime": 1796459363.1049237,
+    "seen": 1796471893.815388,
+    "ast_hash": "a5199ffd52ac920c735c77b95e7865c4",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/04-prompts-&-scripts/video-prompts/scene-01-manifesto-ghost.md": {
+    "mtime": 1796459363.1348166,
+    "seen": 1796471893.815389,
+    "ast_hash": "69baaa3d579c18104d3710e7b5ee4e83",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/04-prompts-&-scripts/video-prompts/scene-02-o-olhar.md": {
+    "mtime": 1796459363.158672,
+    "seen": 1796471893.8153899,
+    "ast_hash": "e57ef8bd59bc2783801f268153d66871",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/04-prompts-&-scripts/video-prompts/scene-03-do-traco-a-direcao.md": {
+    "mtime": 1796459363.1851883,
+    "seen": 1796471893.815391,
+    "ast_hash": "eeede27873d262f1bc3b850fbed38924",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/04-prompts-&-scripts/video-prompts/scene-04-o-invisivel.md": {
+    "mtime": 1796459363.208712,
+    "seen": 1796471893.815391,
+    "ast_hash": "5033823e011aa044a2092b16792554c9",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/04-prompts-&-scripts/video-prompts/scene-05-convergencia.md": {
+    "mtime": 1796459363.2336278,
+    "seen": 1796471893.815392,
+    "ast_hash": "defc6cabfff17f00cc4aa63c4ca8d994",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/04-storyboards/OMNI-4-STORYBOARDS-8S.md": {
+    "mtime": 1796098212.262168,
+    "seen": 1796471893.815392,
+    "ast_hash": "4dfd0c88383f552143dc59dc0e4e6814",
+    "semantic_hash": ""
+  },
+  "artifacts/KF-02.png": {
+    "mtime": 1796452347.6352408,
+    "seen": 1796471893.856558,
+    "ast_hash": "8e6e54ceea02137f34c1e2e01a98a41d",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/01-references/character-sheets/bady.png": {
+    "mtime": 1796455551.9736216,
+    "seen": 1796471893.857017,
+    "ast_hash": "b778b4ddac85587a4be2949da5ad3785",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/01-references/character-sheets/person_generation_face.png": {
+    "mtime": 1796442938.0224211,
+    "seen": 1796471893.8571992,
+    "ast_hash": "22b5e889a7396dc1f24ffcaff2d99ce1",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/01-references/character-sheets/person_generation_final.png": {
+    "mtime": 1796442813.7265368,
+    "seen": 1796471893.8572001,
+    "ast_hash": "cb0760bf0434aa9b246a03b175272698",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/01-references/character-sheets/person_generation_final2.png": {
+    "mtime": 1796458850.9766212,
+    "seen": 1796471893.8572001,
+    "ast_hash": "79c743a6884d81eb582e8f25e3dde74e",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/01-references/mascot/GhostMascot-face.jpg": {
+    "mtime": 1796444864.2479262,
+    "seen": 1796471893.8572311,
+    "ast_hash": "8b8e39c0c98d44cc5133efaa3745f61c",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/02-keyframes/Pasted 2026-12-05 at 4.02.50 AM.png": {
+    "mtime": 1796454170.1407316,
+    "seen": 1796471893.857461,
+    "ast_hash": "69e8483e0b0043de0d2379d3ed5e2158",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/99-archive/video-sobre-poster.jpg": {
+    "mtime": 1796105757.0531006,
+    "seen": 1796471893.858499,
+    "ast_hash": "43048e33239c66706d9eed29a20b91a5",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/01-references/SOBRE-2.0.mp4": {
+    "mtime": 1796020289.3617718,
+    "seen": 1796471893.8585339,
+    "ast_hash": "1ad6e8ad168e0770b1aedde670f83247",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/03-clips/clip-01/clip-01.2.mp4": {
+    "mtime": 1796450393.563847,
+    "seen": 1796471893.858706,
+    "ast_hash": "08ca24e55c7728eaba7117dcdcaa3892",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/03-clips/clip-01/clip-01.3.mp4": {
+    "mtime": 1796452163.5639718,
+    "seen": 1796471893.858707,
+    "ast_hash": "cefd90e00885327c4a526567816725c1",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/03-clips/clip-01/clip-02.1.mp4": {
+    "mtime": 1796459462.6667676,
+    "seen": 1796471893.8587341,
+    "ast_hash": "576a3e5ab16e00a5f7e4f6aef18b45b8",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/03-clips/clip-01/clip-02.mp4": {
+    "mtime": 1796454010.3372068,
+    "seen": 1796471893.858735,
+    "ast_hash": "f350cc6a1dae45ff17c6f45d2c9476bc",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/99-archive/video-sobre-scrub-desktop.mp4": {
     "mtime": 1796105736.5930107,
-    "seen": 1796147138.486822,
+    "seen": 1796471893.8587809,
     "ast_hash": "aa883d107d6313566757d2cb66fa21cd",
     "semantic_hash": ""
   },
-  "public/sobre-images/video-sobre-scrub-mobile.mp4": {
+  "public/sobre-images/99-archive/video-sobre-scrub-mobile.mp4": {
     "mtime": 1796105743.708649,
-    "seen": 1796147138.486822,
+    "seen": 1796471893.8587809,
     "ast_hash": "449c233500bbd21309603c0aa5779e11",
     "semantic_hash": ""
   }

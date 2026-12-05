@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Incremental Veo 3.1 First+Last Frame Single-Take Video Pipeline.
+"""Incremental Veo 3.1 Image-to-Video and First+Last Frame Pipeline.
 
 Dry-run mode is enabled by default. Pass --execute explicitly to invoke live paid API calls.
 Supports resuming, single-scene re-runs (--scene clip-0X), locked invariants, up to 3 reference
@@ -56,8 +56,26 @@ def load_local_env(repo_root: Path) -> None:
                 os.environ.setdefault(key, val)
 
 
-def build_assembled_prompt(scene: dict[str, Any], silent: bool = True) -> str:
+def build_assembled_prompt(
+    scene: dict[str, Any], silent: bool = True, *, first_frame_only: bool = False
+) -> str:
     """Assemble a Veo-safe, continuity-locked positive prompt for a single scene."""
+    if first_frame_only:
+        motion = scene["motion"]
+        audio = scene["audio_domain"]
+        picture = " ".join([
+            "Begin exactly at the supplied image and continue in one unbroken take. "
+            "Keep the set rigid and preserve existing inscriptions on their surfaces.",
+            motion["camera"],
+            motion["subject"],
+            motion["environment"],
+            motion["optics"],
+        ])
+        sound = "Audio: Intentional silence." if silent else (
+            f"Audio: SFX: {audio['sfx']} Ambient: {audio['ambient_noise']}"
+        )
+        return f"{picture}\n\n{sound}"
+
     cine = scene.get("cinematography", {})
     physics = scene.get("physics_and_action", {})
     camera_path = cine.get("camera_path", "")
@@ -120,13 +138,13 @@ def run_gemini_veo(
     prompt: str,
     negative_prompt: str,
     start_frame: Path,
-    end_frame: Path,
+    end_frame: Path | None,
     ingredients: list[Path],
     use_ingredients: bool,
     api_cfg: dict[str, Any],
     output_mp4: Path,
 ) -> dict[str, Any]:
-    """Execute Veo 3.1 First+Last Frame generation via the official google-genai SDK."""
+    """Execute Veo 3.1 generation via the official google-genai SDK."""
     from google import genai
     from google.genai import types
 
@@ -141,16 +159,21 @@ def run_gemini_veo(
     client = genai.Client(api_key=api_key) if api_key and not use_enterprise else genai.Client()
 
     first_img = types.Image.from_file(location=str(start_frame))
-    last_img = types.Image.from_file(location=str(end_frame))
-
     config_kwargs: dict[str, Any] = {
         "aspect_ratio": api_cfg.get("aspect_ratio", "16:9"),
         "duration_seconds": int(api_cfg.get("duration_seconds", 8)),
         "resolution": api_cfg.get("resolution", "1080p"),
         "person_generation": api_cfg.get("person_generation", "allow_adult"),
         "negative_prompt": negative_prompt,
-        "last_frame": last_img,
     }
+    if end_frame is not None:
+        config_kwargs["last_frame"] = types.Image.from_file(location=str(end_frame))
+    else:
+        config_kwargs.update(
+            generate_audio=api_cfg["generate_audio"],
+            enhance_prompt=False,
+            number_of_videos=1,
+        )
 
     if use_ingredients and ingredients:
         config_kwargs["reference_images"] = [
@@ -164,8 +187,7 @@ def run_gemini_veo(
     config = types.GenerateVideosConfig(**config_kwargs)
     operation = client.models.generate_videos(
         model=model_id,
-        prompt=prompt,
-        image=first_img,
+        source=types.GenerateVideosSource(prompt=prompt, image=first_img),
         config=config,
     )
 
@@ -179,8 +201,10 @@ def run_gemini_veo(
 
     generated_video = operation.response.generated_videos[0]
     output_mp4.parent.mkdir(parents=True, exist_ok=True)
-    client.files.download(file=generated_video.video)
-    generated_video.video.save(str(output_mp4))
+    video = generated_video.video
+    if not video.video_bytes:
+        client.files.download(file=video)
+    video.save(str(output_mp4))
     return {"provider": "gemini", "model": model_id, "output_mp4": str(output_mp4)}
 
 
@@ -282,10 +306,10 @@ def concat_segments_zero_cut(clip_paths: list[Path], output_master: Path, dry_ru
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Incremental Veo 3.1 First+Last Frame Single-Take Pipeline (dry-run by default)."
+        description="Incremental Veo 3.1 video pipeline (dry-run by default)."
     )
     parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST, help="Path to canonical prompts JSON.")
-    parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_ROOT, help="Directory for clip outputs.")
+    parser.add_argument("--output-dir", type=Path, help="Override the directory for clip outputs.")
     parser.add_argument("--provider", choices=["gemini", "eachlabs"], default="gemini", help="Veo 3.1 API provider.")
     parser.add_argument("--model", type=str, default=None, help="Override Veo model ID (e.g. veo-3.1-fast-generate-001).")
     parser.add_argument("--scene", action="append", default=[], help="Run only specific scene ID(s), e.g. --scene clip-03.")
@@ -311,12 +335,32 @@ def main() -> int:
         return 2
 
     manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
+    input_mode = manifest.get("input_mode", "first_last_frames")
+    if input_mode not in {"image_to_video", "first_last_frames"}:
+        print(f"[ERROR] Unsupported input_mode: {input_mode}", file=sys.stderr)
+        return 2
+
+    first_frame_only = input_mode == "image_to_video"
+    if first_frame_only and (args.provider != "gemini" or args.use_ingredients or args.ingredient):
+        print("[ERROR] Image-to-video requires the Google provider and one input image.", file=sys.stderr)
+        return 2
+    if first_frame_only and args.concat:
+        print(
+            "[ERROR] --concat requires first_last_frames because it trims the shared frame and discards audio.",
+            file=sys.stderr,
+        )
+        return 2
+
+    output_dir = args.output_dir or (
+        DEFAULT_OUTPUT_ROOT / "image-to-video" if first_frame_only else DEFAULT_OUTPUT_ROOT
+    )
     all_scenes: list[dict[str, Any]] = manifest.get("scenes", [])
     default_model = args.model or manifest.get("model_id", "veo-3.1-generate-001")
-    ingredients_rel = args.ingredient if args.ingredient else list(DEFAULT_INGREDIENTS)
+    ingredients_rel = [] if first_frame_only else (args.ingredient or list(DEFAULT_INGREDIENTS))
 
     # 1. Pre-flight continuity & reference validation (always across the full chain)
-    chain_errors = validate_scene_chain(all_scenes, REPO_ROOT)
+    boundary_key = "target_frame" if first_frame_only else "end_frame"
+    chain_errors = validate_scene_chain(all_scenes, REPO_ROOT, boundary_key)
     ingredient_errors = validate_ingredients(ingredients_rel, REPO_ROOT)
 
     if chain_errors or ingredient_errors:
@@ -330,11 +374,12 @@ def main() -> int:
         print(f"[ERROR] No matching scenes for filter: {args.scene}", file=sys.stderr)
         return 2
 
-    print(f"=== Veo 3.1 Single-Take Pipeline ({'DRY-RUN' if dry_run else 'LIVE EXECUTE'}) ===")
-    print(f"Manifest    : {args.manifest.relative_to(REPO_ROOT)}")
+    print(f"=== Veo 3.1 Pipeline ({'DRY-RUN' if dry_run else 'LIVE EXECUTE'}) ===")
+    print(f"Input mode  : {input_mode}")
+    print(f"Manifest    : {args.manifest.resolve().relative_to(REPO_ROOT)}")
     print(f"Provider    : {args.provider} | Model: {default_model}")
     print(f"Ingredients : {ingredients_rel} (attach={args.use_ingredients})")
-    print(f"Chain check : PASS ({len(all_scenes)} scenes, zero-cut handoff verified)\n")
+    print(f"Chain check : PASS ({len(all_scenes)} scenes, shared reference paths verified)\n")
 
     hygiene_failures = 0
     clip_outputs: list[Path] = []
@@ -346,14 +391,17 @@ def main() -> int:
         model_id = args.model or api_cfg.get("model_id", default_model)
 
         start_path = (REPO_ROOT / anchors["start_frame"]).resolve()
-        end_path = (REPO_ROOT / anchors["end_frame"]).resolve()
+        end_path = None if first_frame_only else (REPO_ROOT / anchors["end_frame"]).resolve()
         ingredient_paths = [(REPO_ROOT / rel).resolve() for rel in ingredients_rel]
 
-        prompt = build_assembled_prompt(scene, silent=not args.with_audio)
+        generate_audio = args.with_audio or (first_frame_only and api_cfg["generate_audio"])
+        prompt = build_assembled_prompt(
+            scene, silent=not generate_audio, first_frame_only=first_frame_only
+        )
         negative_prompt = build_negative_prompt(scene)
         hygiene_issues = validate_prompt_hygiene(prompt)
 
-        clip_dir = args.output_dir / scene_id
+        clip_dir = output_dir / scene_id
         output_mp4 = clip_dir / f"{scene_id}.mp4"
         meta_path = clip_dir / f"{scene_id}.meta.json"
         clip_outputs.append(output_mp4)
@@ -363,7 +411,6 @@ def main() -> int:
             "provider": args.provider,
             "model_id": model_id,
             "start_frame": anchors["start_frame"],
-            "end_frame": anchors["end_frame"],
             "ingredients": ingredients_rel if args.use_ingredients else [],
             "prompt": prompt,
             "negative_prompt": negative_prompt,
@@ -372,9 +419,14 @@ def main() -> int:
                 "duration_seconds": int(api_cfg.get("duration_seconds", 8)),
                 "resolution": api_cfg.get("resolution", "1080p"),
                 "person_generation": api_cfg.get("person_generation", "allow_adult"),
-                "generate_audio": bool(args.with_audio),
+                "generate_audio": generate_audio,
             },
         }
+        if first_frame_only:
+            request_snapshot["input_mode"] = input_mode
+            request_snapshot["api_configuration"]["enhance_prompt"] = False
+        else:
+            request_snapshot["end_frame"] = anchors["end_frame"]
         prompt_hash = compute_prompt_hash(request_snapshot)
 
         if hygiene_issues:
@@ -392,10 +444,14 @@ def main() -> int:
                 continue
 
         if dry_run:
+            frame_summary = (
+                f"{start_path.name} (QA target: {Path(anchors[boundary_key]).name})"
+                if first_frame_only else f"{start_path.name} -> {end_path.name}"
+            )
             print(
-                f"[DRY-RUN OK] [{scene_id}] {start_path.name} -> {end_path.name} | "
+                f"[DRY-RUN OK] [{scene_id}] {frame_summary} | "
                 f"{request_snapshot['api_configuration']['duration_seconds']}s "
-                f"{request_snapshot['api_configuration']['resolution']} | "
+                f"{request_snapshot['api_configuration']['resolution']} | audio={generate_audio} | "
                 f"hash={prompt_hash} | prompt_chars={len(prompt)}"
             )
             continue
@@ -411,7 +467,7 @@ def main() -> int:
                 end_frame=end_path,
                 ingredients=ingredient_paths,
                 use_ingredients=args.use_ingredients,
-                api_cfg=api_cfg,
+                api_cfg=request_snapshot["api_configuration"],
                 output_mp4=output_mp4,
             )
         else:
@@ -441,8 +497,8 @@ def main() -> int:
         return 1
 
     if args.concat:
-        all_clip_paths = [args.output_dir / s["scene_id"] / f"{s['scene_id']}.mp4" for s in all_scenes]
-        master_out = args.output_dir / "sobre-single-take-master.mp4"
+        all_clip_paths = [output_dir / s["scene_id"] / f"{s['scene_id']}.mp4" for s in all_scenes]
+        master_out = output_dir / "sobre-single-take-master.mp4"
         concat_segments_zero_cut(all_clip_paths, master_out, dry_run=dry_run)
 
     print("\n[SUCCESS] Pipeline completed cleanly." + (" (Dry-run only; pass --execute for live API)" if dry_run else ""))

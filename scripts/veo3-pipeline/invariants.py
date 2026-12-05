@@ -48,7 +48,7 @@ DEFAULT_NEGATIVE_PROMPT = (
 
 DEFAULT_INGREDIENTS = [
     "public/sobre-images/01-references/mascot/GhostMascot.png",
-    "public/sobre-images/01-references/character-sheets/person_generation.jpg",
+    "public/sobre-images/01-references/character-sheets/person_generation.png",
 ]
 
 MAX_INGREDIENTS = 3
@@ -83,8 +83,10 @@ def validate_prompt_hygiene(prompt: str) -> list[str]:
     return issues
 
 
-def validate_scene_chain(scenes: list[dict[str, Any]], repo_root: Path) -> list[str]:
-    """Validate file existence and strict Scene N end_frame == Scene N+1 start_frame continuity."""
+def validate_scene_chain(
+    scenes: list[dict[str, Any]], repo_root: Path, boundary_key: str = "end_frame"
+) -> list[str]:
+    """Check source images and the shared reference at each scene boundary."""
     errors: list[str] = []
     if not scenes:
         return ["Manifest contains zero scenes."]
@@ -96,10 +98,10 @@ def validate_scene_chain(scenes: list[dict[str, Any]], repo_root: Path) -> list[
         scene_id = scene.get("scene_id", "<unknown>")
         anchors = scene.get("visual_anchors", {})
         start_rel = anchors.get("start_frame")
-        end_rel = anchors.get("end_frame")
+        end_rel = anchors.get(boundary_key)
 
         if not start_rel or not end_rel:
-            errors.append(f"[{scene_id}] Missing start_frame or end_frame in visual_anchors.")
+            errors.append(f"[{scene_id}] Missing start_frame or {boundary_key} in visual_anchors.")
             continue
 
         start_path = (repo_root / start_rel).resolve()
@@ -108,11 +110,11 @@ def validate_scene_chain(scenes: list[dict[str, Any]], repo_root: Path) -> list[
         if not start_path.is_file():
             errors.append(f"[{scene_id}] start_frame not found on disk: {start_rel}")
         if not end_path.is_file():
-            errors.append(f"[{scene_id}] end_frame not found on disk: {end_rel}")
+            errors.append(f"[{scene_id}] {boundary_key} not found on disk: {end_rel}")
 
         if prev_end is not None and start_path != prev_end:
             errors.append(
-                f"Continuity break between [{prev_id}] end_frame ({prev_end.name}) "
+                f"Continuity break between [{prev_id}] {boundary_key} ({prev_end.name}) "
                 f"and [{scene_id}] start_frame ({start_path.name})."
             )
 

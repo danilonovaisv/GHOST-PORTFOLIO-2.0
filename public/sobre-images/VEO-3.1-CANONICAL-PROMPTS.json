@@ -1,0 +1,181 @@
+{
+  "schema_version": "3.1.0",
+  "input_mode": "image_to_video",
+  "model_id": "veo-3.1-generate-001",
+  "scenes": [
+    {
+      "scene_id": "clip-01",
+      "source_document": "public/sobre-images/04-prompts-&-scripts/video-prompts/scene-00-presenca.md",
+      "api_configuration": {
+        "model_id": "veo-3.1-generate-001",
+        "duration_seconds": 8,
+        "aspect_ratio": "16:9",
+        "resolution": "1080p",
+        "person_generation": "allow_adult",
+        "generate_audio": true
+      },
+      "visual_anchors": {
+        "start_frame": "public/sobre-images/02-keyframes/KF-00.png",
+        "target_frame": "public/sobre-images/02-keyframes/KF-01.png"
+      },
+      "audio_domain": {
+        "sfx": "A soft key click on finger contact, with a faint fabric flutter during the rise.",
+        "ambient_noise": "Steady, low studio room tone throughout. No music or dialogue."
+      },
+      "quality_control": {
+        "negative_prompt": "no subtitles, no captions, no on-screen text, morphing geometry, warped props, visual drift, jerky camera, no text overlays, floating text, warped geometry, morphing labels, deformed hands, hard cut, dissolve, digital zoom, flicker, duplicate mascot, missing headphones, direct eye contact, exaggerated smile, screen glow spilling beyond the display as graphics, arms on the Ghost mascot, hands on the Ghost mascot, legs on the Ghost mascot, feet on the Ghost mascot, fabric folds shaped like limbs"
+      },
+      "motion": {
+        "camera": "Over eight seconds, make a short, level frontal dolly-in. Settle with the laptop and seated person larger in the center and the mascot still on screen left.",
+        "subject": "The person keeps their gaze on the laptop and taps one key midway through the move. The mascot rises slightly and its hem catches up as the drift slows. The Ghost mascot floats throughout the shot with no arms, hands, legs or feet in any frame.",
+        "environment": "On the tap, the rear monitor changes from its active interface to a single luminous signature within the bezel. Desk reflections follow the glide and the change in screen light.",
+        "optics": "Hold focal length and keep focus on the person."
+      }
+    },
+    {
+      "scene_id": "clip-02",
+      "source_document": "public/sobre-images/04-prompts-&-scripts/video-prompts/scene-01-manifesto-ghost.md",
+      "api_configuration": {
+        "model_id": "veo-3.1-generate-001",
+        "duration_seconds": 8,
+        "aspect_ratio": "16:9",
+        "resolution": "1080p",
+        "person_generation": "allow_adult",
+        "generate_audio": true
+      },
+      "visual_anchors": {
+        "start_frame": "public/sobre-images/02-keyframes/KF-01.png",
+        "target_frame": "public/sobre-images/02-keyframes/KF-02.png"
+      },
+      "audio_domain": {
+        "sfx": "A light fabric rustle on the lean and a quiet key click at contact.",
+        "ambient_noise": "Steady, low studio room tone throughout. No music or dialogue."
+      },
+      "quality_control": {
+        "negative_prompt": "no subtitles, no captions, no on-screen text, morphing geometry, warped props, visual drift, jerky camera, no text overlays, floating text, warped geometry, morphing labels, deformed hands, hard cut, dissolve, digital zoom, flicker, duplicate mascot, missing headphones, mascot occluding the person's face, moving furniture, rack focus to wall, arms on the Ghost mascot, hands on the Ghost mascot, legs on the Ghost mascot, feet on the Ghost mascot, fabric folds shaped like limbs"
+      },
+      "motion": {
+        "camera": "Over eight seconds, arc smoothly toward the book-stack end of the desk. Finish in a level oblique view with the wall panel on screen left and the laptop on screen right.",
+        "subject": "The mascot glides inward and leans toward the laptop beside the person's screen-left shoulder, with the hem trailing the lean. The person leans toward the keyboard and presses one key as the mascot steadies. The Ghost mascot floats throughout the shot with no arms, hands, legs or feet in any frame.",
+        "environment": "Let the desk reflections shift with parallax. Keep the signature fixed within the rear screen.",
+        "optics": "Hold focus on the person and mascot through the arc."
+      }
+    },
+    {
+      "scene_id": "clip-03",
+      "source_document": "public/sobre-images/04-prompts-&-scripts/video-prompts/scene-02-o-olhar.md",
+      "api_configuration": {
+        "model_id": "veo-3.1-generate-001",
+        "duration_seconds": 8,
+        "aspect_ratio": "16:9",
+        "resolution": "1080p",
+        "person_generation": "allow_adult",
+        "generate_audio": true
+      },
+      "visual_anchors": {
+        "start_frame": "public/sobre-images/02-keyframes/KF-02.png",
+        "target_frame": "public/sobre-images/02-keyframes/KF-03.png"
+      },
+      "audio_domain": {
+        "sfx": "A faint fabric flutter as the mascot settles. Keep background handling sounds subdued.",
+        "ambient_noise": "Steady, low studio room tone throughout. No music or dialogue."
+      },
+      "quality_control": {
+        "negative_prompt": "no subtitles, no captions, no on-screen text, morphing geometry, warped props, visual drift, jerky camera, no text overlays, floating text, warped geometry, morphing labels, deformed hands, hard cut, dissolve, digital zoom, flicker, duplicate mascot, missing headphones, camera shutter release, lens turning toward viewer, changing book lettering, focus hunting, arms on the Ghost mascot, hands on the Ghost mascot, legs on the Ghost mascot, feet on the Ghost mascot, fabric folds shaped like limbs"
+      },
+      "motion": {
+        "camera": "Over eight seconds, descend diagonally toward the book stack. Settle at desk height with the back of the still camera dominating the left foreground and the laptop deeper on screen right.",
+        "subject": "The mascot sinks into a low hover just behind the still camera and its hem ripples once as the motion settles. The person continues working in the background. The Ghost mascot floats throughout the shot with no arms, hands, legs or feet in any frame.",
+        "environment": "Let highlights slide over the fixed camera body and desk as the viewpoint drops.",
+        "optics": "Pull focus once from the person to the still camera's rear viewfinder, leaving the person and laptop soft."
+      }
+    },
+    {
+      "scene_id": "clip-04",
+      "source_document": "public/sobre-images/04-prompts-&-scripts/video-prompts/scene-03-do-traco-a-direcao.md",
+      "api_configuration": {
+        "model_id": "veo-3.1-generate-001",
+        "duration_seconds": 8,
+        "aspect_ratio": "16:9",
+        "resolution": "1080p",
+        "person_generation": "allow_adult",
+        "generate_audio": true
+      },
+      "visual_anchors": {
+        "start_frame": "public/sobre-images/02-keyframes/KF-03.png",
+        "target_frame": "public/sobre-images/02-keyframes/KF-04.png"
+      },
+      "audio_domain": {
+        "sfx": "A soft fabric sweep during the glide and one muted keyboard click on contact.",
+        "ambient_noise": "Steady, low studio room tone throughout. No music or dialogue."
+      },
+      "quality_control": {
+        "negative_prompt": "no subtitles, no captions, no on-screen text, morphing geometry, warped props, visual drift, jerky camera, no text overlays, floating text, warped geometry, morphing labels, deformed hands, hard cut, dissolve, digital zoom, flicker, duplicate mascot, missing headphones, sliding desk props, duplicated phone, pens intersecting the mascot, migrating mug lettering, arms on the Ghost mascot, hands on the Ghost mascot, legs on the Ghost mascot, feet on the Ghost mascot, fabric folds shaped like limbs"
+      },
+      "motion": {
+        "camera": "Over eight seconds, track right at desk height in one smooth move from the still camera to the mug. Settle with the phone in front, the pen holder on screen right and the laptop soft in the left background.",
+        "subject": "The mascot glides behind the foreground props and steadies behind the pen holder. In the background, the person presses a single key. The Ghost mascot floats throughout the shot with no arms, hands, legs or feet in any frame.",
+        "environment": "The book stack exits on screen left by parallax. The mascot's reflection follows its glide across the desk as the props stay anchored.",
+        "optics": "Transfer focus once from the still camera to the mug and hold it there."
+      }
+    },
+    {
+      "scene_id": "clip-05",
+      "source_document": "public/sobre-images/04-prompts-&-scripts/video-prompts/scene-04-o-invisivel.md",
+      "api_configuration": {
+        "model_id": "veo-3.1-generate-001",
+        "duration_seconds": 8,
+        "aspect_ratio": "16:9",
+        "resolution": "1080p",
+        "person_generation": "allow_adult",
+        "generate_audio": true
+      },
+      "visual_anchors": {
+        "start_frame": "public/sobre-images/02-keyframes/KF-04.png",
+        "target_frame": "public/sobre-images/02-keyframes/KF-05.png"
+      },
+      "audio_domain": {
+        "sfx": "A faint cloth flutter during the turn, subsiding as the mascot steadies.",
+        "ambient_noise": "Steady, low studio room tone throughout. No music or dialogue."
+      },
+      "quality_control": {
+        "negative_prompt": "no subtitles, no captions, no on-screen text, morphing geometry, warped props, visual drift, jerky camera, no text overlays, floating text, warped geometry, morphing labels, deformed hands, hard cut, dissolve, digital zoom, flicker, duplicate mascot, missing headphones, mascot crossing in front of monitor, full-frame website overlay, invented screen text, rippling chrome, arms on the Ghost mascot, hands on the Ghost mascot, legs on the Ghost mascot, feet on the Ghost mascot, fabric folds shaped like limbs"
+      },
+      "motion": {
+        "camera": "Over eight seconds, rise diagonally toward the rear workstation. Let the foreground mug and pen holder fall below frame and settle with the mascot on screen left of the monitor.",
+        "subject": "The mascot ascends toward the workstation, turns toward the display in a right-facing profile and steadies beside it. The seated person passes out of frame with the camera move. The Ghost mascot floats throughout the shot with no arms, hands, legs or feet in any frame.",
+        "environment": "Reveal the portfolio grid within the monitor bezel as the view opens. The highlights on the figurine shift with the viewpoint while the practical lights hold steady.",
+        "optics": "Shift focus once from the foreground mug to the rear workstation."
+      }
+    },
+    {
+      "scene_id": "clip-06",
+      "source_document": "public/sobre-images/04-prompts-&-scripts/video-prompts/scene-05-convergencia.md",
+      "api_configuration": {
+        "model_id": "veo-3.1-generate-001",
+        "duration_seconds": 8,
+        "aspect_ratio": "16:9",
+        "resolution": "1080p",
+        "person_generation": "allow_adult",
+        "generate_audio": true
+      },
+      "visual_anchors": {
+        "start_frame": "public/sobre-images/02-keyframes/KF-05.png",
+        "target_frame": "public/sobre-images/02-keyframes/KF-06.png"
+      },
+      "audio_domain": {
+        "sfx": "A light fabric flutter as the mascot turns and a single key click at finger contact.",
+        "ambient_noise": "Steady, low studio room tone throughout. No music or dialogue."
+      },
+      "quality_control": {
+        "negative_prompt": "no subtitles, no captions, no on-screen text, morphing geometry, warped props, visual drift, jerky camera, no text overlays, floating text, warped geometry, morphing labels, deformed hands, hard cut, dissolve, digital zoom, flicker, duplicate mascot, missing headphones, mirrored studio, mascot settling on screen left, person turning toward the viewer, props appearing out of thin air, arms on the Ghost mascot, hands on the Ghost mascot, legs on the Ghost mascot, feet on the Ghost mascot, fabric folds shaped like limbs"
+      },
+      "motion": {
+        "camera": "Over eight seconds, pull back on a shallow arc into a level frontal wide shot. Settle with the seated person and laptop centered.",
+        "subject": "The mascot glides forward from beside the monitor, turns toward camera and steadies above the desk on screen right of the person. The person stays focused on the laptop and presses one key as the desk returns to view. The Ghost mascot floats throughout the shot with no arms, hands, legs or feet in any frame.",
+        "environment": "As the shot opens, the portfolio view on the monitor changes to its luminous signature within the bezel. Desk reflections shift with the retreat.",
+        "optics": "Deepen focus gradually so the desk and rear workstation resolve in the final wide view."
+      }
+    }
+  ]
+}

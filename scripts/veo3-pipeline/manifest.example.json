@@ -3,7 +3,7 @@
   "model_id": "veo-3.1-generate-001",
   "default_ingredients": [
     "public/sobre-images/01-references/mascot/GhostMascot.png",
-    "public/sobre-images/01-references/character-sheets/person_generation.jpg"
+    "public/sobre-images/01-references/character-sheets/person_generation.png"
   ],
   "scenes": [
     {
