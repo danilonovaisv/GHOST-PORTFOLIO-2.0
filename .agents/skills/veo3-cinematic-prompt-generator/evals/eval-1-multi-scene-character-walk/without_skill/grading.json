@@ -1,0 +1,39 @@
+{
+  "expectations": [
+    {
+      "text": "has_five_part_formula",
+      "passed": false,
+      "evidence": "Paragraph format, no structured Five-Part Formula"
+    },
+    {
+      "text": "has_negative_prompt",
+      "passed": true,
+      "evidence": "Abbreviated negative prompt present"
+    },
+    {
+      "text": "has_continuity_note",
+      "passed": false,
+      "evidence": "No continuity note linking to Scene 1"
+    },
+    {
+      "text": "camera_dolly_specified",
+      "passed": true,
+      "evidence": "Mentions 'dolly shot'"
+    },
+    {
+      "text": "canonical_locks_used",
+      "passed": false,
+      "evidence": "Mentions navy suit and watch but no canonical handles or hex colors"
+    },
+    {
+      "text": "walking_to_sitting_action",
+      "passed": false,
+      "evidence": "No step count, timing, or weight shift details"
+    },
+    {
+      "text": "office_audio",
+      "passed": false,
+      "evidence": "No audio specification"
+    }
+  ]
+}

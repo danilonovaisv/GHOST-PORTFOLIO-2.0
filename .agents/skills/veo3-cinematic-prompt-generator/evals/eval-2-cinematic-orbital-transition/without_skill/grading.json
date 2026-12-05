@@ -1,0 +1,39 @@
+{
+  "expectations": [
+    {
+      "text": "has_five_part_formula",
+      "passed": false,
+      "evidence": "Paragraph format, no structured Five-Part Formula"
+    },
+    {
+      "text": "has_negative_prompt",
+      "passed": true,
+      "evidence": "Abbreviated negative prompt present"
+    },
+    {
+      "text": "orbital_camera_specified",
+      "passed": true,
+      "evidence": "Mentions 'camera orbits around it'"
+    },
+    {
+      "text": "product_rotation_pacing",
+      "passed": false,
+      "evidence": "No rotation speed or timing details"
+    },
+    {
+      "text": "rim_light_sweep",
+      "passed": false,
+      "evidence": "Mentions 'rim light sweeps' but no sync detail"
+    },
+    {
+      "text": "product_photography_style",
+      "passed": true,
+      "evidence": "Mentions 'photorealistic product photography style'"
+    },
+    {
+      "text": "no_continuity_note_single_scene",
+      "passed": true,
+      "evidence": "No continuity note (correct)"
+    }
+  ]
+}

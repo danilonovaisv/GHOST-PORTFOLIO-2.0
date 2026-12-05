@@ -1,0 +1,35 @@
+{
+  "eval_id": 0,
+  "eval_name": "single-scene-room-transform",
+  "prompt": "Generate a VEO3 cinematic prompt for a single scene. First frame: empty living room. Last frame: fully furnished living room. Scene description: Furniture pieces fade in elegantly as room transforms from empty to fully decorated living room. Duration: 8s, aspect ratio: 16:9.",
+  "assertions": [
+    {
+      "name": "has_five_part_formula",
+      "description": "Output contains all 5 parts: CINEMATOGRAPHY & CAMERA, SUBJECT ACTION & PACING, ENVIRONMENT & LIGHTING CONTINUITY, STYLE & PHOTOREALISM, SOUNDSTAGE & AUDIO"
+    },
+    {
+      "name": "has_negative_prompt",
+      "description": "Output includes NEGATIVE PROMPT section with drift/cut exclusions"
+    },
+    {
+      "name": "camera_locked_off",
+      "description": "CINEMATOGRAPHY specifies locked-off or stabilized camera with zero cuts/shake"
+    },
+    {
+      "name": "furniture_fade_in_pacing",
+      "description": "SUBJECT ACTION describes furniture fade-in with timing/pacing details"
+    },
+    {
+      "name": "lighting_continuity",
+      "description": "ENVIRONMENT section locks lighting temperature and color palette"
+    },
+    {
+      "name": "photorealistic_style",
+      "description": "STYLE section specifies photorealistic, 8K, lens characteristics"
+    },
+    {
+      "name": "audio_in_brackets",
+      "description": "SOUNDSTAGE uses bracketed ambient/SFX notation"
+    }
+  ]
+}

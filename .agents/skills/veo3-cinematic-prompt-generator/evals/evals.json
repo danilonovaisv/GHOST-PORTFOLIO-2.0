@@ -1,0 +1,26 @@
+{
+  "skill_name": "veo3-cinematic-prompt-generator",
+  "evals": [
+    {
+      "id": 1,
+      "name": "single-scene-room-transform",
+      "prompt": "Generate a VEO3 cinematic prompt for a single scene. First frame: empty living room. Last frame: fully furnished living room. Scene description: Furniture pieces fade in elegantly as room transforms from empty to fully decorated living room. Duration: 8s, aspect ratio: 16:9.",
+      "expected_output": "Google Flow ready prompt with Five-Part Formula: CINEMATOGRAPHY & CAMERA, SUBJECT ACTION & PACING, ENVIRONMENT & LIGHTING CONTINUITY, STYLE & PHOTOREALISM, SOUNDSTAGE & AUDIO, plus NEGATIVE PROMPT. Locked-off camera, furniture fade-in pacing, warm lighting continuity, photorealistic style, ambient audio.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "multi-scene-character-walk",
+      "prompt": "Generate a VEO3 cinematic prompt for Scene 2 of a 3-scene chain. First frame: person standing in office (matches Scene 1 last_frame). Last frame: person seated at desk. Scene description: Person walks to desk and sits, camera dolly follows smoothly. Canonical locks: @OfficeWorker (navy suit, silver watch), @OfficeSet (glass desk, city view), @Palette (void black #040013, electric blue #0048ff). Duration: 8s, aspect ratio: 16:9.",
+      "expected_output": "Google Flow ready prompt with Five-Part Formula + CONTINUITY NOTE. Smooth dolly camera, walking to sitting action, office environment locks carried forward, photorealistic, office audio. Negative prompt included. Explicit continuity note linking to Scene 1.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "cinematic-orbital-transition",
+      "prompt": "Generate a VEO3 cinematic prompt for a dramatic scene. First frame: product on turntable at 0 degrees. Last frame: same product at 90 degrees with dramatic rim lighting. Scene description: Product rotates 90 degrees on turntable while camera performs slow orbital arc, rim light sweeps across surface revealing material details. Duration: 6s, aspect ratio: 16:9.",
+      "expected_output": "Google Flow ready prompt with Five-Part Formula. Orbital camera arc specified, product rotation pacing, rim light sweep continuity, product photography photorealism, subtle audio. Negative prompt blocks morphing and color shift.",
+      "files": []
+    }
+  ]
+}

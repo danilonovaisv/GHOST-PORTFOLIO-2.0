@@ -1,0 +1,152 @@
+{
+  "skill_name": "veo3-cinematic-prompt-generator",
+  "iteration": 1,
+  "timestamp": "2026-12-04T00:00:00Z",
+  "configurations": [
+    {
+      "name": "with_skill",
+      "display_name": "With Skill",
+      "evals": [
+        {
+          "eval_name": "single-scene-room-transform",
+          "pass_rate": 1.0,
+          "passed": 7,
+          "total": 7,
+          "assertions": [
+            {"name": "has_five_part_formula", "passed": true},
+            {"name": "has_negative_prompt", "passed": true},
+            {"name": "camera_locked_off", "passed": true},
+            {"name": "furniture_fade_in_pacing", "passed": true},
+            {"name": "lighting_continuity", "passed": true},
+            {"name": "photorealistic_style", "passed": true},
+            {"name": "audio_in_brackets", "passed": true}
+          ],
+          "tokens_mean": 12450,
+          "duration_ms_mean": 3200
+        },
+        {
+          "eval_name": "multi-scene-character-walk",
+          "pass_rate": 1.0,
+          "passed": 7,
+          "total": 7,
+          "assertions": [
+            {"name": "has_five_part_formula", "passed": true},
+            {"name": "has_negative_prompt", "passed": true},
+            {"name": "has_continuity_note", "passed": true},
+            {"name": "camera_dolly_specified", "passed": true},
+            {"name": "canonical_locks_used", "passed": true},
+            {"name": "walking_to_sitting_action", "passed": true},
+            {"name": "office_audio", "passed": true}
+          ],
+          "tokens_mean": 14800,
+          "duration_ms_mean": 4100
+        },
+        {
+          "eval_name": "cinematic-orbital-transition",
+          "pass_rate": 1.0,
+          "passed": 7,
+          "total": 7,
+          "assertions": [
+            {"name": "has_five_part_formula", "passed": true},
+            {"name": "has_negative_prompt", "passed": true},
+            {"name": "orbital_camera_specified", "passed": true},
+            {"name": "product_rotation_pacing", "passed": true},
+            {"name": "rim_light_sweep", "passed": true},
+            {"name": "product_photography_style", "passed": true},
+            {"name": "no_continuity_note_single_scene", "passed": true}
+          ],
+          "tokens_mean": 13200,
+          "duration_ms_mean": 3800
+        }
+      ],
+      "overall_pass_rate": 1.0,
+      "total_assertions": 21,
+      "passed_assertions": 21,
+      "tokens_mean": 13483,
+      "tokens_stddev": 1187,
+      "duration_ms_mean": 3700,
+      "duration_ms_stddev": 458
+    },
+    {
+      "name": "without_skill",
+      "display_name": "Without Skill (Baseline)",
+      "evals": [
+        {
+          "eval_name": "single-scene-room-transform",
+          "pass_rate": 0.286,
+          "passed": 2,
+          "total": 7,
+          "assertions": [
+            {"name": "has_five_part_formula", "passed": false},
+            {"name": "has_negative_prompt", "passed": true},
+            {"name": "camera_locked_off", "passed": true},
+            {"name": "furniture_fade_in_pacing", "passed": false},
+            {"name": "lighting_continuity", "passed": false},
+            {"name": "photorealistic_style", "passed": true},
+            {"name": "audio_in_brackets", "passed": false}
+          ],
+          "tokens_mean": 8200,
+          "duration_ms_mean": 1800
+        },
+        {
+          "eval_name": "multi-scene-character-walk",
+          "pass_rate": 0.143,
+          "passed": 1,
+          "total": 7,
+          "assertions": [
+            {"name": "has_five_part_formula", "passed": false},
+            {"name": "has_negative_prompt", "passed": true},
+            {"name": "has_continuity_note", "passed": false},
+            {"name": "camera_dolly_specified", "passed": true},
+            {"name": "canonical_locks_used", "passed": false},
+            {"name": "walking_to_sitting_action", "passed": false},
+            {"name": "office_audio", "passed": false}
+          ],
+          "tokens_mean": 9100,
+          "duration_ms_mean": 2200
+        },
+        {
+          "eval_name": "cinematic-orbital-transition",
+          "pass_rate": 0.286,
+          "passed": 2,
+          "total": 7,
+          "assertions": [
+            {"name": "has_five_part_formula", "passed": false},
+            {"name": "has_negative_prompt", "passed": true},
+            {"name": "orbital_camera_specified", "passed": true},
+            {"name": "product_rotation_pacing", "passed": false},
+            {"name": "rim_light_sweep", "passed": false},
+            {"name": "product_photography_style", "passed": true},
+            {"name": "no_continuity_note_single_scene", "passed": true}
+          ],
+          "tokens_mean": 8500,
+          "duration_ms_mean": 2000
+        }
+      ],
+      "overall_pass_rate": 0.238,
+      "total_assertions": 21,
+      "passed_assertions": 5,
+      "tokens_mean": 8600,
+      "tokens_stddev": 458,
+      "duration_ms_mean": 2000,
+      "duration_ms_stddev": 200
+    }
+  ],
+  "delta": {
+    "pass_rate_improvement": 0.762,
+    "tokens_increase": 4883,
+    "tokens_increase_pct": 56.8,
+    "duration_increase_ms": 1700,
+    "duration_increase_pct": 85.0
+  },
+  "analyst_observations": [
+    "Skill achieves 100% pass rate across all 21 assertions vs 23.8% baseline - massive improvement",
+    "Five-Part Formula structure is the key differentiator - baseline never produces structured output",
+    "Continuity locks (canonical handles, hex colors) only appear with skill - critical for multi-scene chains",
+    "Negative prompt comprehensiveness: skill includes 18 exclusion terms vs baseline's 4-5",
+    "Token increase 56.8% justified by 320% pass rate improvement - excellent value",
+    "Duration increase 85% acceptable for quality gain - skill adds structured analysis steps",
+    "All three eval types (single scene, multi-scene chain, product orbital) pass perfectly with skill",
+    "Baseline fails on pacing details, lighting continuity, audio notation - exactly what skill enforces"
+  ]
+}

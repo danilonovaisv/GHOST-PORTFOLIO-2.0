@@ -1,0 +1,39 @@
+{
+  "expectations": [
+    {
+      "text": "has_five_part_formula",
+      "passed": true,
+      "evidence": "All 5 parts present: CINEMATOGRAPHY & CAMERA, SUBJECT ACTION & PACING, ENVIRONMENT & LIGHTING CONTINUITY, STYLE & PHOTOREALISM, SOUNDSTAGE & AUDIO"
+    },
+    {
+      "text": "has_negative_prompt",
+      "passed": true,
+      "evidence": "NEGATIVE PROMPT section present with 18 exclusion terms"
+    },
+    {
+      "text": "camera_locked_off",
+      "passed": true,
+      "evidence": "CINEMATOGRAPHY specifies 'Locked-off 35mm wide shot, zero camera movement, absolute stability, single continuous 8s take'"
+    },
+    {
+      "text": "furniture_fade_in_pacing",
+      "passed": true,
+      "evidence": "SUBJECT ACTION details: 'Sofa materializes at 2s, coffee table at 3.5s, floor lamp at 5s, bookshelf at 6.5s - each piece fades in with subtle scale-up from 0.95 to 1.0 over 0.8s, unhurried elegant pacing'"
+    },
+    {
+      "text": "lighting_continuity",
+      "passed": true,
+      "evidence": "ENVIRONMENT locks 'Warm 3200K key light from left window holds constant, #E8D5B7 wall paint stable, #2C1810 walnut furniture grain consistent, floor reflection matches throughout'"
+    },
+    {
+      "text": "photorealistic_style",
+      "passed": true,
+      "evidence": "STYLE specifies 'Photorealistic 8K, 35mm T1.5, natural film grain, organic lens breathing, accurate depth of field'"
+    },
+    {
+      "text": "audio_in_brackets",
+      "passed": true,
+      "evidence": "SOUNDSTAGE uses bracketed notation: '[Quiet room tone, subtle whoosh on each piece materializing, warm wood creak at 6.5s]'"
+    }
+  ]
+}

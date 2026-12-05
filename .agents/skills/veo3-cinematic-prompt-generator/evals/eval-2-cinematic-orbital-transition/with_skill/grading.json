@@ -1,0 +1,39 @@
+{
+  "expectations": [
+    {
+      "text": "has_five_part_formula",
+      "passed": true,
+      "evidence": "All 5 parts present with full structure"
+    },
+    {
+      "text": "has_negative_prompt",
+      "passed": true,
+      "evidence": "NEGATIVE PROMPT with 18 exclusion terms"
+    },
+    {
+      "text": "orbital_camera_specified",
+      "passed": true,
+      "evidence": "CINEMATOGRAPHY: 'Slow orbital arc 90 degrees clockwise around product, 50mm locked focal length, zero shake, single continuous 6s take, radius 1.5m'"
+    },
+    {
+      "text": "product_rotation_pacing",
+      "passed": true,
+      "evidence": "SUBJECT ACTION: 'Product rotates 90 degrees on turntable at constant 15 deg/s, completing rotation at 6s mark, rim light sweeps synchronously revealing brushed aluminum and matte black surfaces'"
+    },
+    {
+      "text": "rim_light_sweep",
+      "passed": true,
+      "evidence": "ENVIRONMENT: 'rim light #FFFFFF sweeps 0-90 degrees revealing material micro-detail, zero color shift'"
+    },
+    {
+      "text": "product_photography_style",
+      "passed": true,
+      "evidence": "STYLE: 'Product photography 8K, 50mm macro T2.0, razor-sharp material rendering, accurate specular highlights, zero AI smoothing artifacts'"
+    },
+    {
+      "text": "no_continuity_note_single_scene",
+      "passed": true,
+      "evidence": "No CONTINUITY NOTE present (correct for single scene)"
+    }
+  ]
+}

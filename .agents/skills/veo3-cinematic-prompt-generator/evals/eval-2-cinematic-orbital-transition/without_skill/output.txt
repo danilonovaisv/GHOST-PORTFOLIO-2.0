@@ -1,0 +1,3 @@
+Product on turntable rotates 90 degrees while camera orbits around it. Rim light sweeps across surface showing material details. 6 seconds, photorealistic product photography style.
+
+Negative: cuts, shake, morphing, color shift.

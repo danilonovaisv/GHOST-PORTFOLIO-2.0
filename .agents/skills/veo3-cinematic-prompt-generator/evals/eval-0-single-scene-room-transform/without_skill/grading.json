@@ -1,0 +1,39 @@
+{
+  "expectations": [
+    {
+      "text": "has_five_part_formula",
+      "passed": false,
+      "evidence": "Output is paragraph format, no structured Five-Part Formula sections"
+    },
+    {
+      "text": "has_negative_prompt",
+      "passed": true,
+      "evidence": "Negative prompt present but abbreviated"
+    },
+    {
+      "text": "camera_locked_off",
+      "passed": true,
+      "evidence": "Mentions 'locked-off camera' in text"
+    },
+    {
+      "text": "furniture_fade_in_pacing",
+      "passed": false,
+      "evidence": "No timing details for furniture appearance"
+    },
+    {
+      "text": "lighting_continuity",
+      "passed": false,
+      "evidence": "No specific lighting temperature or hex colors locked"
+    },
+    {
+      "text": "photorealistic_style",
+      "passed": true,
+      "evidence": "Mentions 'photorealistic 8K quality'"
+    },
+    {
+      "text": "audio_in_brackets",
+      "passed": false,
+      "evidence": "No bracketed audio notation"
+    }
+  ]
+}

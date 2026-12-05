@@ -1,0 +1,35 @@
+{
+  "eval_id": 2,
+  "eval_name": "cinematic-orbital-transition",
+  "prompt": "Generate a VEO3 cinematic prompt for a dramatic scene. First frame: product on turntable at 0 degrees. Last frame: same product at 90 degrees with dramatic rim lighting. Scene description: Product rotates 90 degrees on turntable while camera performs slow orbital arc, rim light sweeps across surface revealing material details. Duration: 6s, aspect ratio: 16:9.",
+  "assertions": [
+    {
+      "name": "has_five_part_formula",
+      "description": "Output contains all 5 parts: CINEMATOGRAPHY & CAMERA, SUBJECT ACTION & PACING, ENVIRONMENT & LIGHTING CONTINUITY, STYLE & PHOTOREALISM, SOUNDSTAGE & AUDIO"
+    },
+    {
+      "name": "has_negative_prompt",
+      "description": "Output includes NEGATIVE PROMPT section with drift/cut exclusions"
+    },
+    {
+      "name": "orbital_camera_specified",
+      "description": "CINEMATOGRAPHY specifies orbital arc with degrees and direction"
+    },
+    {
+      "name": "product_rotation_pacing",
+      "description": "SUBJECT ACTION describes 90-degree rotation timing"
+    },
+    {
+      "name": "rim_light_sweep",
+      "description": "ENVIRONMENT describes rim light sweep revealing material details"
+    },
+    {
+      "name": "product_photography_style",
+      "description": "STYLE specifies product photography photorealism, material accuracy"
+    },
+    {
+      "name": "no_continuity_note_single_scene",
+      "description": "No CONTINUITY NOTE (single scene, not chained)"
+    }
+  ]
+}

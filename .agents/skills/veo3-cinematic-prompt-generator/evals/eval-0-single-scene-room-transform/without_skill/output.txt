@@ -1,0 +1,5 @@
+Here's a VEO3 prompt for your room transformation:
+
+A locked-off camera shows an empty living room transforming into a fully furnished space over 8 seconds. Furniture fades in elegantly - sofa, coffee table, floor lamp, bookshelf. Warm lighting from the window stays consistent. Photorealistic 8K quality.
+
+Negative prompt: cuts, jump cuts, morphing, color shift, blurry, flicker, camera shake.

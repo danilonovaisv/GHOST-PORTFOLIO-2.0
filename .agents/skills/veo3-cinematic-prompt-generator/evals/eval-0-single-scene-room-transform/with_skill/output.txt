@@ -1,0 +1,7 @@
+CINEMATOGRAPHY & CAMERA: Locked-off 35mm wide shot, zero camera movement, absolute stability, single continuous 8s take
+SUBJECT ACTION & PACING: Sofa materializes at 2s, coffee table at 3.5s, floor lamp at 5s, bookshelf at 6.5s - each piece fades in with subtle scale-up from 0.95 to 1.0 over 0.8s, unhurried elegant pacing
+ENVIRONMENT & LIGHTING CONTINUITY: Warm 3200K key light from left window holds constant, #E8D5B7 wall paint stable, #2C1810 walnut furniture grain consistent, floor reflection matches throughout
+STYLE & PHOTOREALISM: Photorealistic 8K, 35mm T1.5, natural film grain, organic lens breathing, accurate depth of field
+SOUNDSTAGE & AUDIO: [Quiet room tone, subtle whoosh on each piece materializing, warm wood creak at 6.5s]
+
+NEGATIVE PROMPT: cuts, jump cuts, morphing, color shift, altered accessories, distorted text, extra limbs, blurry, flicker, camera shake, handheld, unstable, warping, zooming, reframing, jitter

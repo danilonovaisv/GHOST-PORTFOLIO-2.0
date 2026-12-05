@@ -1,0 +1,39 @@
+{
+  "expectations": [
+    {
+      "text": "has_five_part_formula",
+      "passed": true,
+      "evidence": "All 5 parts present with full structure"
+    },
+    {
+      "text": "has_negative_prompt",
+      "passed": true,
+      "evidence": "NEGATIVE PROMPT with 18 exclusion terms"
+    },
+    {
+      "text": "has_continuity_note",
+      "passed": true,
+      "evidence": "CONTINUITY NOTE links to Scene 1: 'Scene 2 begins at exact frame where Scene 1 ends - @OfficeWorker standing at mark, seamless single-take continuation'"
+    },
+    {
+      "text": "camera_dolly_specified",
+      "passed": true,
+      "evidence": "CINEMATOGRAPHY: 'Smooth dolly forward 2m tracking subject, 35mm locked, zero shake, continuous from Scene 1 end frame'"
+    },
+    {
+      "text": "canonical_locks_used",
+      "passed": true,
+      "evidence": "ENVIRONMENT references @OfficeWorker, @OfficeSet, @Palette with hex colors #0048ff, #040013"
+    },
+    {
+      "text": "walking_to_sitting_action",
+      "passed": true,
+      "evidence": "SUBJECT ACTION: '@OfficeWorker walks 3 steps to desk over 4s, natural gait, weight shift visible, sits at 6s with smooth torso lowering, hands find keyboard at 7.5s'"
+    },
+    {
+      "text": "office_audio",
+      "passed": true,
+      "evidence": "SOUNDSTAGE: '[Office HVAC hum, footsteps on carpet 4 beats, chair gentle scrape at 6s, keyboard soft tap at 7.5s]'"
+    }
+  ]
+}

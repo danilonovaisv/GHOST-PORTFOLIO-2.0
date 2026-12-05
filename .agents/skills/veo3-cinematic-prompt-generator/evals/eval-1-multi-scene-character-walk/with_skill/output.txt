@@ -1,0 +1,9 @@
+CINEMATOGRAPHY & CAMERA: Smooth dolly forward 2m tracking subject, 35mm locked, zero shake, continuous from Scene 1 end frame
+SUBJECT ACTION & PACING: @OfficeWorker walks 3 steps to desk over 4s, natural gait, weight shift visible, sits at 6s with smooth torso lowering, hands find keyboard at 7.5s
+ENVIRONMENT & LIGHTING CONTINUITY: @OfficeSet fluorescent 4500K overhead holds, #0048ff monitor glow stable, @Palette void black #040013 walls unchanged, wall clock "09:15" legible throughout
+STYLE & PHOTOREALISM: Photorealistic 8K, 35mm T1.5, natural motion blur on walk, zero AI artifacts
+SOUNDSTAGE & AUDIO: [Office HVAC hum, footsteps on carpet 4 beats, chair gentle scrape at 6s, keyboard soft tap at 7.5s]
+
+NEGATIVE PROMPT: cuts, jump cuts, morphing, color shift, altered accessories, distorted text, extra limbs, blurry, flicker, camera shake, handheld, unstable, warping, zooming, reframing, jitter
+
+CONTINUITY NOTE: Scene 2 begins at exact frame where Scene 1 ends - @OfficeWorker standing at mark, seamless single-take continuation

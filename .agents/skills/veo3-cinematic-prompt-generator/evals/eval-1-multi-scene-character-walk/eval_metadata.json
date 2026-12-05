@@ -1,0 +1,35 @@
+{
+  "eval_id": 1,
+  "eval_name": "multi-scene-character-walk",
+  "prompt": "Generate a VEO3 cinematic prompt for Scene 2 of a 3-scene chain. First frame: person standing in office (matches Scene 1 last_frame). Last frame: person seated at desk. Scene description: Person walks to desk and sits, camera dolly follows smoothly. Canonical locks: @OfficeWorker (navy suit, silver watch), @OfficeSet (glass desk, city view), @Palette (void black #040013, electric blue #0048ff). Duration: 8s, aspect ratio: 16:9.",
+  "assertions": [
+    {
+      "name": "has_five_part_formula",
+      "description": "Output contains all 5 parts: CINEMATOGRAPHY & CAMERA, SUBJECT ACTION & PACING, ENVIRONMENT & LIGHTING CONTINUITY, STYLE & PHOTOREALISM, SOUNDSTAGE & AUDIO"
+    },
+    {
+      "name": "has_negative_prompt",
+      "description": "Output includes NEGATIVE PROMPT section with drift/cut exclusions"
+    },
+    {
+      "name": "has_continuity_note",
+      "description": "Output includes CONTINUITY NOTE linking to previous scene"
+    },
+    {
+      "name": "camera_dolly_specified",
+      "description": "CINEMATOGRAPHY specifies smooth dolly/tracking camera move"
+    },
+    {
+      "name": "canonical_locks_used",
+      "description": "ENVIRONMENT references @OfficeWorker, @OfficeSet, @Palette with hex colors"
+    },
+    {
+      "name": "walking_to_sitting_action",
+      "description": "SUBJECT ACTION describes walk steps, timing, weight shift, sit motion"
+    },
+    {
+      "name": "office_audio",
+      "description": "SOUNDSTAGE includes office ambient, footsteps, chair scrape"
+    }
+  ]
+}

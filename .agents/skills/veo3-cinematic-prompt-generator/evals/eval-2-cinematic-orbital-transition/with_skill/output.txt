@@ -1,0 +1,7 @@
+CINEMATOGRAPHY & CAMERA: Slow orbital arc 90 degrees clockwise around product, 50mm locked focal length, zero shake, single continuous 6s take, radius 1.5m
+SUBJECT ACTION & PACING: Product rotates 90 degrees on turntable at constant 15 deg/s, completing rotation at 6s mark, rim light sweeps synchronously revealing brushed aluminum and matte black surfaces
+ENVIRONMENT & LIGHTING CONTINUITY: Void black #040013 background holds absolute, key light fixed at 45 degrees, rim light #FFFFFF sweeps 0-90 degrees revealing material micro-detail, zero color shift
+STYLE & PHOTOREALISM: Product photography 8K, 50mm macro T2.0, razor-sharp material rendering, accurate specular highlights, zero AI smoothing artifacts
+SOUNDSTAGE & AUDIO: [Silent studio, subtle turntable motor hum, air displacement whoosh on rotation]
+
+NEGATIVE PROMPT: cuts, jump cuts, morphing, color shift, altered accessories, distorted text, extra limbs, blurry, flicker, camera shake, handheld, unstable, warping, zooming, reframing, jitter
