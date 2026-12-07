@@ -1,17 +1,17 @@
-# Graph Report - GHOST-PORTFOLIO-2.0  (2026-12-05)
+# Graph Report - GHOST-PORTFOLIO-2.0  (2026-12-07)
 
 ## Corpus Check
-- 1355 files · ~11,537,887 words
+- 1360 files · ~11,515,018 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 26029 file(s) not represented in the graph (top: (none) 25903, .css 87, .ttf 15)
+- Unclassified: 26047 file(s) not represented in the graph (top: (none) 25903, .css 87, .prproj 24)
 
 ## Summary
-- 9585 nodes · 13632 edges · 705 communities (578 shown, 127 thin omitted)
+- 9651 nodes · 13693 edges · 716 communities (587 shown, 129 thin omitted)
 - Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 716 edges (avg confidence: 0.9)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `cafa0be8`
+- Built from commit: `15e3b641`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -54,10 +54,10 @@
 - system.js
 - loop
 - moments/lib.js
-- rng
+- contour-lines/effect.js
 - stage
 - make-posters.mjs
-- color
+- mount
 - layout/check.mjs
 - ASSET MIGRATION MAP — GHOST PORTFOLIO 2.0
 - motion.js
@@ -75,7 +75,7 @@
 - afb70bae1dfdcf17a3db319bc174d4aa9e766decdf4b731ca72c639cd6e21a7b1fd7695fb3ed3e461b0da82ddc5b29e634203934274f1f2c6b40d7d20a9c68
 - deal.mjs
 - 840bf222f6f4138ca5f890b5da82b785b5321ab6eb0fd933fbb6050357dae3c2a999574965b47bedc63e4dfe9b0ff26c365c599941e727a65ef6aeb6e8dc0e
-- spotlight-cone/effect.js
+- Prompts Midjourney - Animação Single-Take Ghost Office
 - product-render/auto.js
 - withLoop
 - Protected Layout — Documentação do Módulo
@@ -86,7 +86,7 @@
 - el
 - block
 - ac0c16b6c4699f4592003bfe7e3cb14464fdd6b198f2bc626f3bf661f1cc07765b9acba35a1d1d3139228a705cd58472814076ad8978f59731b5600851bb5b
-- next
+- LocaleProvider.tsx
 - pick.js
 - layout.js
 - ADMIN — PROTOTIPO INTERATIVO (AS-BUILT)
@@ -106,7 +106,7 @@
 - init
 - 5f9d3eb59a6bf2718d85fa4ad21860477c3b465d24d37809a0124d4210afe95c74ecae5824842c0482e8d7e756d9e8cd3a4049d6ad78f470eb04c38ab42812-exec
 - handleSessionStop
-- gradient-mesh/effect.js
+- color
 - pipeline.py
 - PARTE 2 — A SKILL COMPLETA (instrução operacional)
 - a8ecbebb45d5b46cf14a9287abcb3d65c59bd759a19d70838af785a4ddfc02b1109334d7f0b7224bf518e815eeaee9661c435caa0b5b0a63773fb4508fab84-exec
@@ -132,7 +132,7 @@
 - Context Engineering
 - server.py
 - 3b0b580e8fffd654f6f2721d939c405f8c4ae2e33be852168e315de6f110719949516421c804eb9b599000625cbafdd2d9e1769c60dd204d32fbf2de45caea
-- __disposeResources
+- build
 - Ghost Design System — Plano de Refatoração Executável & Robusto
 - diagram.js
 - Ghost Design System v3.1
@@ -186,7 +186,7 @@
 - Storytelling Cinematográfico — Portfólio /sobre
 - API and Interface Design
 - Browser Testing with DevTools
-- bakeDraw
+- line-engraving/effect.js
 - pathlib
 - Video Generation
 - Text to Speech
@@ -222,7 +222,7 @@
 - Code Simplification
 - auto
 - Video Editing
-- QUALITY GATES & VERIFICATION PROTOCOL — GHOST PORTFOLIO 2.0
+- TASK-07: Portfolio Showcase Sem Zoom Excessivo
 - **SEÇÃO 07 — FECHAMENTO / CONFIRMAÇÃO**
 - AntigravityCTA
 - scenes.js
@@ -295,7 +295,7 @@
 - AG-14 — Performance Auditor (`@performance-auditor`)
 - AG-16 — QA Engineer (`@qa-engineer`)
 - AG-15 — Security Auditor (`@security-auditor`)
-- generateMetadata
+- Technical SEO Optimization Skill (`seo-optimization`)
 - AG-07 — UI Engineer (`@ui-engineer`)
 - AG-17 — Visual QA Agent (`@visual-qa-agent`)
 - Design system
@@ -374,7 +374,7 @@
 - TASK 2 — Padronizacao do MobileStaggeredMenu
 - TASK 3 — Correcao do Post Modal (midia e thumb)
 - TASK-01: Landing Page Template V3 YouTube Autoplay
-- cover
+- TASK-02: Landing Page Template V3 Full Image Sem Crop
 - TASK-04: Home e Portfolio com Rotação Viva de Cards
 - TASK-05: Home Ghost Cursor Condicionado a Interação Real
 - TASK-06: Home Animated Backgrounds com Aurora Restaurado
@@ -385,7 +385,7 @@
 - Prompts completos
 - dot-becomes-the-full-stop/scene.js
 - 🏠 HOME — Protótipo Interativo (v4.1)
-- attachPrint
+- Analyze and Stabilize Workflow
 - fontLink
 - google-flow-scripting/README.md
 - Worked example
@@ -459,13 +459,13 @@
 - Performance Audit Skill (`performance-audit`)
 - Portfolio Context Skill (`portfolio-context`)
 - Portfolio UX Audit Skill (`portfolio-ux-audit`)
-- Assets
+- Color and Optimize Workflow
 - Premium hero depth
 - Security Review Skill (`security-review`)
 - Three.js & WebGL Experience Skill (`threejs-experience`)
 - Visual Regression & Responsive QA Skill (`visual-regression`)
 - Copy Agent — Documentação do Módulo
-- 05-CONTATO
+- ROUTE-MIGRATION-MAP.md
 - 06-PRIVACIDADE
 - Antigravity Project Orchestrator Engine — Guia Técnico
 - 6. Pipeline completo (briefing → deploy)
@@ -555,7 +555,7 @@
 - Estados do Card
 - SECURITY ARCHITECTURE — GHOST PORTFOLIO 2.0
 - 02 — VISUAL BASELINE (CURRENT vs. GHOST DESIGN SYSTEM 2.0)
-- AGENTS.md — GHOST PORTFOLIO 2.0 (Universal Multi-IDE Entry Point)
+- generateMetadata
 - Construtor de Sites 3D Animados & Scrollytelling (Arquitetura Híbrida)
 - Walkthrough — Sobre Media Reliability
 - eb53c042a6024491d8109195a13293ddaa5a4b6a0c07101f6fe16c01fa134c7c2ce9e3ea727e4dadc15f7db224d56bbc0d28458b15164e2528ab155218a0f2
@@ -591,7 +591,7 @@
 - Google Flow Scripting Skill v1.3.1
 - Google Flow Scripting Skill v1.4.0
 - staticChecks
-- Resolução de Dados (`/app/projects/[slug]/page.tsx`)
+- dot-object/object.js
 - Agent: Documentation Writer
 - Agent: Web Prototype Builder
 - Agent: Prompt Engineer
@@ -643,8 +643,8 @@
 - Atmosfera Ghost (WebGL) — `GhostSceneWrapper`
 - 67febf2709d10ac1c39cf572bcf4ddd52170ed4fcdef72679712d06d1caca1c88aa3cf7a2831619fa770e7e3c960eedb0b8ba35f132a7eae1b9decf22d63db-exec
 - Cena 01 — Primeiro contato / Presença (00–05s)
-- hasAnyFlag
-- 6. Achados baixos
+- lerp
+- Steps
 - Filtros (Sincronizados via URL)
 - Cena 00 | Presença
 - Cena 01 | Manifesto Ghost
@@ -659,6 +659,16 @@
 - artifacts/video-prompts/scene-04-o-invisivel.md
 - artifacts/video-prompts/scene-05-convergencia.md
 - YargsParser
+- setConfigObject
+- Sections for a kind of content
+- Diagrams
+- COMPONENT ARCHITECTURE — GHOST PORTFOLIO 2.0
+- prettyMilliseconds
+- Moments
+- 10 — DISCOVERY SIGNOFF & HUMAN APPROVAL GATE
+- Atualização 2026-03-15 — Ajustes executados após auditoria Squirrel site-wide
+- Premiere Pro Audit and Optimization Checklist
+- pipeline-board/fragment.js
 
 ## God Nodes (most connected - your core abstractions)
 1. `lib()` - 149 edges
@@ -681,13 +691,13 @@
   .context/OLD-DOCS-PORTFOLIO-PAGES/GHOST-DESIGN-SYSTEM.md → .agents/skills/design-taste-frontend/assets/diagrams/diagram.js
 - `Motion / Framer Motion` --references--> `reducedMotion()`  [INFERRED]
   .context/OLD-DOCS-PORTFOLIO-PAGES/ARCHIVE/2026-11-old-structure/04-ADMIN/13-REFERENCIAS-CONTEXT7.md → .agents/skills/design-taste-frontend/assets/objects/_scenes/kit.js
-- `Atualizacao 2026-09-21: enquadramento e auditoria CMS` --references--> `cover()`  [INFERRED]
-  .context/OLD-DOCS-PORTFOLIO-PAGES/ARCHIVE/2026-11-old-structure/04-ADMIN/04-TRABALHOS.md → .agents/skills/design-taste-frontend/assets/objects/_scenes/kit.js
+- `Causa-raiz confirmada` --references--> `cover()`  [INFERRED]
+  .context/OLD-DOCS-PORTFOLIO-PAGES/ARCHIVE/2026-03-TASKS/21-TASK-02-LANDING-V3-FULL-IMAGE.md → .agents/skills/design-taste-frontend/assets/objects/_scenes/kit.js
 
 ## Import Cycles
 - None detected.
 
-## Communities (705 total, 127 thin omitted)
+## Communities (716 total, 129 thin omitted)
 
 ### Community 0 - "lib"
 Cohesion: 0.08
@@ -702,8 +712,8 @@ Cohesion: 0.15
 Nodes (6): Diagram, kindOther(), mount(), normalise(), The phone is a different machine, 2. Guardrails & Risk Mitigation
 
 ### Community 3 - "scene"
-Cohesion: 0.22
-Nodes (16): cloudCanvas(), mount(), mount(), mount(), damp(), ease, hex(), lerp() (+8 more)
+Cohesion: 0.17
+Nodes (16): mount(), mount(), mount(), ease, phone(), reduced(), scene(), seg() (+8 more)
 
 ### Community 4 - "photos.mjs"
 Cohesion: 0.06
@@ -719,7 +729,7 @@ Nodes (97): areaMod, argv, asJson, AUDIENCE, auditFindings(), BANNED, BUSY_EDGE,
 
 ### Community 7 - "photo.js"
 Cohesion: 0.06
-Nodes (60): FLAT, inks(), mount(), params, mount(), params, analyse(), analyses (+52 more)
+Nodes (59): FLAT, inks(), mount(), params, mount(), params, analyse(), analyses (+51 more)
 
 ### Community 8 - "icons.mjs"
 Cohesion: 0.08
@@ -727,7 +737,7 @@ Nodes (54): ALIAS, argv, CACHE, checkCmd(), clean(), colours(), contentBox(), fe
 
 ### Community 9 - "dotted-globe/effect.js"
 Cohesion: 0.06
-Nodes (63): CITIES, earthSampler(), easeInOut(), easeOut(), fib(), hueIn(), LAKES, LAND (+55 more)
+Nodes (74): BAYER4, fallbackCSS(), hash2(), makeNoise(), mountAscii(), buildAtlas(), draw(), layout() (+66 more)
 
 ### Community 10 - "start.mjs"
 Cohesion: 0.06
@@ -735,7 +745,7 @@ Nodes (33): ALIAS, allTypes, args, block(), buttonInk(), dealTypes(), DEFAULT_MO
 
 ### Community 11 - "fx.js"
 Cohesion: 0.06
-Nodes (50): Step 2: Identify Simplification Opportunities, BASE_UNIFORMS, CALM_SPOTS, clamp(), compile(), compose(), cssToHex(), DEFAULT_PALETTE (+42 more)
+Nodes (54): BASE_UNIFORMS, CALM_SPOTS, clamp(), compile(), compose(), cssToHex(), DEFAULT_PALETTE, enforceBudget() (+46 more)
 
 ### Community 12 - "copy-lint.mjs"
 Cohesion: 0.07
@@ -758,8 +768,8 @@ Cohesion: 0.05
 Nodes (38): nextAnalyze(), analyzeCommand, _commander, _constants, _formatclihelpoutput, internal, _log, NextRootCommand (+30 more)
 
 ### Community 17 - "ea9416f6ad5e0dc228fbffdb2c996e60248ef30b268eb5c3bda628782391151d67adb115daacdae750a475f482626237d809ef67230e2e93982454a960d5f7-exec"
-Cohesion: 0.06
-Nodes (51): __addDisposableResource(), assertFixedWidth(), assertFractionDigits(), BIBIT_UNITS, BIBYTE_UNITS, BIT_UNITS, build(), buildLocaleOptions() (+43 more)
+Cohesion: 0.07
+Nodes (40): assertFixedWidth(), assertFractionDigits(), BIBIT_UNITS, BIBYTE_UNITS, BIT_UNITS, buildLocaleOptions(), BYTE_UNITS, command (+32 more)
 
 ### Community 18 - "moments.mjs"
 Cohesion: 0.09
@@ -770,8 +780,8 @@ Cohesion: 0.13
 Nodes (36): calmMax(), clamp01(), coverScale(), finish(), guard(), hueDist(), isMuddy(), isViolet() (+28 more)
 
 ### Community 20 - "ui.js"
-Cohesion: 0.10
-Nodes (31): addPause(), AGAIN, bakeQueue, BASE, boxes, boxOf(), cache, css (+23 more)
+Cohesion: 0.08
+Nodes (43): addPause(), AGAIN, bakeDpr(), bakeDraw(), bakeOne(), bakeQueue, BASE, boxes (+35 more)
 
 ### Community 21 - "print3d.js"
 Cohesion: 0.06
@@ -779,15 +789,15 @@ Nodes (33): EFFECT_LABEL, PAPERS, atlas, CELL, colMajor(), COMMON_PARAMS, config
 
 ### Community 22 - "perf.mjs"
 Cohesion: 0.08
-Nodes (31): analyse(), args, B, child, count(), cpuSnap(), die(), exited (+23 more)
+Nodes (32): Step 2: Identify Simplification Opportunities, analyse(), args, B, child, count(), cpuSnap(), die() (+24 more)
 
 ### Community 23 - "Photographs"
-Cohesion: 0.11
-Nodes (20): setClock(), demo(), esc(), q, creditsLine(), photoCredit(), demo(), esc() (+12 more)
+Cohesion: 0.12
+Nodes (17): focus(), creditsLine(), Mount: the product at anchor scale, demo(), esc(), PALETTES, credits(), A product without photographs (PH-04) (+9 more)
 
 ### Community 24 - ".parse"
-Cohesion: 0.14
-Nodes (31): camelCase(), combineAliases(), decamelize(), increment(), looksLikeNumber(), sanitizeKey(), stripQuotes(), tokenizeArgString() (+23 more)
+Cohesion: 0.16
+Nodes (26): combineAliases(), increment(), looksLikeNumber(), sanitizeKey(), stripQuotes(), tokenizeArgString(), addNewAlias(), applyCoercions() (+18 more)
 
 ### Community 25 - "build.js"
 Cohesion: 0.07
@@ -806,8 +816,8 @@ Cohesion: 0.07
 Nodes (27): _build, buildInChild(), _bundler, _child_process, _cpuprofile, _events, _fs, _getprojectdir (+19 more)
 
 ### Community 29 - "backgrounds/check.mjs"
-Cohesion: 0.08
-Nodes (20): allIds, args, boxIds, by, child, defaultProfile(), fails, guard (+12 more)
+Cohesion: 0.09
+Nodes (19): allIds, args, boxIds, by, child, defaultProfile(), fails, guard (+11 more)
 
 ### Community 30 - "package.json"
 Cohesion: 0.05
@@ -818,8 +828,8 @@ Cohesion: 0.07
 Nodes (27): _bundler, _cachelifetypeutils, _config, _constants, _findpagesdir, _fs, _getprojectdir, _getRequireWildcardCache() (+19 more)
 
 ### Community 32 - "ref_node_path"
-Cohesion: 0.06
-Nodes (28): [tool, file, ...extra], files, here, fragments, index, LAST, names, ORDER (+20 more)
+Cohesion: 0.05
+Nodes (34): [tool, file, ...extra], files, here, agents_skills_design_taste_frontend_assets_objects_scenes_kit_glsl_lib, files, here, MUST_CATCH, MUST_PASS (+26 more)
 
 ### Community 33 - "design-taste-frontend/scripts/shoot.mjs"
 Cohesion: 0.09
@@ -834,16 +844,16 @@ Cohesion: 0.11
 Nodes (31): actionbar(), DAY_NAMES, DAYS, daySet(), faq(), forms(), glowOnHover(), GROUNDS (+23 more)
 
 ### Community 36 - "loop"
-Cohesion: 0.09
-Nodes (20): init(), words(), init(), init(), init(), init(), init(), init() (+12 more)
+Cohesion: 0.10
+Nodes (18): init(), words(), init(), init(), init(), init(), init(), init() (+10 more)
 
 ### Community 37 - "moments/lib.js"
-Cohesion: 0.09
-Nodes (21): clamp(), ease, inCard(), phone(), reduced(), split(), still(), stillWhy() (+13 more)
+Cohesion: 0.12
+Nodes (16): clamp(), ease, inCard(), phone(), reduced(), split(), still(), stillWhy() (+8 more)
 
-### Community 38 - "rng"
-Cohesion: 0.13
-Nodes (27): BAYER4, fallbackCSS(), hash2(), makeNoise(), mountAscii(), buildAtlas(), draw(), layout() (+19 more)
+### Community 38 - "contour-lines/effect.js"
+Cohesion: 0.60
+Nodes (5): fallback(), mount(), params, tones(), uniforms()
 
 ### Community 39 - "stage"
 Cohesion: 0.20
@@ -853,9 +863,9 @@ Nodes (15): renderScale(), hasWebGL(), reducedMotion(), stage(), draw(), fallBac
 Cohesion: 0.08
 Nodes (21): args, child, guard, here, kill(), MIME, opt(), portFile (+13 more)
 
-### Community 41 - "color"
-Cohesion: 0.16
-Nodes (25): color, makeLayer(), mount(), calmAt(), colours(), count(), draw(), drawGrid() (+17 more)
+### Community 41 - "mount"
+Cohesion: 0.20
+Nodes (21): makeLayer(), mount(), calmAt(), colours(), count(), draw(), drawGrid(), drawPulse() (+13 more)
 
 ### Community 42 - "layout/check.mjs"
 Cohesion: 0.08
@@ -870,28 +880,28 @@ Cohesion: 0.09
 Nodes (33): boxOf(), counts(), enter(), enterSteps(), fontsIn(), format(), hostOf(), init() (+25 more)
 
 ### Community 45 - "_demo/shoot.mjs"
-Cohesion: 0.12
-Nodes (32): argv, buildIndex(), chrome(), cmdMake(), cmdProbe(), cmdShoot(), COSTS, decodePNG() (+24 more)
+Cohesion: 0.11
+Nodes (33): argv, buildIndex(), chrome(), cmdMake(), cmdProbe(), cmdShoot(), COSTS, decodePNG() (+25 more)
 
 ### Community 46 - "projects.ts"
 Cohesion: 0.09
-Nodes (30): AdminLandingPagesPage(), AdminMidiaPage(), AdminDashboardPage(), AdminTagsPage(), AdminTrabalhosPage(), ProjectCaseStudyPage(), GuidedCaseStudyClient(), CLIENT_BRANDS (+22 more)
+Nodes (34): lucide-react, AdminLandingPagesPage(), AdminMidiaPage(), AdminDashboardPage(), AdminTagsPage(), AdminTrabalhosPage(), ProjectCaseStudyPage(), ProjectCardLink() (+26 more)
 
 ### Community 47 - "mount"
-Cohesion: 0.12
-Nodes (30): config, resolveParams(), clamp(), f1(), fallback(), holdStill(), inkOf(), layout() (+22 more)
+Cohesion: 0.18
+Nodes (19): config, makeGL(), makeNoise(), mount(), applyMask(), ctxLine(), draw(), dropSurface() (+11 more)
 
 ### Community 48 - "split-reveal/object.js"
-Cohesion: 0.18
-Nodes (29): DEFAULT_SEQUENCE, mount(), cutOut(), DEFAULT_PHOTO, lin(), LUT, mount(), build() (+21 more)
+Cohesion: 0.28
+Nodes (20): DEFAULT_SEQUENCE, mount(), DEFAULT_PHOTO, mount(), mount(), clamp(), agents_skills_design_taste_frontend_assets_objects_scenes_kit_color, cover() (+12 more)
 
 ### Community 49 - ".eval"
 Cohesion: 0.31
 Nodes (20): addressMod, basicsMod, cropTo(), glFallbackPass(), hiddenNow(), hiddenWalk(), lose(), motionMod (+12 more)
 
 ### Community 50 - "react"
-Cohesion: 0.11
-Nodes (18): lucide-react, ref_next_link, ref_next_navigation, react, metadata, ADMIN_NAVIGATION, SiteClosureProps, ProjectCardLink() (+10 more)
+Cohesion: 0.07
+Nodes (17): nextConfig, next, ref_next_link, ref_next_navigation, react, metadata, metadata, metadata (+9 more)
 
 ### Community 51 - "soft-light-bars/effect.js"
 Cohesion: 0.24
@@ -925,9 +935,9 @@ Nodes (16): args, darkIds(), dealOnce(), draw(), fits(), HAS, here, hero (+8 mor
 Cohesion: 0.12
 Nodes (14): _analyze, _cpuprofile, _getprojectdir, _graphdump, _log, nextAnalyzeExport(), _nodefs, _nodepath (+6 more)
 
-### Community 59 - "spotlight-cone/effect.js"
-Cohesion: 0.67
-Nodes (5): mount(), params, poolX(), tones(), uniforms()
+### Community 59 - "Prompts Midjourney - Animação Single-Take Ghost Office"
+Cohesion: 0.06
+Nodes (30): Cena 00 | Presença, Cena 01 | Manifesto Ghost, Cena 02 | O Olhar Antes da Técnica, Cena 03 | Do Traço à Direção, Cena 04 | A Descoberta do Invisível, Cena 05 | Convergência, Configuração de Câmera Padrão (Para Midjourney / Veo 3.1), Especificações do Personagem Ghost (Em Todos os Prompts) (+22 more)
 
 ### Community 60 - "product-render/auto.js"
 Cohesion: 0.19
@@ -939,7 +949,7 @@ Nodes (10): init(), init(), DATA, init(), PREV, isStill(), withLoop(), init() (+
 
 ### Community 62 - "Protected Layout — Documentação do Módulo"
 Cohesion: 0.07
-Nodes (26): Dashboard — Documentação do Módulo, Estado Validado, Implementação, Layout, Links Rápidos, Métricas Exibidas (4 Cards), Objetivo, Performance (+18 more)
+Nodes (25): Dashboard — Documentação do Módulo, Estado Validado, Implementação, Layout, Links Rápidos, Métricas Exibidas (4 Cards), Objetivo, Performance (+17 more)
 
 ### Community 63 - "ref_fs"
 Cohesion: 0.15
@@ -951,7 +961,7 @@ Nodes (42): Broken Access Control, Broken Authentication, Cross-Site Scripting (
 
 ### Community 65 - "SiteClosure"
 Cohesion: 0.04
-Nodes (48): 1. ClientsBrandsSection, 3. SiteFooter, Acessibilidade, Arquitetura, Assets (Cloudflare R2 CDN), Assets Compartilhados (R2 CDN), Conteúdo, Estado Validado (+40 more)
+Nodes (51): 1. ClientsBrandsSection, 3. SiteFooter, Acessibilidade, Arquitetura, Assets (Cloudflare R2 CDN), Assets Compartilhados (R2 CDN), Conteúdo, Estado Validado (+43 more)
 
 ### Community 66 - "pick.mjs"
 Cohesion: 0.19
@@ -969,9 +979,9 @@ Nodes (10): allow(), block(), errorReason(), guard, killTree(), record(), save()
 Cohesion: 0.14
 Nodes (11): _config, _constants, _fs, _getprojectdir, _path, _swc, _utils, _warnmissingreactdependencies (+3 more)
 
-### Community 70 - "next"
-Cohesion: 0.09
-Nodes (11): ACTIVE WORKFLOW STATE — GHOST PORTFOLIO 2.0, nextConfig, next, metadata, metadata, metadata, metadata, metadata (+3 more)
+### Community 70 - "LocaleProvider.tsx"
+Cohesion: 0.21
+Nodes (8): ACTIVE WORKFLOW STATE — GHOST PORTFOLIO 2.0, metadata, I18N_DICTIONARY, Locale, LocaleContext, LocaleContextValue, LocaleProvider(), src_styles_globals
 
 ### Community 71 - "pick.js"
 Cohesion: 0.28
@@ -994,12 +1004,12 @@ Cohesion: 0.15
 Nodes (13): devDependencies, eslint, eslint-config-next, @eslint/eslintrc, postcss, tailwindcss, @tailwindcss/postcss, @types/node (+5 more)
 
 ### Community 77 - "shader"
-Cohesion: 0.14
-Nodes (26): mount(), params, tones(), uniforms(), violet(), lit(), mount(), params (+18 more)
+Cohesion: 0.10
+Nodes (36): mount(), params, tones(), uniforms(), violet(), fallback(), mount(), params (+28 more)
 
 ### Community 78 - "product-turntable/object.js"
-Cohesion: 0.24
-Nodes (10): CAM, cross(), dot(), fitCamera(), FORMS, LABELS, NAMES, norm() (+2 more)
+Cohesion: 0.19
+Nodes (12): CAM, cross(), dot(), fitCamera(), FORMS, LABELS, NAMES, norm() (+4 more)
 
 ### Community 79 - "validate.py"
 Cohesion: 0.09
@@ -1014,8 +1024,8 @@ Cohesion: 0.24
 Nodes (11): argv, fail(), failInc(), help(), main(), options, parseOptions, range (+3 more)
 
 ### Community 82 - "SiteHeader"
-Cohesion: 0.10
-Nodes (19): Estado Validado (2026-03-08), Comportamento, Desktop, Estado Ativo, Header (SOBRE) — Documentação da Seção, Mobile, Referência, Scroll (+11 more)
+Cohesion: 0.11
+Nodes (18): Estado Validado (2026-03-08), Comportamento, Desktop, Estado Ativo, Header (SOBRE) — Documentação da Seção, Mobile, Referência, Scroll (+10 more)
 
 ### Community 83 - "halftone-screen/effect.js"
 Cohesion: 0.38
@@ -1049,9 +1059,9 @@ Nodes (8): displayedErrors, getErrorMessage(), mod, onFatalError(), ref_cross_sp
 Cohesion: 0.27
 Nodes (11): handleSessionStop(), nextDev(), offerUpgrade(), startServer(), onHangup(), onInterrupt(), onTerminate(), writeDevState() (+3 more)
 
-### Community 91 - "gradient-mesh/effect.js"
-Cohesion: 0.18
-Nodes (16): clearOfViolet(), crossesViolet(), mount(), neighbour(), params, tones(), uniforms(), ADD (+8 more)
+### Community 91 - "color"
+Cohesion: 0.16
+Nodes (18): clearOfViolet(), crossesViolet(), mount(), neighbour(), params, tones(), uniforms(), color (+10 more)
 
 ### Community 92 - "pipeline.py"
 Cohesion: 0.09
@@ -1074,8 +1084,8 @@ Cohesion: 0.11
 Nodes (29): at(), L(), mount(), params, tones(), uniforms(), mount(), params (+21 more)
 
 ### Community 97 - "Cards"
-Cohesion: 0.18
-Nodes (10): Cards, Edges and fades, Effects that are not backgrounds, Grounds, Never, The card, The fragment on it, The panel (+2 more)
+Cohesion: 0.14
+Nodes (14): loadAll(), plan(), startAll(), Cards, Edges and fades, Effects that are not backgrounds, Grounds, Motion (+6 more)
 
 ### Community 98 - "Worked example: Agent Teams for competing-hypothesis debugging"
 Cohesion: 0.06
@@ -1122,8 +1132,8 @@ Cohesion: 0.07
 Nodes (29): 1. Correctness, 2. Readability & Simplicity, 3. Architecture, 4. Security, 5. Performance, Change Descriptions, Change Sizing, Code Review and Quality (+21 more)
 
 ### Community 109 - "1. Global, UI, Layout & Navigation Components"
-Cohesion: 0.09
-Nodes (18): 1. Component Taxonomy & Directory Hierarchy, 2. Server vs. Client Component Boundary Rules, 3.1 `<StandardGrid />` (`.std-grid`), 3.2 `<AntigravityCTA />` & `<CompoundPillCTA />`, 3. Core Structural Primitives, 4. The Composable Case Study Block Engine (`<CaseBlockRenderer />`), COMPONENT ARCHITECTURE — GHOST PORTFOLIO 2.0, Footer() (+10 more)
+Cohesion: 0.12
+Nodes (12): 2. Server vs. Client Component Boundary Rules, Footer(), Header(), COLORS, IconCircle(), Section(), 1. Tabela Resumo Geral, 1. Global, UI, Layout & Navigation Components (+4 more)
 
 ### Community 110 - "Test-Driven Development"
 Cohesion: 0.07
@@ -1153,9 +1163,9 @@ Nodes (55): 1. Purpose, 2.1 Incremental Keyframe Chaining (Zero-Cut Handoff), 2.
 Cohesion: 0.29
 Nodes (5): _picocolors, _storage, telemetry, users_danilonovais_ghost_portfolio_2_0_pnpm_store_v10_files_lib_picocolors, users_danilonovais_ghost_portfolio_2_0_pnpm_store_v10_files_telemetry_storage
 
-### Community 117 - "__disposeResources"
-Cohesion: 1.00
-Nodes (3): __disposeResources(), fail(), next()
+### Community 117 - "build"
+Cohesion: 0.33
+Nodes (7): __addDisposableResource(), build(), __disposeResources(), fail(), next(), printTimings(), rollup
 
 ### Community 118 - "Ghost Design System — Plano de Refatoração Executável & Robusto"
 Cohesion: 0.07
@@ -1186,8 +1196,8 @@ Cohesion: 0.07
 Nodes (26): API, Backend Checklist, Cache checklist, Caching Strategies, Common Anti-Patterns, Connection pooling, Core Web Vitals Targets, CSS (+18 more)
 
 ### Community 125 - "left"
-Cohesion: 0.06
-Nodes (31): 5. Anti-Activation Conditions, booking-form, calendar-frame, client-slots, integrations-grid, menu-in-type, Sections for a kind of content, timeline-rail (+23 more)
+Cohesion: 0.08
+Nodes (23): 5. Anti-Activation Conditions, left(), 1. Purpose, 2. When to Use, 3. When Not to Use, 4. Input Contract, 5. Operational Instructions (Progressive Disclosure), 6. Output Contract (+15 more)
 
 ### Community 126 - "browserChecks"
 Cohesion: 0.20
@@ -1195,7 +1205,7 @@ Nodes (11): browserChecks(), copyChecks(), errLine(), freshProfile(), inProject(
 
 ### Community 127 - "2. Phase 2 — Legacy Reconciliation by Functional Area"
 Cohesion: 0.09
-Nodes (22): ScrollText(), ScrollTextProps, wrap(), Stage 1 — Engineering Foundation, Tooling & Ghost DS 2.0 (`Workflows 04, 06, 07`), 1.1 Repository Structure & Implementation Readiness, 1.2 Missing Files & Broken References, 1.3 Duplicate Documentation & Artifact Sprawl, 1.4 Contradictory Decisions Across Documents (10 Core Conflicts) (+14 more)
+Nodes (23): ScrollText(), ScrollTextProps, wrap(), Stage 1 — Engineering Foundation, Tooling & Ghost DS 2.0 (`Workflows 04, 06, 07`), 1.1 Repository Structure & Implementation Readiness, 1.2 Missing Files & Broken References, 1.3 Duplicate Documentation & Artifact Sprawl, 1.4 Contradictory Decisions Across Documents (10 Core Conflicts) (+15 more)
 
 ### Community 128 - "Portfolio Showcase — Documentação da Seção"
 Cohesion: 0.05
@@ -1289,9 +1299,9 @@ Nodes (24): 1. Contract First, 2. Consistent Error Semantics, 3. Validate at Bou
 Cohesion: 0.08
 Nodes (24): Accessibility Verification with DevTools, Available Tools, Browser Testing with DevTools, Clean Console Standard, Common Rationalizations, Console Analysis Patterns, Content Boundary Markers, For Network Issues (+16 more)
 
-### Community 186 - "bakeDraw"
-Cohesion: 0.18
-Nodes (16): bakeDpr(), bakeDraw(), bakeOne(), grounds(), groundSpec(), liveOn(), mountAt(), nextBake() (+8 more)
+### Community 186 - "line-engraving/effect.js"
+Cohesion: 0.32
+Nodes (12): resolveParams(), clamp(), f1(), fallback(), holdStill(), inkOf(), layout(), lin() (+4 more)
 
 ### Community 187 - "pathlib"
 Cohesion: 0.16
@@ -1350,8 +1360,8 @@ Cohesion: 0.08
 Nodes (24): Available Models, Cinematic Keywords, Cinematic Landscape, Common Pitfalls, Documentation, Duration Guidance, Examples, Image-to-Video (+16 more)
 
 ### Community 201 - "LEGACY-RECONCILIATION.md"
-Cohesion: 0.09
-Nodes (10): CLAUDE.md — Claude Code Adapter for GHOST-PORTFOLIO-2.0, Context Navigation Protocol, Operational Protocol, OpenAI Codex Instructions — GHOST-PORTFOLIO-2.0, Rota `/o-que-me-move` — Redirecionamento Semântico, Rota `/qr-scanner` — Utilitário PWA de Leitura QR, 2. Documentação Canônica por Módulo (`.context/DOCS-PORTFOLIO-PAGES/`), RULES-PORTFOLIO-STRUCTURE (+2 more)
+Cohesion: 0.10
+Nodes (11): 1. Single Source of Truth (Architecture & Intelligence), 2. Non-Negotiable Operational Rules, 3. Context Navigation Protocol (Graphify + Mother Brain), AGENTS.md — GHOST PORTFOLIO 2.0 (Universal Multi-IDE Entry Point), CLAUDE.md — Claude Code Adapter for GHOST-PORTFOLIO-2.0, Context Navigation Protocol, Operational Protocol, OpenAI Codex Instructions — GHOST-PORTFOLIO-2.0 (+3 more)
 
 ### Community 202 - "Origem Criativa — Documentação da Seção"
 Cohesion: 0.08
@@ -1363,7 +1373,7 @@ Nodes (23): 04 — OWNER INTERVIEW TRANSCRIPT & DECISIONS, A1 — Identidade Vis
 
 ### Community 204 - "05-COMO-EU-TRABALHO"
 Cohesion: 0.09
-Nodes (20): destroy(), track(), 05-COMO-EU-TRABALHO, 0. Estrutura de arquivos da sessão, 10. Estrutura de Páginas e Navegação, 11. Informações Relevantes para Compreensão da Sessão, 12. Análise de Inconformidades (Sessão vs Protótipo), 13. Estado Implementado — 2026-04-16 (+12 more)
+Nodes (21): destroy(), track(), 05-COMO-EU-TRABALHO, 0. Estrutura de arquivos da sessão, 10. Estrutura de Páginas e Navegação, 11. Informações Relevantes para Compreensão da Sessão, 12. Análise de Inconformidades (Sessão vs Protótipo), 13. Estado Implementado — 2026-04-16 (+13 more)
 
 ### Community 205 - "Face Swap"
 Cohesion: 0.09
@@ -1418,8 +1428,8 @@ Cohesion: 0.09
 Nodes (21): Acessibilidade, Animações, Assets (Cloudflare R2 CDN), Conteúdo, Depoimentos (Testimonials), Desktop, Estado Validado, Estilo Card (+13 more)
 
 ### Community 218 - "Detailed Architectural Decision Records (ADRs)"
-Cohesion: 0.14
-Nodes (13): ADR-09-01: Hosting Provider & Runtime, ADR-09-02: Database Source of Truth, ADR-09-03: Media Storage & CDN, ADR-09-04: Public Application Architecture & Route Map, ADR-09-05: Admin Application Isolation, ADR-09-06: Authentication & Credential Security Strategy, ADR-09-07: Cache & Revalidation Strategy (Context7 Next.js 16 Validated), ADR-09-08: Motion & WebGL Loading Strategy (+5 more)
+Cohesion: 0.18
+Nodes (11): ADR-09-01: Hosting Provider & Runtime, ADR-09-02: Database Source of Truth, ADR-09-03: Media Storage & CDN, ADR-09-04: Public Application Architecture & Route Map, ADR-09-05: Admin Application Isolation, ADR-09-06: Authentication & Credential Security Strategy, ADR-09-07: Cache & Revalidation Strategy (Context7 Next.js 16 Validated), ADR-09-08: Motion & WebGL Loading Strategy (+3 more)
 
 ### Community 219 - "Code Simplification"
 Cohesion: 0.10
@@ -1433,17 +1443,17 @@ Nodes (14): auto(), fallbackList(), presets(), GPU cost, Limits, Mount, Mount, N
 Cohesion: 0.10
 Nodes (21): Cinematic Color Grade, Color Grading Presets, Common Pitfalls, Describe the Target Look, Documentation, Editing Capabilities, Examples, Prompt Tips (+13 more)
 
-### Community 222 - "QUALITY GATES & VERIFICATION PROTOCOL — GHOST PORTFOLIO 2.0"
-Cohesion: 0.50
-Nodes (4): 1. Evidence-First Reporting Rule, 2. The 15 Mandatory Quality Gates, 3. Standard Quality Gate Report Template, QUALITY GATES & VERIFICATION PROTOCOL — GHOST PORTFOLIO 2.0
+### Community 222 - "TASK-07: Portfolio Showcase Sem Zoom Excessivo"
+Cohesion: 0.17
+Nodes (11): Arquivos envolvidos, Causa-raiz confirmada, Checklist de validação, Dependências e impacto no ADMIN, Edge cases, Implementação aplicada, Objetivo, Regras para futuras edições (+3 more)
 
 ### Community 223 - "**SEÇÃO 07 — FECHAMENTO / CONFIRMAÇÃO**"
 Cohesion: 0.10
 Nodes (21): Botão 1: "fale comigo", Botão 2: "baixar curriculum", Comportamento dos Botões, Conteúdo dos CTAs, Estados, Extra Large (`xl`: 1280px+), Fonte Única da Verdade, Hierarquia Visual & Fluxo (+13 more)
 
 ### Community 224 - "AntigravityCTA"
-Cohesion: 0.11
-Nodes (20): 2. Responsibilities, AntigravityCTA(), Acessibilidade, Animação (AntigravityCTA), Assets, Comportamento, Conteúdo, Desktop (≥1024px) (+12 more)
+Cohesion: 0.12
+Nodes (19): 2. Responsibilities, AntigravityCTA(), Acessibilidade, Animação (AntigravityCTA), Assets, Comportamento, Conteúdo, Desktop (≥1024px) (+11 more)
 
 ### Community 225 - "scenes.js"
 Cohesion: 0.13
@@ -1482,8 +1492,8 @@ Cohesion: 0.18
 Nodes (19): scrub(), reveal(), 1. The template trap, 2.1 Filmic one-shot, 2.2 Chaptered editorial, 2.3 Live surface, 2.4 Continuous world, 2.5 Typographic poster (+11 more)
 
 ### Community 234 - "scenes/lib.js"
-Cohesion: 0.18
-Nodes (12): coarse(), fontsReady(), glBudget, isPhone, mix, mq(), pq, prq (+4 more)
+Cohesion: 0.16
+Nodes (14): coarse(), fontsReady(), gl(), glBudget, glslCheck(), isPhone, mix, mq() (+6 more)
 
 ### Community 235 - "Interview Me"
 Cohesion: 0.11
@@ -1550,8 +1560,8 @@ Cohesion: 0.11
 Nodes (17): 1) SYSTEM PROMPT — AGENT FIXO (cole como System do seu Agent), 2) TEMPLATE DE REQUISIÇÃO — MODAL (POST SIMPLES), 3) TEMPLATE DE REQUISIÇÃO — LANDING PAGE (V3 ALPA), 4) REGRAS DE GERAÇÃO AUTOMÁTICA (Slug, Tags, SEO), 5) EXEMPLO DE USO (MODAL) — você só preenche e manda com as peças, 6) NOTA FINAL, INPUT (preencha e anexe as peças), INPUT (preencha e anexe as peças) (+9 more)
 
 ### Community 251 - "AUDIT PENTEST — PÁGINA /SOBRE"
-Cohesion: 0.11
-Nodes (17): 10. Recomendação de priorização, 11. Critérios de Done para fechar este audit, 1. Sumário executivo, 2. Mapa da rota, 3. Achados críticos, 7. Acessibilidade, 8. R3F / Performance, 9. Build & Lint (+9 more)
+Cohesion: 0.09
+Nodes (22): 10. Recomendação de priorização, 11. Critérios de Done para fechar este audit, 1. Sumário executivo, 2. Mapa da rota, 3. Achados críticos, 6. Achados baixos, 7. Acessibilidade, 8. R3F / Performance (+14 more)
 
 ### Community 252 - "[02-SOBRE]"
 Cohesion: 0.11
@@ -1654,7 +1664,7 @@ Cohesion: 0.12
 Nodes (15): 1. Define "working" before instrumenting, 2. Pick the right signal for each question, 3. Structured logging, 4. Metrics, 5. Distributed tracing, 6. Alerting, 7. Verify the telemetry itself, Common Rationalizations (+7 more)
 
 ### Community 277 - "scroll-craft changelog"
-Cohesion: 0.13
+Cohesion: 0.12
 Nodes (16): 2026-08-21: consolidation after the showcase trio (descent, airfield, maison), 2026-08-21, later the same day, 2026-08-21: triage of three parallel builds (nateherk, agency, saas), 2026-08-21: worldflight mode and the global smoothed playhead, 2026-08-22: bespoke fixed-stage verification state, 2026-08-22, portability pass (v0.2.0), 2026-08-22: the `orrery` build (travel, continuous world), 2026-08-23: iOS clip priming hardened; real-device diagnostic added (+8 more)
 
 ### Community 278 - ".generate_complete_system"
@@ -1686,8 +1696,8 @@ Cohesion: 0.12
 Nodes (16): 1. VISÃO GERAL, 2.1 Color Tokens, 2.2 Typography Tokens, 2.3 Spacing Tokens, 2.4 Motion Tokens (CRÍTICO), 2. DESIGN TOKENS, 4.1 Grid Invisível, 4.2 Section Heights (+8 more)
 
 ### Community 285 - "ANÁLISE GLOBAL DA PORTFOLIO (PÁGINA /portfolio)"
-Cohesion: 0.12
-Nodes (15): Achados prioritários, ANÁLISE GLOBAL DA PORTFOLIO (PÁGINA /portfolio), Atualização 2026-03-15 — Ajustes executados após auditoria Squirrel site-wide, Atualização 2026-05-22 — Fluidez do scroll da galeria, Conclusão, Contrato de movimento, Decisão de escopo, Escopo (+7 more)
+Cohesion: 0.17
+Nodes (11): Achados prioritários, ANÁLISE GLOBAL DA PORTFOLIO (PÁGINA /portfolio), Atualização 2026-05-22 — Fluidez do scroll da galeria, Conclusão, Contrato de movimento, Escopo, Impacto esperado, Matriz de conformidade por sessão (+3 more)
 
 ### Community 286 - "AG-13 — Accessibility Auditor (`@accessibility-auditor`)"
 Cohesion: 0.13
@@ -1725,9 +1735,9 @@ Nodes (14): 10. Outputs, 11. Dependencies, 12. Delegation Rules, 13. Validation 
 Cohesion: 0.13
 Nodes (14): 10. Outputs, 11. Dependencies, 12. Delegation Rules, 13. Validation Requirements, 14. Completion Criteria, 1. Purpose, 2. Responsibilities, 3. Capabilities (+6 more)
 
-### Community 295 - "generateMetadata"
-Cohesion: 0.14
-Nodes (13): 10. Outputs, 2. Responsibilities, CODING RULES — GHOST PORTFOLIO 2.0, 1. Purpose, 2. When to Use, 3. When Not to Use, 4. Input Contract, 5. Operational Instructions (Progressive Disclosure) (+5 more)
+### Community 295 - "Technical SEO Optimization Skill (`seo-optimization`)"
+Cohesion: 0.25
+Nodes (7): 1. Purpose, 2. When to Use, 3. When Not to Use, 4. Input Contract, 6. Output Contract, 7. Validation Criteria, Technical SEO Optimization Skill (`seo-optimization`)
 
 ### Community 296 - "AG-07 — UI Engineer (`@ui-engineer`)"
 Cohesion: 0.13
@@ -1806,16 +1816,16 @@ Cohesion: 0.13
 Nodes (14): 03-ORIGEM-CRIATIVA, 0. Estrutura de arquivos da sessão, 10. Estrutura de Páginas e Navegação, 11. Informações Relevantes para Compreensão da Sessão, 12. Análise de Inconformidades (Sessão vs Protótipo), 1. Objetivo da Página/Sessão, 2. Estrutura de Conteúdo, 3. Identidade Visual (+6 more)
 
 ### Community 315 - "08-CLIENTS-BRANDS"
-Cohesion: 0.13
-Nodes (14): 08-CLIENTS-BRANDS, 0. Estrutura de arquivos da sessão, 10. Estrutura de Páginas e Navegação, 11. Informações Relevantes para Compreensão da Sessão, 12. Análise de Inconformidades (Sessão vs Protótipo), 1. Objetivo da Página/Sessão, 2. Estrutura de Conteúdo, 3. Identidade Visual (+6 more)
+Cohesion: 0.14
+Nodes (13): 08-CLIENTS-BRANDS, 0. Estrutura de arquivos da sessão, 11. Informações Relevantes para Compreensão da Sessão, 12. Análise de Inconformidades (Sessão vs Protótipo), 1. Objetivo da Página/Sessão, 2. Estrutura de Conteúdo, 3. Identidade Visual, 4. Interatividade & Animações (+5 more)
 
 ### Community 316 - "Header — Documentação da Seção"
 Cohesion: 0.17
 Nodes (12): Acessibilidade, Desktop, Débito Técnico / Observações, Estrutura de Conteúdo, Header — Documentação da Seção, Identidade Visual, Integrações, Interatividade & Animações (+4 more)
 
 ### Community 317 - "10-FOOTER"
-Cohesion: 0.13
-Nodes (14): 0. Estrutura de arquivos da sessão, 10. Estrutura de Páginas e Navegação, 10-FOOTER, 11. Informações Relevantes para Compreensão da Sessão, 12. Análise de Inconformidades (Sessão vs Protótipo), 1. Objetivo da Página/Sessão, 2. Estrutura de Conteúdo, 3. Identidade Visual (+6 more)
+Cohesion: 0.14
+Nodes (13): 0. Estrutura de arquivos da sessão, 10-FOOTER, 11. Informações Relevantes para Compreensão da Sessão, 12. Análise de Inconformidades (Sessão vs Protótipo), 1. Objetivo da Página/Sessão, 2. Estrutura de Conteúdo, 3. Identidade Visual, 4. Interatividade & Animações (+5 more)
 
 ### Community 318 - "\*\*🎥 HERO SECTION — VÍDEO LOOPING"
 Cohesion: 0.13
@@ -1834,8 +1844,8 @@ Cohesion: 0.14
 Nodes (13): 11. Dependencies, 12. Delegation Rules, 13. Validation Requirements, 14. Completion Criteria, 1. Purpose, 3. Capabilities, 4. Activation Conditions, 5. Anti-Activation Conditions (+5 more)
 
 ### Community 322 - "4. Place"
-Cohesion: 0.14
-Nodes (13): 1. Plan in screens, 2. The deal, 3. The plans, 4. Place, 5. Visuals, Designed variety without effects, Look, Order by trade (+5 more)
+Cohesion: 0.15
+Nodes (12): 1. Plan in screens, 2. The deal, 3. The plans, 4. Place, 5. Visuals, Designed variety without effects, Look, Order by trade (+4 more)
 
 ### Community 323 - "System"
 Cohesion: 0.14
@@ -1858,8 +1868,8 @@ Cohesion: 0.14
 Nodes (13): 1. The markup, 3. The seam, 4. The copy contract, 5. The route rail, 6. The seam law for assets, 7. Loading, 7b. The spacer is sized once, at mount, 7c. Pace: one speed, and slower than you think (+5 more)
 
 ### Community 328 - "kie.mjs"
-Cohesion: 0.19
-Nodes (10): asUrl(), [cmd, ...rest], findEnv(), H, KEY, loadKey(), MODELS, sleep() (+2 more)
+Cohesion: 0.10
+Nodes (20): Assets, Camera moves, Encoding, How many assets, Portrait, Real footage the client already has, Seam locking, if you actually need a chain, Stills (+12 more)
 
 ### Community 329 - "scroll-craft"
 Cohesion: 0.14
@@ -1887,7 +1897,7 @@ Nodes (13): Acessibilidade, Animação (Framer Motion), Assets (Cloudflare R2 CD
 
 ### Community 335 - "Project Slug (/projects/[slug]) — Documentação da Seção"
 Cohesion: 0.14
-Nodes (14): Acessibilidade, ALPA V3 — 10 Blocos Editoriais (`ProjectTemplateALPARenderer`), Arquitetura de Renderização (ALPA V3), Assets (Cloudflare R2 CDN), Dispatcher: `ProjectRenderer.tsx`, Estado Validado, JSON-LD (Project), Objetivo (+6 more)
+Nodes (14): Acessibilidade, ALPA V3 — 10 Blocos Editoriais (`ProjectTemplateALPARenderer`), Arquitetura de Renderização (ALPA V3), Assets (Cloudflare R2 CDN), Dispatcher: `ProjectRenderer.tsx`, Estado Validado, Merge Inteligente, Objetivo (+6 more)
 
 ### Community 336 - "Auth / Login — Documentação do Módulo"
 Cohesion: 0.14
@@ -1938,8 +1948,8 @@ Cohesion: 0.15
 Nodes (12): ratio(), role(), Contrato do roteiro e conferência, Direção de cena, Manifesto local, Teste manual no agente, Criação / Edição, Formulário (`AssetForm`) (+4 more)
 
 ### Community 348 - "kit.js"
-Cohesion: 0.07
-Nodes (24): baseURI(), config, cssHex(), GLSL_BUILTINS, GLSL_FUTURE, GLSL_KEYWORDS, agents_skills_design_taste_frontend_assets_objects_scenes_kit_glsl_lib, GLSL_PRINT (+16 more)
+Cohesion: 0.09
+Nodes (19): baseURI(), config, credit(), creditEntry(), cssHex(), GLSL_BUILTINS, GLSL_FUTURE, GLSL_KEYWORDS (+11 more)
 
 ### Community 349 - "Flow Asset Manager"
 Cohesion: 0.15
@@ -1979,7 +1989,7 @@ Nodes (13): 4.1 Header (Navegação), 4.2 Hero, 4. Componentes e Seções, Acess
 
 ### Community 358 - "07-FECHAMENTO-CONFIRMACAO"
 Cohesion: 0.14
-Nodes (13): 07-FECHAMENTO-CONFIRMACAO, 10. Estrutura de Páginas e Navegação, 11. Informações Relevantes para Compreensão da Sessão, 12. Análise de Inconformidades (Sessão vs Protótipo), 13. Validação 2026-05-02, 1. Objetivo da Página/Sessão, 2. Estrutura de Conteúdo, 3. Identidade Visual (+5 more)
+Nodes (13): 07-FECHAMENTO-CONFIRMACAO, 0. Estrutura de arquivos da sessão, 10. Estrutura de Páginas e Navegação, 11. Informações Relevantes para Compreensão da Sessão, 12. Análise de Inconformidades (Sessão vs Protótipo), 13. Validação 2026-05-02, 1. Objetivo da Página/Sessão, 2. Estrutura de Conteúdo (+5 more)
 
 ### Community 359 - "Atualização de Auditoria — 2026-05-18"
 Cohesion: 0.15
@@ -2041,9 +2051,9 @@ Nodes (11): Arquivos modificados, Causa raiz, Checklist de validacao, Comportame
 Cohesion: 0.17
 Nodes (11): Arquivos envolvidos, Causa-raiz confirmada, Checklist de validação, Dependências e impacto no ADMIN, Edge cases, Implementação aplicada, Objetivo, Regras para futuras edições (+3 more)
 
-### Community 374 - "cover"
-Cohesion: 0.08
-Nodes (24): Mount: the product at anchor scale, cover(), Arquivos envolvidos, Causa-raiz confirmada, Checklist de validação, Dependências e impacto no ADMIN, Edge cases, Implementação aplicada (+16 more)
+### Community 374 - "TASK-02: Landing Page Template V3 Full Image Sem Crop"
+Cohesion: 0.17
+Nodes (11): Arquivos envolvidos, Causa-raiz confirmada, Checklist de validação, Dependências e impacto no ADMIN, Edge cases, Implementação aplicada, Objetivo, Regras para futuras edições (+3 more)
 
 ### Community 375 - "TASK-04: Home e Portfolio com Rotação Viva de Cards"
 Cohesion: 0.17
@@ -2078,16 +2088,16 @@ Cohesion: 0.17
 Nodes (11): Cena 01 — Hero / Presença (`0% – 16%` · `clip-01`), Cena 02 — Hero / Manifesto Ghost (`16% – 33%` · `clip-02`), Cena 03 — About / Origem: O Olhar Antes da Técnica (`33% – 50%` · `clip-03`), Cena 04 — About / Origem: Do Traço à Direção (`50% – 67%` · `clip-04`), Cena 05 — About / Origem: A Descoberta do Invisível (`67% – 84%` · `clip-05`), Cena 06 — About / Origem → Ponte: Expansão com Propósito (`84% – 100%` · `clip-06`), Controle de qualidade obrigatório, Decisões e limitações (+3 more)
 
 ### Community 383 - "dot-becomes-the-full-stop/scene.js"
-Cohesion: 0.38
-Nodes (7): mount(), mount(), clamp(), fitLine(), glslCheck(), split(), unsplit()
+Cohesion: 0.44
+Nodes (6): mount(), mount(), clamp(), fitLine(), split(), unsplit()
 
 ### Community 384 - "🏠 HOME — Protótipo Interativo (v4.1)"
 Cohesion: 0.20
 Nodes (9): Arquitetura da Página, Decisões Arquiteturais (ADRs), 🏠 HOME — Protótipo Interativo (v4.1), Ordem das Seções (Canônica), Princípios Fundamentais, Referências Visuais, Stack & Dependências Críticas, Validação de Qualidade (+1 more)
 
-### Community 385 - "attachPrint"
-Cohesion: 0.31
-Nodes (7): mount(), reduced(), mount(), attachPrint(), turnTo(), wake(), OBJECTS
+### Community 385 - "Analyze and Stabilize Workflow"
+Cohesion: 0.18
+Nodes (10): Analyze and Stabilize Workflow, Output, Prerequisites, Purpose, Quality Check, Step 1: Audit Footage and Sequence Telemetry, Step 2: Classify Camera Motion and Artifacts, Step 3: Set Conservative Stabilization Parameters (+2 more)
 
 ### Community 386 - "fontLink"
 Cohesion: 0.24
@@ -2202,8 +2212,8 @@ Cohesion: 0.33
 Nodes (9): DesktopSafeArea, MobileSafeArea, ScrollytellingMoment, SOBRE_SCROLLYTELLING_MOMENTS, SOBRE_SCRUB_MEDIA, getDesktopSafeAreaClasses(), getMobileSafeAreaClasses(), resolveMomentIndex() (+1 more)
 
 ### Community 415 - "Layout: one section per screen, equal edges, heroes, type"
-Cohesion: 0.20
-Nodes (9): 1. What the good sites do, 2. One section per screen, 3. The hero, 4. Equal edges and the grid, 5. Type, 6. The check, Layout: one section per screen, equal edges, heroes, type, The eleven heroes (+1 more)
+Cohesion: 0.22
+Nodes (8): 1. What the good sites do, 2. One section per screen, 3. The hero, 4. Equal edges and the grid, 5. Type, Layout: one section per screen, equal edges, heroes, type, The eleven heroes, The place hero
 
 ### Community 416 - "Gemini Omni Flash (Google DeepMind)"
 Cohesion: 0.20
@@ -2381,9 +2391,9 @@ Nodes (8): 1. Purpose, 2. When to Use, 3. When Not to Use, 4. Input Contract, 5.
 Cohesion: 0.22
 Nodes (8): 1. Purpose, 2. When to Use, 3. When Not to Use, 4. Input Contract, 5. Operational Instructions (Progressive Disclosure), 6. Output Contract, 7. Validation Criteria, Portfolio UX Audit Skill (`portfolio-ux-audit`)
 
-### Community 461 - "Assets"
-Cohesion: 0.22
-Nodes (9): Assets, Camera moves, Encoding, How many assets, Portrait, Real footage the client already has, Seam locking, if you actually need a chain, Stills (+1 more)
+### Community 461 - "Color and Optimize Workflow"
+Cohesion: 0.18
+Nodes (10): Color and Optimize Workflow, Output, Prerequisites, Purpose, Quality Check, Step 1: Normalize Color and Correct Exposure, Step 2: Match Shots and Apply Creative Look, Step 3: Optimize Timeline and Export Specs (+2 more)
 
 ### Community 462 - "Premium hero depth"
 Cohesion: 0.22
@@ -2405,9 +2415,9 @@ Nodes (8): 1. Purpose, 2. When to Use, 3. When Not to Use, 4. Input Contract, 5.
 Cohesion: 0.22
 Nodes (8): Anexo de Imagens (Contexto Visual), Auditoria & Rate Limiting, Copy Agent — Documentação do Módulo, Estado Validado, Geração (Server Action), Objetivo, Prompt Estruturado (System), Saída & UI
 
-### Community 467 - "05-CONTATO"
-Cohesion: 0.12
-Nodes (13): 05-CONTATO, 0. Estrutura de arquivos da página, 1. Objetivo da Página, 2. Estrutura de Conteúdo, 3. Identidade Visual, 4. Interatividade & Animações, 5. Responsividade, 6. Acessibilidade & SEO (+5 more)
+### Community 467 - "ROUTE-MIGRATION-MAP.md"
+Cohesion: 0.08
+Nodes (17): Rota `/qr-scanner` — Utilitário PWA de Leitura QR, 05-CONTATO, 0. Estrutura de arquivos da página, 1. Objetivo da Página, 2. Estrutura de Conteúdo, 3. Identidade Visual, 4. Interatividade & Animações, 5. Responsividade (+9 more)
 
 ### Community 468 - "06-PRIVACIDADE"
 Cohesion: 0.22
@@ -2757,9 +2767,9 @@ Nodes (5): 1. Core Security Principles, 2. Environment Variable Contract (`.env.
 Cohesion: 0.33
 Nodes (5): 02 — VISUAL BASELINE (CURRENT vs. GHOST DESIGN SYSTEM 2.0), 1. Visual Screenshots Archive (`VERIFIED`), 2. Color Palette Baseline & Continuity (`VERIFIED` + `DOCUMENTED`), 3. Typography Baseline (`VERIFIED` + `DOCUMENTED`), 4. Layout, Grid & Atmospheric Signatures (`VERIFIED`)
 
-### Community 557 - "AGENTS.md — GHOST PORTFOLIO 2.0 (Universal Multi-IDE Entry Point)"
-Cohesion: 0.40
-Nodes (4): 1. Single Source of Truth (Architecture & Intelligence), 2. Non-Negotiable Operational Rules, 3. Context Navigation Protocol (Graphify + Mother Brain), AGENTS.md — GHOST PORTFOLIO 2.0 (Universal Multi-IDE Entry Point)
+### Community 557 - "generateMetadata"
+Cohesion: 0.20
+Nodes (9): 10. Outputs, 2. Responsibilities, CODING RULES — GHOST PORTFOLIO 2.0, 5. Operational Instructions (Progressive Disclosure), JSON-LD (Project), Open Graph, Robots, SEO & Metadata (`generateMetadata`) (+1 more)
 
 ### Community 558 - "Construtor de Sites 3D Animados & Scrollytelling (Arquitetura Híbrida)"
 Cohesion: 0.40
@@ -2901,9 +2911,9 @@ Nodes (3): Changes made in this release, Google Flow Scripting Skill v1.4.0, His
 Cohesion: 0.40
 Nodes (6): codeOnly(), hashOf(), kitIndex(), kitTwin(), norm(), staticChecks()
 
-### Community 593 - "Resolução de Dados (`/app/projects/[slug]/page.tsx`)"
-Cohesion: 0.50
-Nodes (4): Merge Inteligente, Prioridade, Resolução de Dados (`/app/projects/[slug]/page.tsx`), Validação de Conteúdo
+### Community 593 - "dot-object/object.js"
+Cohesion: 0.31
+Nodes (9): cutOut(), DEFAULT_PHOTO, lin(), LUT, mount(), build(), upload(), oklab() (+1 more)
 
 ### Community 594 - "Agent: Documentation Writer"
 Cohesion: 0.50
@@ -2965,13 +2975,13 @@ Nodes (3): ref_update_browserslist_db, users_danilonovais_ghost_portfolio_2_0_pn
 Cohesion: 0.33
 Nodes (5): Cena 01 — Primeiro contato / Presença (00–05s), Locks de continuidade (derivados dos frames — confira), Prompt (Google Flow ready), Riscos, Variantes de duração
 
-### Community 689 - "hasAnyFlag"
-Cohesion: 0.50
-Nodes (5): flags(), hasAllShortFlags(), hasAnyFlag(), hasFlagsMatching(), isUnknownOption()
+### Community 689 - "lerp"
+Cohesion: 0.39
+Nodes (7): cloudCanvas(), mount(), damp(), hex(), lerp(), token(), mount()
 
-### Community 690 - "6. Achados baixos"
-Cohesion: 0.40
-Nodes (5): 6. Achados baixos, 🔵 B1 — Comentário "Number" e "Text" repetido em ambos os layouts (AboutWhatIDo), 🔵 B2 — `pause-animation` aplicado via classe condicional (`marqueePaused`) em vez de `:hover`, 🔵 B3 — `@/components/sobre/sections/index.ts` mistura default e named exports, 🔵 B4 — `JsonLd pageType="about"` não tem `personSchema` para o Danilo
+### Community 690 - "Steps"
+Cohesion: 0.22
+Nodes (8): 1. Audit Clips and Sequence Specs, 2. Plan Stabilization Safely, 3. Structure Color Correction and Grading, 4. Optimize Timeline and Export Readiness, Gotchas, Premiere Video Optimizer, Steps, When to Use
 
 ### Community 691 - "Filtros (Sincronizados via URL)"
 Cohesion: 0.50
@@ -3001,18 +3011,54 @@ Nodes (3): Cena 04 | A descoberta do invisível, 🔍 Diagnóstico Visual da Tra
 Cohesion: 0.50
 Nodes (3): Cena 05 | Convergência, 🔍 Diagnóstico Visual da Transição, 🎬 Opção 1 · Prompt em Texto Direto (Google Flow / Web UI)
 
+### Community 705 - "setConfigObject"
+Cohesion: 0.25
+Nodes (9): camelCase(), decamelize(), applyDefaultsAndAliases(), applyEnvVars(), extendAliases(), hasKey(), setConfig(), setConfigObject() (+1 more)
+
+### Community 706 - "Sections for a kind of content"
+Cohesion: 0.25
+Nodes (8): booking-form, calendar-frame, client-slots, integrations-grid, menu-in-type, Sections for a kind of content, timeline-rail, visit-map
+
+### Community 707 - "Diagrams"
+Cohesion: 0.29
+Nodes (6): Diagrams, Icons: one resolver, run it last, Labels plain, Motion: one cycle of 2.5 to 4 s, The builder page (the tool for building one fast), When a diagram, when a UI fragment
+
+### Community 708 - "COMPONENT ARCHITECTURE — GHOST PORTFOLIO 2.0"
+Cohesion: 0.29
+Nodes (6): 1. Component Taxonomy & Directory Hierarchy, 3.1 `<StandardGrid />` (`.std-grid`), 3.2 `<AntigravityCTA />` & `<CompoundPillCTA />`, 3. Core Structural Primitives, 4. The Composable Case Study Block Engine (`<CaseBlockRenderer />`), COMPONENT ARCHITECTURE — GHOST PORTFOLIO 2.0
+
+### Community 709 - "prettyMilliseconds"
+Cohesion: 0.29
+Nodes (7): isZero(), parseBigint(), parseMilliseconds(), parseNumber(), pluralize(), prettyMilliseconds(), toZeroIfInfinity()
+
+### Community 710 - "Moments"
+Cohesion: 0.33
+Nodes (5): Check it, Moments, Put one on the page, Rules, Where each fits
+
+### Community 711 - "10 — DISCOVERY SIGNOFF & HUMAN APPROVAL GATE"
+Cohesion: 0.33
+Nodes (5): 10 — DISCOVERY SIGNOFF & HUMAN APPROVAL GATE, 1. Executive Summary of the Discovery & Continuity Mission, 2. Consolidated Continuity Matrix (Quick Reference), 3. Complete Deliverables Index (`docs/discovery/`), 4. Explicit Owner Approval Gate (`APPROVED_FOR_IMPLEMENTATION`)
+
+### Community 713 - "Atualização 2026-03-15 — Ajustes executados após auditoria Squirrel site-wide"
+Cohesion: 0.40
+Nodes (5): Atualização 2026-03-15 — Ajustes executados após auditoria Squirrel site-wide, Decisão de escopo, O que foi confirmado como problema real, O que foi corrigido, Validação executada
+
+### Community 714 - "Premiere Pro Audit and Optimization Checklist"
+Cohesion: 0.50
+Nodes (3): Premiere Pro Audit and Optimization Checklist, Purpose, When to Load
+
 ## Knowledge Gaps
-- **4995 isolated node(s):** `process_video.sh script`, `name`, `SKILL.md`, `requirements.txt`, `scripts/compose.py` (+4990 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 6015 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **127 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **5042 isolated node(s):** `process_video.sh script`, `name`, `SKILL.md`, `requirements.txt`, `scripts/compose.py` (+5037 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 6067 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **129 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `text()` connect `verify_package.py` to `ADMIN — PROTOTIPO INTERATIVO (AS-BUILT)`, `DISCOVERY REPORT — GHOST PORTFOLIO 2.0`, `1. Global, UI, Layout & Navigation Components`, `build-real-3d-websites.md`, `Project Slug (/projects/[slug]) — Documentação da Seção`, `Manifesto local`, `2. Phase 2 — Legacy Reconciliation by Functional Area`?**
-  _High betweenness centrality (0.066) - this node is a cross-community bridge._
+  _High betweenness centrality (0.063) - this node is a cross-community bridge._
 - **Why does `Manifesto local` connect `Manifesto local` to `verify_package.py`, `has`?**
-  _High betweenness centrality (0.040) - this node is a cross-community bridge._
+  _High betweenness centrality (0.039) - this node is a cross-community bridge._
 - **Why does `run_command()` connect `run_command` to `AG-12 — SEO Engineer (`@seo-engineer`)`, `AG-11 — Media Pipeline Engineer (`@media-pipeline-engineer`)`, `AG-17 — Visual QA Agent (`@visual-qa-agent`)`, `Modelo de entrega`, `AG-18 — Release Manager (`@release-manager`)`, `generateStaticParams`, `package_utils.py`, `AG-10 — Backend Engineer (`@backend-engineer`)`?**
   _High betweenness centrality (0.033) - this node is a cross-community bridge._
 - **Are the 51 inferred relationships involving `lib()` (e.g. with `arrive()` and `audit()`) actually correct?**
@@ -3020,6 +3066,6 @@ _Questions this graph is uniquely positioned to answer:_
 - **Are the 2 inferred relationships involving `shader()` (e.g. with `fx.js` and `draw()`) actually correct?**
   _`shader()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `process_video.sh script`, `name`, `SKILL.md` to the rest of the system?**
-  _4995 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _5042 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `lib` be split into smaller, more focused modules?**
   _Cohesion score 0.07530022719896137 - nodes in this community are weakly interconnected._

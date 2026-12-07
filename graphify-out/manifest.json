@@ -16254,9 +16254,9 @@
     "semantic_hash": ""
   },
   "public/sobre-images/02-keyframes/KF-01.png": {
-    "mtime": 1795878667.0780356,
-    "seen": 1796147138.486725,
-    "ast_hash": "1f22815df6ec47a72b720ba430f9b1e2",
+    "mtime": 1796635686.4312124,
+    "seen": 1796650080.165604,
+    "ast_hash": "410db6199fb910aec15ac3ecf6ecdfb5",
     "semantic_hash": ""
   },
   "public/sobre-images/02-keyframes/KF-02.png": {
@@ -16521,12 +16521,6 @@
     "mtime": 1795865451.192265,
     "seen": 1796147138.486762,
     "ast_hash": "b54a921012b59f616401141f16440cc0",
-    "semantic_hash": ""
-  },
-  "public/sobre-images/03-clips/Animation Composer/Packs/Assets/Soft Glitchy Hiss 02 #775d851e.wav": {
-    "mtime": 1777027469.434,
-    "seen": 1796147138.486816,
-    "ast_hash": "10b05be705743ddf649771ea8c2bb6bd",
     "semantic_hash": ""
   },
   "public/sobre-images/03-clips/Bloco-01.mp4": {
@@ -16907,12 +16901,6 @@
     "ast_hash": "8b8e39c0c98d44cc5133efaa3745f61c",
     "semantic_hash": ""
   },
-  "public/sobre-images/02-keyframes/Pasted 2026-12-05 at 4.02.50 AM.png": {
-    "mtime": 1796454170.1407316,
-    "seen": 1796471893.857461,
-    "ast_hash": "69e8483e0b0043de0d2379d3ed5e2158",
-    "semantic_hash": ""
-  },
   "public/sobre-images/99-archive/video-sobre-poster.jpg": {
     "mtime": 1796105757.0531006,
     "seen": 1796471893.858499,
@@ -16959,6 +16947,138 @@
     "mtime": 1796105743.708649,
     "seen": 1796471893.8587809,
     "ast_hash": "449c233500bbd21309603c0aa5779e11",
+    "semantic_hash": ""
+  },
+  ".agents/skills/premiere-video-optimizer/SKILL.md": {
+    "mtime": 1796609804.0,
+    "seen": 1796650080.1149929,
+    "ast_hash": "e47d24e411980197a79efcb079a8665b",
+    "semantic_hash": ""
+  },
+  ".agents/skills/premiere-video-optimizer/references/premiere-checklist.md": {
+    "mtime": 1796609804.0,
+    "seen": 1796650080.1149938,
+    "ast_hash": "4dbebb788d9473f82fa2b8611ba1b726",
+    "semantic_hash": ""
+  },
+  ".agents/skills/premiere-video-optimizer/workflows/analyze-and-stabilize.md": {
+    "mtime": 1796609804.0,
+    "seen": 1796650080.114995,
+    "ast_hash": "1c9331d7e0e264fecd2f369fb51a26d4",
+    "semantic_hash": ""
+  },
+  ".agents/skills/premiere-video-optimizer/workflows/color-and-optimize.md": {
+    "mtime": 1796609804.0,
+    "seen": 1796650080.114996,
+    "ast_hash": "82ec0a297cc9a481be760f22fc9e6d87",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/04-prompts-&-scripts/prompts-midjourney-animacao.md": {
+    "mtime": 1796624954.5010195,
+    "seen": 1796650080.123853,
+    "ast_hash": "9d24971415eabfca09e144ebd1e6ad8c",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/video-sobre-poster.jpg": {
+    "mtime": 1796631671.8777971,
+    "seen": 1796650080.166972,
+    "ast_hash": "e446d4620f08dca6924c7ed0004d90b3",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/03-clips/midjourney_SOBRE-2/cena-01.mp4": {
+    "mtime": 1796629449.9908428,
+    "seen": 1796650080.1673338,
+    "ast_hash": "6e1d1916debe9dee63da48d3c14e576a",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/03-clips/midjourney_SOBRE-2/cena-02.mp4": {
+    "mtime": 1796623788.0,
+    "seen": 1796650080.1673338,
+    "ast_hash": "bef3ec16f4ea0cc5ce38b8f1a5948f8f",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/03-clips/midjourney_SOBRE-2/cena-03.mp4": {
+    "mtime": 1796626742.0,
+    "seen": 1796650080.1673348,
+    "ast_hash": "d78bd3c87680055a71382b7b2b31598d",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/03-clips/midjourney_SOBRE-2/cena-04.mp4": {
+    "mtime": 1796625484.0,
+    "seen": 1796650080.167336,
+    "ast_hash": "c374fa7a4c4c11ddd080217909147f43",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/03-clips/midjourney_SOBRE-2/cena-05.mp4": {
+    "mtime": 1796626958.0,
+    "seen": 1796650080.167337,
+    "ast_hash": "a66c33cb48b8f7e6f9516bc3fcedede9",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/03-clips/midjourney_SOBRE-2/cena-06.mp4": {
+    "mtime": 1796627268.0,
+    "seen": 1796650080.167338,
+    "ast_hash": "17fabc84882dd8d3d0088ff25f78a403",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/03-clips/midjourney_SOBRE-2/clip-01.mp4": {
+    "mtime": 1795888280.7892597,
+    "seen": 1796650080.167339,
+    "ast_hash": "f8ffc2c560ef63ab5de38453fbdcb3a5",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/03-clips/videos_SOBRE/cena-01.mp4": {
+    "mtime": 1796623764.0,
+    "seen": 1796650080.16734,
+    "ast_hash": "145c4eba8dab29d8c37e4523e5d0daa8",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/03-clips/videos_SOBRE/cena-02.mp4": {
+    "mtime": 1796623788.0,
+    "seen": 1796650080.16734,
+    "ast_hash": "bef3ec16f4ea0cc5ce38b8f1a5948f8f",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/03-clips/videos_SOBRE/cena-03.mp4": {
+    "mtime": 1796623810.0,
+    "seen": 1796650080.167341,
+    "ast_hash": "9f3492eb212388593920079e78d09718",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/03-clips/videos_SOBRE/cena-04.mp4": {
+    "mtime": 1796623628.0,
+    "seen": 1796650080.1673422,
+    "ast_hash": "f6c184693b06d7c95ab8c01bb2a47bb7",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/03-clips/videos_SOBRE/cena-05.mp4": {
+    "mtime": 1796623878.0,
+    "seen": 1796650080.1673431,
+    "ast_hash": "7f9cb33a6721900b302742a28acdcdc6",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/03-clips/videos_SOBRE/cena-06.mp4": {
+    "mtime": 1796623906.0,
+    "seen": 1796650080.1673431,
+    "ast_hash": "3709b37044a507da7575a9d9d7b8b7b9",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/video-sobre-images-3.mp4": {
+    "mtime": 1796632374.2125912,
+    "seen": 1796650080.1674519,
+    "ast_hash": "cd0113426c3bf8636861e289b50c4493",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/video-sobre-scrub-desktop.mp4": {
+    "mtime": 1796631663.8271375,
+    "seen": 1796650080.167477,
+    "ast_hash": "237616e5044a481d93c90ce1ce51dc2c",
+    "semantic_hash": ""
+  },
+  "public/sobre-images/video-sobre-scrub-mobile.mp4": {
+    "mtime": 1796631640.6377397,
+    "seen": 1796650080.167478,
+    "ast_hash": "dde3de28ed96cd21ac4c216e9baaf388",
     "semantic_hash": ""
   }
 }
