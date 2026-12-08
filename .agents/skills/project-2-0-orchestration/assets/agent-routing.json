@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "roles": [
+    {
+      "role": "orchestrator",
+      "agent": ".agents/agents/orchestrator.md",
+      "agent_id": "AG-00",
+      "skills": [
+        ".agents/skills/portfolio-context/SKILL.md",
+        ".agents/skills/using-agent-skills/SKILL.md",
+        ".agents/skills/planning-and-task-breakdown/SKILL.md"
+      ],
+      "when": "Iniciar a missão, consolidar evidências, montar plano, registrar aprovação e coordenar etapas.",
+      "owns": [
+        ".context/active-state.md",
+        ".context/DECISION-LOG.md",
+        "docs/"
+      ],
+      "depends_on": []
+    },
+    {
+      "role": "architect",
+      "agent": ".agents/agents/frontend-architect.md",
+      "agent_id": "AG-06",
+      "skills": [
+        ".agents/skills/nextjs-architecture/SKILL.md",
+        ".agents/skills/planning-and-task-breakdown/SKILL.md",
+        ".agents/skills/source-driven-development/SKILL.md"
+      ],
+      "when": "Alterar estrutura, rotas, contratos, dependências ou fronteiras Server/Client; revisar documentação técnica.",
+      "owns": [
+        ".context/TECHNICAL-ARCHITECTURE.md",
+        ".context/COMPONENT-ARCHITECTURE.md",
+        "next.config.ts",
+        "tsconfig.json",
+        "src/"
+      ],
+      "depends_on": [
+        "orchestrator"
+      ]
+    },
+    {
+      "role": "frontend",
+      "agent": ".agents/agents/ui-engineer.md",
+      "agent_id": "AG-07",
+      "skills": [
+        ".agents/skills/component-engineering/SKILL.md",
+        ".agents/skills/ghost-design-system/SKILL.md",
+        ".agents/skills/incremental-implementation/SKILL.md"
+      ],
+      "when": "Implementar componentes, layouts, estados de interação e responsividade no escopo aprovado.",
+      "owns": [
+        "src/components/",
+        "src/app/"
+      ],
+      "depends_on": [
+        "architect",
+        "design"
+      ]
+    },
+    {
+      "role": "content",
+      "agent": ".agents/agents/content-strategist.md",
+      "agent_id": "AG-05",
+      "skills": [
+        ".agents/skills/case-study-builder/SKILL.md",
+        ".agents/skills/creative-strategy/SKILL.md"
+      ],
+      "when": "Escrever ou alterar copy, biografia, cases e dados editoriais com fontes factuais.",
+      "owns": [
+        "src/lib/data/",
+        ".context/CONTENT-STRATEGY.md",
+        ".context/CONTENT-MODEL.md",
+        "docs/"
+      ],
+      "depends_on": [
+        "orchestrator"
+      ]
+    },
+    {
+      "role": "tester",
+      "agent": ".agents/agents/qa-engineer.md",
+      "agent_id": "AG-16",
+      "skills": [
+        ".agents/skills/deployment-validation/SKILL.md",
+        ".agents/skills/test-driven-development/SKILL.md"
+      ],
+      "when": "Definir e executar verificações proporcionais à mudança; criar teste comportamental quando houver risco concreto.",
+      "owns": [
+        "tests/"
+      ],
+      "depends_on": [
+        "orchestrator"
+      ]
+    },
+    {
+      "role": "docs",
+      "agent": ".agents/agents/orchestrator.md",
+      "agent_id": "AG-00",
+      "skills": [
+        ".agents/skills/documentation-and-adrs/SKILL.md"
+      ],
+      "when": "Consolidar changelog, decisões, conhecimento e blueprint; solicitar revisão do dono do domínio para mudanças estruturais.",
+      "owns": [
+        "docs/",
+        ".context/",
+        "AGENTS.md"
+      ],
+      "depends_on": [
+        "reviewer"
+      ]
+    },
+    {
+      "role": "reviewer",
+      "agent": ".agents/agents/qa-engineer.md",
+      "agent_id": "AG-16",
+      "skills": [
+        ".agents/skills/code-review-and-quality/SKILL.md"
+      ],
+      "when": "Revisar o diff em sessão separada do implementador; avaliar evidências, escopo, riscos e desvios arquiteturais.",
+      "owns": [],
+      "depends_on": [
+        "tester"
+      ]
+    },
+    {
+      "role": "strategy",
+      "agent": ".agents/agents/creative-strategist.md",
+      "agent_id": "AG-01",
+      "skills": [
+        ".agents/skills/creative-strategy/SKILL.md",
+        ".agents/skills/portfolio-context/SKILL.md"
+      ],
+      "when": "Mudar posicionamento, narrativa estratégica ou proposta de valor.",
+      "owns": [
+        ".context/PRODUCT-STRATEGY.md",
+        "docs/"
+      ],
+      "depends_on": [
+        "orchestrator"
+      ]
+    },
+    {
+      "role": "ux",
+      "agent": ".agents/agents/ux-architect.md",
+      "agent_id": "AG-02",
+      "skills": [
+        ".agents/skills/portfolio-ux-audit/SKILL.md",
+        ".agents/skills/portfolio-context/SKILL.md"
+      ],
+      "when": "Alterar arquitetura da informação, navegação, jornadas ou requisitos de interação.",
+      "owns": [
+        ".context/INFORMATION-ARCHITECTURE.md"
+      ],
+      "depends_on": [
+        "strategy"
+      ]
+    },
+    {
+      "role": "art",
+      "agent": ".agents/agents/art-director.md",
+      "agent_id": "AG-03",
+      "skills": [
+        ".agents/skills/art-direction/SKILL.md",
+        ".agents/skills/ghost-design-system/SKILL.md"
+      ],
+      "when": "Definir composição, hierarquia, ritmo editorial ou direção visual para uma mudança aprovada.",
+      "owns": [
+        ".context/CREATIVE-DIRECTION.md"
+      ],
+      "depends_on": [
+        "strategy",
+        "ux"
+      ]
+    },
+    {
+      "role": "design",
+      "agent": ".agents/agents/design-system-architect.md",
+      "agent_id": "AG-04",
+      "skills": [
+        ".agents/skills/ghost-design-system/SKILL.md",
+        ".agents/skills/component-engineering/SKILL.md"
+      ],
+      "when": "Alterar tokens, tipografia, grid, escala de camadas ou primitivas visuais.",
+      "owns": [
+        ".context/DESIGN-SYSTEM.md",
+        "src/styles/"
+      ],
+      "depends_on": [
+        "art"
+      ]
+    },
+    {
+      "role": "motion",
+      "agent": ".agents/agents/motion-engineer.md",
+      "agent_id": "AG-08",
+      "skills": [
+        ".agents/skills/motion-engineering/SKILL.md",
+        ".agents/skills/ghost-design-system/SKILL.md",
+        ".agents/skills/scroll-craft/SKILL.md"
+      ],
+      "when": "Alterar coreografia de scroll ou animações; carregar scroll-craft somente para scrollytelling.",
+      "owns": [
+        "src/config/motion.ts",
+        "src/components/"
+      ],
+      "depends_on": [
+        "frontend",
+        "design"
+      ]
+    },
+    {
+      "role": "webgl",
+      "agent": ".agents/agents/creative-tech-engineer.md",
+      "agent_id": "AG-09",
+      "skills": [
+        ".agents/skills/threejs-experience/SKILL.md",
+        ".agents/skills/motion-engineering/SKILL.md"
+      ],
+      "when": "Alterar cenas, shaders, ciclo de renderização 3D ou fallback WebGL.",
+      "owns": [
+        "src/components/three/",
+        "src/components/home/"
+      ],
+      "depends_on": [
+        "architect",
+        "art"
+      ]
+    },
+    {
+      "role": "backend",
+      "agent": ".agents/agents/backend-engineer.md",
+      "agent_id": "AG-10",
+      "skills": [
+        ".agents/skills/nextjs-architecture/SKILL.md",
+        ".agents/skills/security-review/SKILL.md"
+      ],
+      "when": "Alterar contratos de dados, validação, APIs ou integração Supabase no escopo aprovado.",
+      "owns": [
+        "src/lib/",
+        "src/app/api/",
+        "scripts/",
+        ".context/DATABASE-SCHEMA.md"
+      ],
+      "depends_on": [
+        "architect",
+        "content"
+      ]
+    },
+    {
+      "role": "media",
+      "agent": ".agents/agents/media-pipeline-engineer.md",
+      "agent_id": "AG-11",
+      "skills": [
+        ".agents/skills/media-optimization/SKILL.md",
+        ".agents/skills/performance-audit/SKILL.md"
+      ],
+      "when": "Alterar entrega, formatos, dimensões, posters ou ciclo de vida de mídia.",
+      "owns": [
+        "src/components/",
+        "scripts/",
+        ".context/MEDIA-ARCHITECTURE.md",
+        ".context/ASSET-MANIFEST.md"
+      ],
+      "depends_on": [
+        "architect"
+      ]
+    },
+    {
+      "role": "seo",
+      "agent": ".agents/agents/seo-engineer.md",
+      "agent_id": "AG-12",
+      "skills": [
+        ".agents/skills/seo-optimization/SKILL.md",
+        ".agents/skills/nextjs-architecture/SKILL.md"
+      ],
+      "when": "Alterar metadados, URLs, dados estruturados ou redirects.",
+      "owns": [
+        "src/app/",
+        "src/lib/"
+      ],
+      "depends_on": [
+        "architect",
+        "content"
+      ]
+    },
+    {
+      "role": "a11y",
+      "agent": ".agents/agents/accessibility-auditor.md",
+      "agent_id": "AG-13",
+      "skills": [
+        ".agents/skills/accessibility-audit/SKILL.md",
+        ".agents/skills/portfolio-ux-audit/SKILL.md"
+      ],
+      "when": "Verificar semântica, teclado, foco, contraste e reduced motion em mudanças de interface.",
+      "owns": [],
+      "depends_on": [
+        "frontend",
+        "motion"
+      ]
+    },
+    {
+      "role": "performance",
+      "agent": ".agents/agents/performance-auditor.md",
+      "agent_id": "AG-14",
+      "skills": [
+        ".agents/skills/performance-audit/SKILL.md",
+        ".agents/skills/media-optimization/SKILL.md"
+      ],
+      "when": "Medir regressões de carregamento, interação, bundle ou GPU em mudanças com impacto de runtime.",
+      "owns": [],
+      "depends_on": [
+        "frontend",
+        "motion",
+        "webgl",
+        "media"
+      ]
+    },
+    {
+      "role": "visual",
+      "agent": ".agents/agents/visual-qa-agent.md",
+      "agent_id": "AG-17",
+      "skills": [
+        ".agents/skills/visual-regression/SKILL.md",
+        ".agents/skills/portfolio-ux-audit/SKILL.md"
+      ],
+      "when": "Comparar renderização e estados relevantes nas larguras 375, 768, 1024, 1440 e 1920 px.",
+      "owns": [],
+      "depends_on": [
+        "frontend",
+        "motion",
+        "art"
+      ]
+    },
+    {
+      "role": "security",
+      "agent": ".agents/agents/security-auditor.md",
+      "agent_id": "AG-15",
+      "skills": [
+        ".agents/skills/security-review/SKILL.md"
+      ],
+      "when": "Revisar limites de confiança, exposição de dados, dependências, APIs ou alterações de configuração; não abrir credenciais.",
+      "owns": [],
+      "depends_on": [
+        "architect",
+        "backend"
+      ]
+    },
+    {
+      "role": "release",
+      "agent": ".agents/agents/release-manager.md",
+      "agent_id": "AG-18",
+      "skills": [
+        ".agents/skills/deployment-validation/SKILL.md",
+        ".agents/skills/security-review/SKILL.md"
+      ],
+      "when": "Preparar dossier de release somente quando release/deploy fizer parte do escopo autorizado; apresentar evidências antes da aprovação externa.",
+      "owns": [
+        "docs/",
+        ".context/DECISION-LOG.md"
+      ],
+      "depends_on": [
+        "reviewer",
+        "a11y",
+        "performance",
+        "visual",
+        "security",
+        "seo"
+      ]
+    }
+  ]
+}

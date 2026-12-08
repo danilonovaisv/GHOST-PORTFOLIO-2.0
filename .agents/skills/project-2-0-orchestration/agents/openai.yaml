@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project 2.0 Orchestration"
+  short_description: "Orquestre mudanças com plano, evidências e revisão"
+  default_prompt: "Use $project-2-0-orchestration para analisar esta mudança, mapear agentes e skills e apresentar o plano para aprovação antes de implementar."

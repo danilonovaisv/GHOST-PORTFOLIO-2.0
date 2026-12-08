@@ -8,4 +8,8 @@
 | **ADR-004** | 2026-11-12 | Canonicalize Typography on `Manrope` + `PPSupplyMono` | Resolve documentation drift (`TT Norms Pro` vs `Manrope`) by standardizing on `Manrope Variable` + `PPSupplyMono`, matching the live Ghost System v3.2 CSS tokens. | **PROPOSED (Gate 09)** |
 | **ADR-005** | 2026-11-12 | Logical 19-Agent Role Architecture with Selective Activation | Define 19 specialized agent personas organized in 4 tiers, activated on-demand by the Project Orchestrator rather than running 19 concurrent processes. | **PROPOSED (Gate 09)** |
 | **ADR-006** | 2026-11-12 | Unified `.agents/` Intelligence with Thin IDE Adapters | Store all canonical agents, skills, rules, and workflows in `.agents/` and `.context/`, exposing thin root pointer files (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursorrules`, `.codex/`). | **PROPOSED (Gate 09)** |
+| **ADR-09-11** | 2026-12-08 | Orquestração de mudanças por skill canônica | Propor `project-2-0-orchestration` em `.agents/skills`, adaptadores por symlink, mapa de perfis existentes e gates com evidências. Implementação entregue em branch de revisão; não altera decisões anteriores de runtime. | **PROPOSED — tooling pronto para revisão** |
+
+O detalhamento de `ADR-09-11` está em `docs/architecture/ARCHITECTURE-DECISIONS.md`;
+o blueprint da implementação está em `docs/implementation/PROJECT-2-0-ORCHESTRATION.md`.
 

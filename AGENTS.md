@@ -29,9 +29,9 @@ This repository uses a unified, IDE-agnostic intelligence architecture. Do not d
    - [`.context/QUALITY-GATES.md`](file:///Users/danilonovais/GHOST-PORTFOLIO-2.0/.context/QUALITY-GATES.md)
 4. **Multi-Agent Battalion & Skills:**
    - [`.agents/AGENTS_MANIFEST.md`](file:///Users/danilonovais/GHOST-PORTFOLIO-2.0/.agents/AGENTS_MANIFEST.md) (19 Specialized Agents in `.agents/agents/`)
-   - `.agents/skills/` (17 Progressive-Disclosure Skills)
+   - `.agents/skills/` (Progressive-Disclosure Skills; inventarie os diretórios atuais)
    - `.agents/rules/` (6 Canonical Rule Sets)
-   - `.agents/workflows/` (15 PREVC Workflows)
+   - `.agents/workflows/` (PREVC Workflows; descubra os arquivos atuais)
 
 ---
 
@@ -61,5 +61,20 @@ Para compreensão arquitetural, fluxos de dados, decisões e implementação, ob
 
 3. **Camada 3 — Arquivos-Fonte (Edição e Implementação):**
    - Inspecione arquivos de código (`src/`, `tests/`, etc.) pontualmente, quando for necessário editar código ou quando as camadas anteriores forem insuficientes.
+
+## 4. Orquestração de mudanças
+
+Para ajustes, novas seções, features, refactors, conteúdo ou autoria, carregue
+[project-2-0-orchestration](.agents/skills/project-2-0-orchestration/SKILL.md).
+Siga descoberta em leitura, entendimento confirmado, plano aprovado, delegação aos
+perfis existentes, execução incremental, verificação, documentação e handoff.
+Reaproveite aprovação explícita ainda válida; apresente novo delta se o escopo mudar.
+
+A fonte editável fica em `.agents/skills/`. Claude Code e o caminho adicional
+`.codex/skills/` usam links para a mesma fonte. Consulte o blueprint de tooling em
+[docs/implementation/PROJECT-2-0-ORCHESTRATION.md](docs/implementation/PROJECT-2-0-ORCHESTRATION.md).
+Descubra comandos em `package.json`; comando previsto em blueprint não é comando
+instalado. Resultado histórico em `.context/active-state.md` não comprova teste atual.
+Nunca leia arquivos de credenciais para fazer descoberta de agentes/skills.
 
 

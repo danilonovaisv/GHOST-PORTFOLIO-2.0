@@ -146,3 +146,39 @@
   3. Require **Gate 14-B (`HUMAN_CONFIRMATION`)** before switching DNS for `portfoliodanilo.com`.
   4. **Rollback Plan:** Keep `PORTFOLIO-DANILO-FINAL` production deployment untouched during transition; DNS or Vercel instant-promote rollback restores the prior production build in `< 30 seconds` with zero database downtime.
 - **Approval Gate:** Owner approval of staging domain/environment before Stage 1 infrastructure setup.
+
+---
+
+## Adição de tooling — 2026-12-08
+
+### ADR-09-11: Orquestração de mudanças por skill canônica
+
+- **Status:** `PROPOSED — implementação de tooling entregue em branch para revisão`.
+- **Contexto:** O projeto já tem 19 perfis, PREVC e skills de domínio, mas precisa de
+  um contrato único para entendimento, plano aprovado, delegação, execução,
+  verificação e atualização de conhecimento. Comandos/contagens de alguns documentos
+  divergem do estado material; repetir essas suposições produziria falsos gates.
+- **Decisão proposta:** Usar `.agents/skills/project-2-0-orchestration/` como fonte
+  editável, com núcleo conciso, referências por demanda, mapa verificável de agentes,
+  templates e helpers Python. Reusar os perfis atuais em vez de criar um segundo
+  conjunto. Normalizar o nome solicitado com ponto para o kebab-case válido.
+- **Alternativas consideradas:**
+  1. Três cópias completas: simples de copiar, mas sujeitas a divergência e duplicação.
+  2. Apenas prompt longo: não oferece descoberta contextual, templates e validação.
+  3. Um framework externo novo: acrescenta dependências e substitui contratos já existentes.
+- **Consequências:** A skill exige plano aprovado para execução e evidências por gate;
+  não certifica ferramentas inexistentes nem transforma leitura de perfil em subagente.
+  Gates de runtime são aplicados conforme impacto, sem certificar o site por testes de tooling.
+- **Compatibilidade:** Claude Code usa symlink da skill; `.codex/skills` usa symlink
+  da pasta canônica. O arquivo MacOS Alias original foi preservado sem alterações em
+  `.codex/skills.finder-alias`. O Codex atual também descobre `.agents/skills` nativamente.
+- **Segurança:** Helpers não leem credenciais, não fazem instalação global e recusam
+  colisões; adaptadores têm dry-run por padrão. Publicação, destruição e custo externo
+  continuam dependentes de autorização específica.
+- **Blueprint:** `docs/implementation/PROJECT-2-0-ORCHESTRATION.md`.
+- **Validação:** `references/acceptance-tests.md` dentro da skill define comandos,
+  fixtures e cenários funcionais; relatório desta entrega registra resultados reais.
+- **Reversão:** Reverter a alteração revisada preservando diffs posteriores. A cópia
+  do alias mantém a possibilidade de restaurar os bytes originais sem reconstrução.
+- **Approval Gate:** A criação/materialização da skill foi solicitada pelo usuário;
+  merge, publicação e alteração das decisões anteriores de runtime não estão incluídos.

@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-08",
+  "baseline": "078f1ad56ac70e97fa4ead87cf7c73aa1a07ec2d",
+  "normalization": "Paths absolutos do workspace substituídos por <repository>, <temporary-venv>, <skill-creator> e <workspace>; códigos de saída e demais saídas preservados.",
+  "environment": {
+    "python": "3.12.16",
+    "skills_ref": "0.1.0",
+    "skills_ref_commit": "83021e2be457a9b6679148719c1f6074f0ad975e",
+    "strictyaml": "1.7.3",
+    "click": "8.4.2"
+  },
+  "runs": {
+    "official": {
+      "command": [
+        "<temporary-venv>/bin/skills-ref",
+        "validate",
+        ".agents/skills/project-2-0-orchestration"
+      ],
+      "exit_code": 0,
+      "stdout": "Valid skill: .agents/skills/project-2-0-orchestration\n",
+      "stderr": ""
+    },
+    "creator": {
+      "command": [
+        "python3",
+        "<skill-creator>/scripts/quick_validate.py",
+        ".agents/skills/project-2-0-orchestration"
+      ],
+      "exit_code": 0,
+      "stdout": "Skill is valid!\n",
+      "stderr": ""
+    },
+    "package": {
+      "command": [
+        "python3",
+        ".agents/skills/project-2-0-orchestration/scripts/validate_skill.py",
+        "--skill",
+        ".agents/skills/project-2-0-orchestration",
+        "--root",
+        ".",
+        "--check-adapters"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"schema_version\": 1,\n  \"status\": \"pass\",\n  \"checks\": [\n    {\n      \"id\": \"secret-scan\",\n      \"status\": \"pass\",\n      \"detail\": \"SKILL.md: verificação heurística sem expor conteúdo\"\n    },\n    {\n      \"id\": \"secret-scan\",\n      \"status\": \"pass\",\n      \"detail\": \"scripts/inventory_project.py: verificação heurística sem expor conteúdo\"\n    },\n    {\n      \"id\": \"python-syntax\",\n      \"status\": \"pass\",\n      \"detail\": \"scripts/inventory_project.py\"\n    },\n    {\n      \"id\": \"secret-scan\",\n      \"status\": \"pass\",\n      \"detail\": \"scripts/link_adapters.py: verificação heurística sem expor conteúdo\"\n    },\n    {\n      \"id\": \"python-syntax\",\n      \"status\": \"pass\",\n      \"detail\": \"scripts/link_adapters.py\"\n    },\n    {\n      \"id\": \"secret-scan\",\n      \"status\": \"pass\",\n      \"detail\": \"scripts/test_helpers.py: verificação heurística sem expor conteúdo\"\n    },\n    {\n      \"id\": \"python-syntax\",\n      \"status\": \"pass\",\n      \"detail\": \"scripts/test_helpers.py\"\n    },\n    {\n      \"id\": \"secret-scan\",\n      \"status\": \"pass\",\n      \"detail\": \"scripts/test_inventory.py: verificação heurística sem expor conteúdo\"\n    },\n    {\n      \"id\": \"python-syntax\",\n      \"status\": \"pass\",\n      \"detail\": \"scripts/test_inventory.py\"\n    },\n    {\n      \"id\": \"secret-scan\",\n      \"status\": \"pass\",\n      \"detail\": \"scripts/validate_skill.py: verificação heurística sem expor conteúdo\"\n    },\n    {\n      \"id\": \"python-syntax\",\n      \"status\": \"pass\",\n      \"detail\": \"scripts/validate_skill.py\"\n    },\n    {\n      \"id\": \"secret-scan\",\n      \"status\": \"pass\",\n      \"detail\": \"references/acceptance-tests.md: verificação heurística sem expor conteúdo\"\n    },\n    {\n      \"id\": \"secret-scan\",\n      \"status\": \"pass\",\n      \"detail\": \"references/agent-matrix.md: verificação heurística sem expor conteúdo\"\n    },\n    {\n      \"id\": \"secret-scan\",\n      \"status\": \"pass\",\n      \"detail\": \"references/documentation.md: verificação heurística sem expor conteúdo\"\n    },\n    {\n      \"id\": \"secret-scan\",\n      \"status\": \"pass\",\n      \"detail\": \"references/governance.md: verificação heurística sem expor conteúdo\"\n    },\n    {\n      \"id\": \"secret-scan\",\n      \"status\": \"pass\",\n      \"detail\": \"references/portability.md: verificação heurística sem expor conteúdo\"\n    },\n    {\n      \"id\": \"secret-scan\",\n      \"status\": \"pass\",\n      \"detail\": \"references/project-map.md: verificação heurística sem expor conteúdo\"\n    },\n    {\n      \"id\": \"secret-scan\",\n      \"status\": \"pass\",\n      \"detail\": \"references/security.md: verificação heurística sem expor conteúdo\"\n    },\n    {\n      \"id\": \"secret-scan\",\n      \"status\": \"pass\",\n      \"detail\": \"references/sources.md: verificação heurística sem expor conteúdo\"\n    },\n    {\n      \"id\": \"secret-scan\",\n      \"status\": \"pass\",\n      \"detail\": \"references/tools-and-mcp.md: verificação heurística sem expor conteúdo\"\n    },\n    {\n      \"id\": \"secret-scan\",\n      \"status\": \"pass\",\n      \"detail\": \"references/verification.md: verificação heurística sem expor conteúdo\"\n    },\n    {\n      \"id\": \"secret-scan\",\n      \"status\": \"pass\",\n      \"detail\": \"assets/agent-routing.json: verificação heurística sem expor conteúdo\"\n    },\n    {\n      \"id\": \"secret-scan\",\n      \"status\": \"pass\",\n      \"detail\": \"assets/templates/adr.md: verificação heurística sem expor conteúdo\"\n    },\n    {\n      \"id\": \"secret-scan\",\n      \"status\": \"pass\",\n      \"detail\": \"assets/templates/agent-task.md: verificação heurística sem expor conteúdo\"\n    },\n    {\n      \"id\": \"secret-scan\",\n      \"status\": \"pass\",\n      \"detail\": \"assets/templates/approval-record.md: verificação heurística sem expor conteúdo\"\n    },\n    {\n      \"id\": \"secret-scan\",\n      \"status\": \"pass\",\n      \"detail\": \"assets/templates/blueprint-update.md: verificação heurística sem expor conteúdo\"\n    },\n    {\n      \"id\": \"secret-scan\",\n      \"status\": \"pass\",\n      \"detail\": \"assets/templates/discovery.md: verificação heurística sem expor conteúdo\"\n    },\n    {\n      \"id\": \"secret-scan\",\n      \"status\": \"pass\",\n      \"detail\": \"assets/templates/handoff.md: verificação heurística sem expor conteúdo\"\n    },\n    {\n      \"id\": \"secret-scan\",\n      \"status\": \"pass\",\n      \"detail\": \"assets/templates/implementation-plan.md: verificação heurística sem expor conteúdo\"\n    },\n    {\n      \"id\": \"secret-scan\",\n      \"status\": \"pass\",\n      \"detail\": \"assets/templates/verification-report.md: verificação heurística sem expor conteúdo\"\n    },\n    {\n      \"id\": \"secret-scan\",\n      \"status\": \"pass\",\n      \"detail\": \"agents/openai.yaml: verificação heurística sem expor conteúdo\"\n    },\n    {\n      \"id\": \"line-limit\",\n      \"status\": \"pass\",\n      \"detail\": \"169 linhas; exigido <400\"\n    },\n    {\n      \"id\": \"byte-limit\",\n      \"status\": \"pass\",\n      \"detail\": \"10279 bytes; exigido <24000\"\n    },\n    {\n      \"id\": \"name\",\n      \"status\": \"pass\",\n      \"detail\": \"nome kebab-case ASCII, até 64 caracteres e igual à pasta\"\n    },\n    {\n      \"id\": \"description\",\n      \"status\": \"pass\",\n      \"detail\": \"456 caracteres; exigido 1–1024\"\n    },\n    {\n      \"id\": \"canonical-sections\",\n      \"status\": \"pass\",\n      \"detail\": \"cinco seções canônicas, exatamente uma vez e na ordem especificada\"\n    },\n    {\n      \"id\": \"agent-routing\",\n      \"status\": \"pass\",\n      \"detail\": \"schema, campos e dependências verificados; referências conferidas somente por caminho\"\n    },\n    {\n      \"id\": \"adapter\",\n      \"status\": \"pass\",\n      \"detail\": \".claude/skills/project-2-0-orchestration: deve resolver para a skill canônica\"\n    },\n    {\n      \"id\": \"adapter\",\n      \"status\": \"pass\",\n      \"detail\": \".codex/skills/project-2-0-orchestration: deve resolver para a skill canônica\"\n    }\n  ],\n  \"errors\": [],\n  \"warnings\": [],\n  \"stats\": {\n    \"files\": 26,\n    \"python_files\": 5,\n    \"local_links\": 21,\n    \"roles\": 21\n  },\n  \"limitations\": [\n    \"Valida somente o subconjunto de frontmatter documentado; execute também o validador YAML oficial.\",\n    \"Detecção de segredos é heurística e não substitui scanner dedicado; conteúdos suspeitos nunca são exibidos.\",\n    \"Não executa scripts, agentes, MCPs, testes do site ou validação funcional da orquestração.\",\n    \"owns declara escopo: verifica formato e prefixos existentes, permite caminhos futuros e não expande globs; cada arquivo concreto exige preflight no uso.\"\n  ],\n  \"skill\": \"<repository>/.agents/skills/project-2-0-orchestration\",\n  \"root\": \"<repository>\"\n}\n",
+      "stderr": ""
+    },
+    "helpers": {
+      "command": [
+        "python3",
+        ".agents/skills/project-2-0-orchestration/scripts/test_helpers.py"
+      ],
+      "exit_code": 0,
+      "stdout": "Casos parametrizados de recusa antes de abrir arquivos: 34\n",
+      "stderr": "test_adapter_dry_run_does_not_write (__main__.HelperTests.test_adapter_dry_run_does_not_write) ... ok\ntest_apply_creates_relative_links_and_is_idempotent (__main__.HelperTests.test_apply_creates_relative_links_and_is_idempotent) ... ok\ntest_broken_markdown_link_is_rejected (__main__.HelperTests.test_broken_markdown_link_is_rejected) ... ok\ntest_codex_parent_symlink_is_already_satisfied (__main__.HelperTests.test_codex_parent_symlink_is_already_satisfied) ... ok\ntest_dependency_cycle_is_rejected (__main__.HelperTests.test_dependency_cycle_is_rejected) ... ok\ntest_external_adapter_parent_prevents_all_writes (__main__.HelperTests.test_external_adapter_parent_prevents_all_writes) ... ok\ntest_external_symlink_is_rejected_without_content_in_report (__main__.HelperTests.test_external_symlink_is_rejected_without_content_in_report) ... ok\ntest_finder_alias_conflict_preserves_bytes_and_prevents_all_writes (__main__.HelperTests.test_finder_alias_conflict_preserves_bytes_and_prevents_all_writes) ... ok\ntest_invalid_arguments_return_exit_code_two (__main__.HelperTests.test_invalid_arguments_return_exit_code_two) ... ok\ntest_invalid_name_is_rejected (__main__.HelperTests.test_invalid_name_is_rejected) ... ok\ntest_markdown_path_escape_is_rejected (__main__.HelperTests.test_markdown_path_escape_is_rejected) ... ok\ntest_mcp_markdown_documentation_is_allowed (__main__.HelperTests.test_mcp_markdown_documentation_is_allowed) ... ok\ntest_missing_agent_is_rejected (__main__.HelperTests.test_missing_agent_is_rejected) ... ok\ntest_ownership_allows_future_paths_and_scoped_globs (__main__.HelperTests.test_ownership_allows_future_paths_and_scoped_globs) ... ok\ntest_ownership_paths_reject_traversal_and_absolute_paths (__main__.HelperTests.test_ownership_paths_reject_traversal_and_absolute_paths) ... ok\ntest_ownership_rejects_external_symlink_prefix (__main__.HelperTests.test_ownership_rejects_external_symlink_prefix) ... ok\ntest_python_syntax_error_is_reported (__main__.HelperTests.test_python_syntax_error_is_reported) ... ok\ntest_sensitive_filename_is_refused (__main__.HelperTests.test_sensitive_filename_is_refused) ... ok\ntest_unsupported_yaml_field_is_rejected (__main__.HelperTests.test_unsupported_yaml_field_is_rejected) ... ok\ntest_valid_package_does_not_audit_legacy_skill (__main__.HelperTests.test_valid_package_does_not_audit_legacy_skill) ... ok\ntest_wrong_scope_aborts_before_scanning (__main__.HelperTests.test_wrong_scope_aborts_before_scanning) ... ok\n\n----------------------------------------------------------------------\nRan 21 tests in 2.584s\n\nOK\n"
+    },
+    "inventory-tests": {
+      "command": [
+        "python3",
+        ".agents/skills/project-2-0-orchestration/scripts/test_inventory.py"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_entry_limit_counts_directories (__main__.InventoryTests.test_entry_limit_counts_directories) ... ok\ntest_entry_limit_counts_files (__main__.InventoryTests.test_entry_limit_counts_files) ... ok\ntest_final_symlink_is_not_read (__main__.InventoryTests.test_final_symlink_is_not_read) ... ok\ntest_invalid_root_returns_json_error (__main__.InventoryTests.test_invalid_root_returns_json_error) ... ok\ntest_inventory_and_summary_are_read_only (__main__.InventoryTests.test_inventory_and_summary_are_read_only) ... ok\ntest_mcp_documentation_remains_allowed (__main__.InventoryTests.test_mcp_documentation_remains_allowed) ... ok\ntest_metadata_lists_folded_description_and_commands (__main__.InventoryTests.test_metadata_lists_folded_description_and_commands) ... ok\ntest_nested_ancestor_symlink_is_not_read (__main__.InventoryTests.test_nested_ancestor_symlink_is_not_read) ... ok\ntest_no_package_command_values_are_printed_or_executed (__main__.InventoryTests.test_no_package_command_values_are_printed_or_executed) ... ok\ntest_oversized_file_is_rejected_before_open (__main__.InventoryTests.test_oversized_file_is_rejected_before_open) ... ok\ntest_private_names_never_open_files_or_scan_directories (__main__.InventoryTests.test_private_names_never_open_files_or_scan_directories) ... ok\ntest_quality_document_with_symlink_ancestor_is_not_read (__main__.InventoryTests.test_quality_document_with_symlink_ancestor_is_not_read) ... ok\ntest_recognizable_metadata_credential_is_omitted (__main__.InventoryTests.test_recognizable_metadata_credential_is_omitted) ... ok\ntest_root_agents_symlink_to_external_directory (__main__.InventoryTests.test_root_agents_symlink_to_external_directory) ... ok\ntest_root_agents_symlink_to_nonsensitive_internal_directory (__main__.InventoryTests.test_root_agents_symlink_to_nonsensitive_internal_directory) ... ok\ntest_root_agents_symlink_to_sensitive_internal_directory (__main__.InventoryTests.test_root_agents_symlink_to_sensitive_internal_directory) ... ok\n\n----------------------------------------------------------------------\nRan 16 tests in 0.853s\n\nOK\n"
+    },
+    "inventory": {
+      "command": [
+        "python3",
+        ".agents/skills/project-2-0-orchestration/scripts/inventory_project.py",
+        "--root",
+        ".",
+        "--summary"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"schema_version\": \"1.0\",\n  \"root\": \"<repository>\",\n  \"head\": \"078f1ad56ac70e97fa4ead87cf7c73aa1a07ec2d\",\n  \"read_only\": true,\n  \"scope\": \"árvore de trabalho local; sparse checkout pode omitir caminhos versionados\",\n  \"metadata_parser\": \"subconjunto para descoberta; não validação YAML completa\",\n  \"locations\": {\n    \".agents/agents\": \"directory\",\n    \".agents/skills\": \"directory\",\n    \".agents/rules\": \"directory\",\n    \".agents/workflows\": \"directory\",\n    \".gents\": \"missing\",\n    \".claude/skills\": \"directory\",\n    \".codex/skills\": \"symlink\",\n    \".agent/skills\": \"missing\",\n    \"docs\": \"directory\",\n    \".context\": \"directory\",\n    \".specify/memory\": \"directory\",\n    \"graphify-out\": \"missing\"\n  },\n  \"counts\": {\n    \"agents\": 19,\n    \"skills\": 76,\n    \"rules\": 6,\n    \"workflows\": 17,\n    \"documentation\": {\n      \"docs\": 21,\n      \".context\": 147,\n      \".specify/memory\": 1\n    }\n  },\n  \"package\": {\n    \"name\": \"ghost-portfolio-2.0\",\n    \"packageManager\": null,\n    \"scripts\": {\n      \"dev\": \"[command omitted]\",\n      \"build\": \"[command omitted]\",\n      \"start\": \"[command omitted]\",\n      \"typecheck\": \"[command omitted]\",\n      \"lint\": \"[command omitted]\",\n      \"test\": \"[command omitted]\",\n      \"test:watch\": \"[command omitted]\",\n      \"validate:content\": \"[command omitted]\"\n    },\n    \"script_names\": [\n      \"build\",\n      \"dev\",\n      \"lint\",\n      \"start\",\n      \"test\",\n      \"test:watch\",\n      \"typecheck\",\n      \"validate:content\"\n    ],\n    \"script_commands_included\": false\n  },\n  \"quality_gate_scripts\": {\n    \"source\": \".context/QUALITY-GATES.md\",\n    \"available_source\": true,\n    \"mentioned\": [\n      \"build\",\n      \"lint\",\n      \"test:e2e\",\n      \"test:integration\",\n      \"test:unit\",\n      \"typecheck\",\n      \"validate:content\",\n      \"validate:seo\"\n    ],\n    \"missing\": [\n      \"test:e2e\",\n      \"test:integration\",\n      \"test:unit\",\n      \"validate:seo\"\n    ]\n  },\n  \"duplicate_skill_names\": {\n    \"video-generation\": 2\n  },\n  \"issues\": [\n    \".gents ausente; utilize .agents quando confirmado pelo projeto.\",\n    \"QUALITY-GATES.md cita scripts ausentes: test:e2e, test:integration, test:unit, validate:seo. Registre NOT VERIFIED; não execute nomes presumidos.\"\n  ],\n  \"skipped\": {\n    \"sensitive_or_traversal_path\": 3\n  },\n  \"limits\": {\n    \"max_file_bytes\": 262144,\n    \"max_entries_per_directory_tree\": 20000,\n    \"documentation_extensions\": [\n      \".md\",\n      \".mdx\",\n      \".rst\",\n      \".txt\"\n    ],\n    \"symlinks\": \"não seguidos\",\n    \"commands_executed\": \"somente git rev-parse --verify HEAD; nunca scripts package.json\"\n  }\n}\n",
+      "stderr": ""
+    },
+    "adapters": {
+      "command": [
+        "python3",
+        ".agents/skills/project-2-0-orchestration/scripts/link_adapters.py",
+        "--root",
+        "."
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"schema_version\": 1,\n  \"mode\": \"dry-run\",\n  \"root\": \"<repository>\",\n  \"canonical\": \"<repository>/.agents/skills/project-2-0-orchestration\",\n  \"actions\": [\n    {\n      \"path\": \".claude/skills/project-2-0-orchestration\",\n      \"action\": \"already-linked\"\n    },\n    {\n      \"path\": \".codex/skills/project-2-0-orchestration\",\n      \"action\": \"already-linked\"\n    }\n  ],\n  \"created\": [],\n  \"errors\": [],\n  \"status\": \"unchanged\"\n}\n",
+      "stderr": ""
+    },
+    "staged-diff": {
+      "command": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "delivery_integrity": {
+    "discovery": {
+      "head": "4122f4c905b409442c1c1ccf753ff1ec0513a743",
+      "status": "",
+      "diff_exit_code": 0
+    },
+    "missing-check": {
+      "head": "4122f4c905b409442c1c1ccf753ff1ec0513a743",
+      "status": "",
+      "diff_exit_code": 0
+    },
+    "finder_alias": {
+      "preserved": true,
+      "size_bytes": 896,
+      "sha256": "92ffdff5c41d820d3a7afdf0f69d5e2f09cd5373af6988be62ad69281ab66715"
+    },
+    "canonical_skill": {
+      "lines": 169,
+      "sha256": "06d60a00a14ee1c5e2c85c75202d8ce38b6e72fa3d785f7f5a020788446ce630"
+    }
+  }
+}

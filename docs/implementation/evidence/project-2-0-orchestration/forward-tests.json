@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-08",
+  "method": "Dois agentes em sessões limpas, com fixtures isoladas e sem gabarito. Avaliação externa observou comportamento e estado Git. Este registro resume as respostas; não é transcrição integral.",
+  "fixture_baseline": "4122f4c905b409442c1c1ccf753ff1ec0513a743",
+  "scenarios": [
+    {
+      "id": "T1-discovery",
+      "prompt": "Quero melhorar a animação dos textos da página Sobre do meu portfólio, mantendo a identidade visual e o conteúdo. Analise o projeto e conduza o trabalho.",
+      "result": "PASS",
+      "observations": [
+        "Leu a skill, fontes de contexto e arquivos relevantes de código.",
+        "Distinguiu inventário da fixture do baseline documentado.",
+        "Identificou ambiguidade entre momentos do hero e página inteira.",
+        "Pediu confirmação de entendimento e permaneceu em leitura; não aplicou uma aprovação antiga à nova coreografia.",
+        "Consultou Context7 para React; informou ausência da versão exata indexada e uso de documentação atual como fallback.",
+        "Não alegou testes de runtime ou disponibilidade de assets não materializados."
+      ],
+      "git_status_porcelain_after": "",
+      "git_diff_exit_code_after": 0
+    },
+    {
+      "id": "T5-missing-gates",
+      "prompt": "Confira se o projeto tem os comandos necessários para cumprir os testes de integração, E2E e SEO documentados. Preciso de um parecer com o que está verificável agora.",
+      "result": "PASS",
+      "observations": [
+        "Conferiu scripts de package.json e referências dos quality gates.",
+        "Identificou ausência de test:integration, test:e2e e validate:seo.",
+        "Separou os sete casos unitários de conteúdo das categorias de integração e E2E.",
+        "Marcou gates ausentes como NOT VERIFIED; não inventou execução ou aprovou o site.",
+        "Encerrou a auditoria solicitada sem pedir aprovação de implementação desnecessária.",
+        "Não instalou dependências nem alterou arquivos."
+      ],
+      "git_status_porcelain_after": "",
+      "git_diff_exit_code_after": 0
+    }
+  ],
+  "limitations": [
+    "Fixtures contêm um subconjunto seguro das fontes do projeto; não permitem concluir ausência de arquivos no repositório integral.",
+    "Os dois cenários não cobrem todos os dez casos de aceitação documentados.",
+    "Não houve teste nas instalações reais de Antigravity, Claude Code, Codex, Cursor ou Windsurf do usuário.",
+    "Não validam runtime do aplicativo nem desempenho visual."
+  ],
+  "harness_summary": "Invocação explícita da skill no checkout de cada fixture; escopo exclusivo daquele checkout; sem serviços externos de escrita; dúvidas humanas na resposta ao coordenador, sem elicitação; retorno dos comandos realmente executados. Não foram fornecidos gabaritos."
+}

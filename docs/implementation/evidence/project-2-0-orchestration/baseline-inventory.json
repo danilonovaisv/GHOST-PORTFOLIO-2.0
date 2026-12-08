@@ -1,0 +1,626 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-08",
+  "repository": "danilonovaisv/GHOST-PORTFOLIO-2.0",
+  "ref": "078f1ad56ac70e97fa4ead87cf7c73aa1a07ec2d",
+  "scope": "Inventário do baseline antes da criação da nova skill; fontes documentais lidas de forma seletiva.",
+  "counts": {
+    "agents": 19,
+    "skill_directories": 74,
+    "workflows": 17,
+    "rules": 6,
+    "selected_source_files_read": 29
+  },
+  "agents": [
+    {
+      "id": "AG-00",
+      "name": "project-orchestrator",
+      "path": ".agents/agents/orchestrator.md",
+      "declared_skills": [
+        "portfolio-context",
+        "deployment-validation"
+      ]
+    },
+    {
+      "id": "AG-01",
+      "name": "creative-strategist",
+      "path": ".agents/agents/creative-strategist.md",
+      "declared_skills": [
+        "creative-strategy",
+        "portfolio-context"
+      ]
+    },
+    {
+      "id": "AG-02",
+      "name": "ux-architect",
+      "path": ".agents/agents/ux-architect.md",
+      "declared_skills": [
+        "portfolio-ux-audit",
+        "portfolio-context"
+      ]
+    },
+    {
+      "id": "AG-03",
+      "name": "art-director",
+      "path": ".agents/agents/art-director.md",
+      "declared_skills": [
+        "art-direction",
+        "ghost-design-system"
+      ]
+    },
+    {
+      "id": "AG-04",
+      "name": "design-system-architect",
+      "path": ".agents/agents/design-system-architect.md",
+      "declared_skills": [
+        "ghost-design-system",
+        "component-engineering"
+      ]
+    },
+    {
+      "id": "AG-05",
+      "name": "content-strategist",
+      "path": ".agents/agents/content-strategist.md",
+      "declared_skills": [
+        "case-study-builder",
+        "creative-strategy"
+      ]
+    },
+    {
+      "id": "AG-06",
+      "name": "frontend-architect",
+      "path": ".agents/agents/frontend-architect.md",
+      "declared_skills": [
+        "nextjs-architecture",
+        "component-engineering"
+      ]
+    },
+    {
+      "id": "AG-07",
+      "name": "ui-engineer",
+      "path": ".agents/agents/ui-engineer.md",
+      "declared_skills": [
+        "component-engineering",
+        "ghost-design-system"
+      ]
+    },
+    {
+      "id": "AG-08",
+      "name": "motion-engineer",
+      "path": ".agents/agents/motion-engineer.md",
+      "declared_skills": [
+        "motion-engineering",
+        "ghost-design-system"
+      ]
+    },
+    {
+      "id": "AG-09",
+      "name": "creative-tech-engineer",
+      "path": ".agents/agents/creative-tech-engineer.md",
+      "declared_skills": [
+        "threejs-experience",
+        "motion-engineering"
+      ]
+    },
+    {
+      "id": "AG-10",
+      "name": "backend-engineer",
+      "path": ".agents/agents/backend-engineer.md",
+      "declared_skills": [
+        "nextjs-architecture",
+        "security-review"
+      ]
+    },
+    {
+      "id": "AG-11",
+      "name": "media-pipeline-engineer",
+      "path": ".agents/agents/media-pipeline-engineer.md",
+      "declared_skills": [
+        "media-optimization",
+        "performance-audit"
+      ]
+    },
+    {
+      "id": "AG-12",
+      "name": "seo-engineer",
+      "path": ".agents/agents/seo-engineer.md",
+      "declared_skills": [
+        "seo-optimization",
+        "nextjs-architecture"
+      ]
+    },
+    {
+      "id": "AG-13",
+      "name": "accessibility-auditor",
+      "path": ".agents/agents/accessibility-auditor.md",
+      "declared_skills": [
+        "accessibility-audit",
+        "portfolio-ux-audit"
+      ]
+    },
+    {
+      "id": "AG-14",
+      "name": "performance-auditor",
+      "path": ".agents/agents/performance-auditor.md",
+      "declared_skills": [
+        "performance-audit",
+        "media-optimization"
+      ]
+    },
+    {
+      "id": "AG-15",
+      "name": "security-auditor",
+      "path": ".agents/agents/security-auditor.md",
+      "declared_skills": [
+        "security-review"
+      ]
+    },
+    {
+      "id": "AG-16",
+      "name": "qa-engineer",
+      "path": ".agents/agents/qa-engineer.md",
+      "declared_skills": [
+        "deployment-validation",
+        "visual-regression"
+      ]
+    },
+    {
+      "id": "AG-17",
+      "name": "visual-qa-agent",
+      "path": ".agents/agents/visual-qa-agent.md",
+      "declared_skills": [
+        "visual-regression",
+        "portfolio-ux-audit"
+      ]
+    },
+    {
+      "id": "AG-18",
+      "name": "release-manager",
+      "path": ".agents/agents/release-manager.md",
+      "declared_skills": [
+        "deployment-validation",
+        "security-review"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "path": ".agents/skills/3d-scrollytelling-pack/SKILL.md",
+      "yaml_valid": false,
+      "issue": "YAML de frontmatter inválido: valor com dois-pontos não protegido por aspas."
+    },
+    {
+      "path": ".agents/skills/accessibility-audit/SKILL.md",
+      "yaml_valid": true,
+      "name": "accessibility-audit"
+    },
+    {
+      "path": ".agents/skills/case-study-builder/SKILL.md",
+      "yaml_valid": true,
+      "name": "case-study-builder"
+    },
+    {
+      "path": ".agents/skills/component-engineering/SKILL.md",
+      "yaml_valid": true,
+      "name": "component-engineering"
+    },
+    {
+      "path": ".agents/skills/api-and-interface-design/SKILL.md",
+      "yaml_valid": true,
+      "name": "api-and-interface-design"
+    },
+    {
+      "path": ".agents/skills/constraint-driven-development/SKILL.md",
+      "yaml_valid": true,
+      "name": "constraint-driven-development"
+    },
+    {
+      "path": ".agents/skills/context-engineering/SKILL.md",
+      "yaml_valid": true,
+      "name": "context-engineering"
+    },
+    {
+      "path": ".agents/skills/git-workflow-and-versioning/SKILL.md",
+      "yaml_valid": true,
+      "name": "git-workflow-and-versioning"
+    },
+    {
+      "path": ".agents/skills/background-removal/SKILL.md",
+      "yaml_valid": true,
+      "name": "background-removal"
+    },
+    {
+      "path": ".agents/skills/code-simplification/SKILL.md",
+      "yaml_valid": true,
+      "name": "code-simplification"
+    },
+    {
+      "path": ".agents/skills/frontend-ui-engineering/SKILL.md",
+      "yaml_valid": true,
+      "name": "frontend-ui-engineering"
+    },
+    {
+      "path": ".agents/skills/deployment-validation/SKILL.md",
+      "yaml_valid": true,
+      "name": "deployment-validation"
+    },
+    {
+      "path": ".agents/skills/ghost-design-system/SKILL.md",
+      "yaml_valid": true,
+      "name": "ghost-design-system"
+    },
+    {
+      "path": ".agents/skills/art-direction/SKILL.md",
+      "yaml_valid": true,
+      "name": "art-direction"
+    },
+    {
+      "path": ".agents/skills/documentation-and-adrs/SKILL.md",
+      "yaml_valid": true,
+      "name": "documentation-and-adrs"
+    },
+    {
+      "path": ".agents/skills/browser-testing-with-devtools/SKILL.md",
+      "yaml_valid": true,
+      "name": "browser-testing-with-devtools"
+    },
+    {
+      "path": ".agents/skills/interview-me/SKILL.md",
+      "yaml_valid": true,
+      "name": "interview-me"
+    },
+    {
+      "path": ".agents/skills/gemini-omni/SKILL.md",
+      "yaml_valid": true,
+      "name": "gemini-omni"
+    },
+    {
+      "path": ".agents/skills/design-taste-frontend/SKILL.md",
+      "yaml_valid": true,
+      "name": "design-taste-frontend"
+    },
+    {
+      "path": ".agents/skills/media-optimization/SKILL.md",
+      "yaml_valid": true,
+      "name": "media-optimization"
+    },
+    {
+      "path": ".agents/skills/image-upscaling/SKILL.md",
+      "yaml_valid": true,
+      "name": "image-upscaling"
+    },
+    {
+      "path": ".agents/skills/google-flow-scripting/SKILL.md",
+      "yaml_valid": true,
+      "name": "google-flow-scripting"
+    },
+    {
+      "path": ".agents/skills/face-swap/SKILL.md",
+      "yaml_valid": true,
+      "name": "face-swap"
+    },
+    {
+      "path": ".agents/skills/character-sheet-studio/SKILL.md",
+      "yaml_valid": true,
+      "name": "character-sheet-studio"
+    },
+    {
+      "path": ".agents/skills/portfolio-context/SKILL.md",
+      "yaml_valid": true,
+      "name": "portfolio-context"
+    },
+    {
+      "path": ".agents/skills/deprecation-and-migration/SKILL.md",
+      "yaml_valid": true,
+      "name": "deprecation-and-migration"
+    },
+    {
+      "path": ".agents/skills/image-generation/SKILL.md",
+      "yaml_valid": true,
+      "name": "image-generation"
+    },
+    {
+      "path": ".agents/skills/incremental-implementation/SKILL.md",
+      "yaml_valid": true,
+      "name": "incremental-implementation"
+    },
+    {
+      "path": ".agents/skills/music-generation/SKILL.md",
+      "yaml_valid": true,
+      "name": "music-generation"
+    },
+    {
+      "path": ".agents/skills/image-editing/SKILL.md",
+      "yaml_valid": true,
+      "name": "image-editing"
+    },
+    {
+      "path": ".agents/skills/idea-refine/SKILL.md",
+      "yaml_valid": true,
+      "name": "idea-refine"
+    },
+    {
+      "path": ".agents/skills/observability-and-instrumentation/SKILL.md",
+      "yaml_valid": true,
+      "name": "observability-and-instrumentation"
+    },
+    {
+      "path": ".agents/skills/omni-1-2-flash-video-prompts/SKILL.md",
+      "yaml_valid": true,
+      "name": "omni-1-2-flash-video-prompts"
+    },
+    {
+      "path": ".agents/skills/nextjs-architecture/SKILL.md",
+      "yaml_valid": true,
+      "name": "nextjs-architecture"
+    },
+    {
+      "path": ".agents/skills/ci-cd-and-automation/SKILL.md",
+      "yaml_valid": true,
+      "name": "ci-cd-and-automation"
+    },
+    {
+      "path": ".agents/skills/lyrics-generation/SKILL.md",
+      "yaml_valid": true,
+      "name": "lyrics-generation"
+    },
+    {
+      "path": ".agents/skills/sound-effects/SKILL.md",
+      "yaml_valid": true,
+      "name": "sound-effects"
+    },
+    {
+      "path": ".agents/skills/security-review/SKILL.md",
+      "yaml_valid": true,
+      "name": "security-review"
+    },
+    {
+      "path": ".agents/skills/omni-flash-video/SKILL.md",
+      "yaml_valid": true,
+      "name": "omni-flash-video"
+    },
+    {
+      "path": ".agents/skills/seo-optimization/SKILL.md",
+      "yaml_valid": true,
+      "name": "seo-optimization"
+    },
+    {
+      "path": ".agents/skills/security-and-hardening/SKILL.md",
+      "yaml_valid": true,
+      "name": "security-and-hardening"
+    },
+    {
+      "path": ".agents/skills/doubt-driven-development/SKILL.md",
+      "yaml_valid": true,
+      "name": "doubt-driven-development"
+    },
+    {
+      "path": ".agents/skills/planning-and-task-breakdown/SKILL.md",
+      "yaml_valid": true,
+      "name": "planning-and-task-breakdown"
+    },
+    {
+      "path": ".agents/skills/motion-engineering/SKILL.md",
+      "yaml_valid": true,
+      "name": "motion-engineering"
+    },
+    {
+      "path": ".agents/skills/debugging-and-error-recovery/SKILL.md",
+      "yaml_valid": true,
+      "name": "debugging-and-error-recovery"
+    },
+    {
+      "path": ".agents/skills/portfolio-ux-audit/SKILL.md",
+      "yaml_valid": true,
+      "name": "portfolio-ux-audit"
+    },
+    {
+      "path": ".agents/skills/source-driven-development/SKILL.md",
+      "yaml_valid": true,
+      "name": "source-driven-development"
+    },
+    {
+      "path": ".agents/skills/visual-regression/SKILL.md",
+      "yaml_valid": true,
+      "name": "visual-regression"
+    },
+    {
+      "path": ".agents/skills/premiere-pro-mcp/SKILL.md",
+      "yaml_valid": true,
+      "name": "premiere-pro-mcp"
+    },
+    {
+      "path": ".agents/skills/google-flow-veo3-continuity/SKILL.md",
+      "yaml_valid": true,
+      "name": "google-flow-veo3-continuity"
+    },
+    {
+      "path": ".agents/skills/text-to-speech/SKILL.md",
+      "yaml_valid": true,
+      "name": "text-to-speech"
+    },
+    {
+      "path": ".agents/skills/scripting-and-storyboarding/SKILL.md",
+      "yaml_valid": true,
+      "name": "scripting-and-storyboarding"
+    },
+    {
+      "path": ".agents/skills/ui-design-system/SKILL.md",
+      "yaml_valid": true,
+      "name": "ui-design-system"
+    },
+    {
+      "path": ".agents/skills/song-generation/SKILL.md",
+      "yaml_valid": true,
+      "name": "song-generation"
+    },
+    {
+      "path": ".agents/skills/scroll-craft/SKILL.md",
+      "yaml_valid": true,
+      "name": "scroll-craft"
+    },
+    {
+      "path": ".agents/skills/spec-driven-development/SKILL.md",
+      "yaml_valid": true,
+      "name": "spec-driven-development"
+    },
+    {
+      "path": ".agents/skills/code-review-and-quality/SKILL.md",
+      "yaml_valid": true,
+      "name": "code-review-and-quality"
+    },
+    {
+      "path": ".agents/skills/speech-to-text/SKILL.md",
+      "yaml_valid": true,
+      "name": "speech-to-text"
+    },
+    {
+      "path": ".agents/skills/video-storyboard/SKILL.md",
+      "yaml_valid": true,
+      "name": "video-storyboard"
+    },
+    {
+      "path": ".agents/skills/performance-audit/SKILL.md",
+      "yaml_valid": true,
+      "name": "performance-audit"
+    },
+    {
+      "path": ".agents/skills/test-driven-development/SKILL.md",
+      "yaml_valid": true,
+      "name": "test-driven-development"
+    },
+    {
+      "path": ".agents/skills/using-agent-skills/SKILL.md",
+      "yaml_valid": true,
+      "name": "using-agent-skills"
+    },
+    {
+      "path": ".agents/skills/shipping-and-launch/SKILL.md",
+      "yaml_valid": true,
+      "name": "shipping-and-launch"
+    },
+    {
+      "path": ".agents/skills/veo3-1-first-last-frame-to-video/SKILL.md",
+      "yaml_valid": true,
+      "name": "veo3-1-first-last-frame-to-video"
+    },
+    {
+      "path": ".agents/skills/threejs-experience/SKILL.md",
+      "yaml_valid": true,
+      "name": "threejs-experience"
+    },
+    {
+      "path": ".agents/skills/design-system/SKILL.md",
+      "yaml_valid": true,
+      "name": "design-system"
+    },
+    {
+      "path": ".agents/skills/voice-generation/SKILL.md",
+      "yaml_valid": true,
+      "name": "voice-generation"
+    },
+    {
+      "path": ".agents/skills/prompts-omni-1-2-flash/SKILL.md",
+      "yaml_valid": false,
+      "issue": "YAML de frontmatter inválido: valor com dois-pontos não protegido por aspas."
+    },
+    {
+      "path": ".agents/skills/performance-optimization/SKILL.md",
+      "yaml_valid": true,
+      "name": "performance-optimization"
+    },
+    {
+      "path": ".agents/skills/veo3-cinematic-prompt-generator/SKILL.md",
+      "yaml_valid": false,
+      "issue": "YAML de frontmatter inválido: valor com dois-pontos não protegido por aspas."
+    },
+    {
+      "path": ".agents/skills/video-generation/SKILL.md",
+      "yaml_valid": true,
+      "name": "video-generation"
+    },
+    {
+      "path": ".agents/skills/video-editing/SKILL.md",
+      "yaml_valid": true,
+      "name": "video-editing"
+    },
+    {
+      "path": ".agents/skills/creative-strategy/SKILL.md",
+      "yaml_valid": true,
+      "name": "creative-strategy"
+    },
+    {
+      "path": ".agents/skills/premiere-video-optimizer/SKILL.md",
+      "yaml_valid": true,
+      "name": "premiere-video-optimizer"
+    }
+  ],
+  "extra_skill_file": {
+    "path": ".agents/skills/SKILL.md",
+    "name": "video-generation",
+    "issue": "Arquivo avulso duplicado; não representa um diretório adicional de skill."
+  },
+  "workflows": [
+    ".agents/workflows/00-project-onboarding.md",
+    ".agents/workflows/01-discovery.md",
+    ".agents/workflows/02-creative-strategy.md",
+    ".agents/workflows/03-ux-architecture.md",
+    ".agents/workflows/04-design-system.md",
+    ".agents/workflows/05-prototyping.md",
+    ".agents/workflows/06-frontend-development.md",
+    ".agents/workflows/07-backend-development.md",
+    ".agents/workflows/08-motion-development.md",
+    ".agents/workflows/09-content-migration.md",
+    ".agents/workflows/10-performance-audit.md",
+    ".agents/workflows/11-accessibility-audit.md",
+    ".agents/workflows/12-visual-qa.md",
+    ".agents/workflows/13-pre-release.md",
+    ".agents/workflows/14-deployment.md",
+    ".agents/workflows/gerar-midia.md",
+    ".agents/workflows/veo3-single-take.md"
+  ],
+  "rules": [
+    ".agents/rules/architecture-rules.md",
+    ".agents/rules/coding-rules.md",
+    ".agents/rules/design-rules.md",
+    ".agents/rules/global-rules.md",
+    ".agents/rules/quality-rules.md",
+    ".agents/rules/security-rules.md"
+  ],
+  "selected_source_files_read": [
+    ".context/COMPONENT-ARCHITECTURE.md",
+    ".context/CONTENT-STRATEGY.md",
+    ".context/CREATIVE-DIRECTION.md",
+    ".context/DECISION-LOG.md",
+    ".context/DESIGN-SYSTEM.md",
+    ".context/INFORMATION-ARCHITECTURE.md",
+    ".context/MEDIA-ARCHITECTURE.md",
+    ".context/PROJECT-BRIEF.md",
+    ".context/PROJECT-CONSTITUTION.md",
+    ".context/QUALITY-GATES.md",
+    ".context/TECHNICAL-ARCHITECTURE.md",
+    ".context/active-state.md",
+    ".specify/memory/constitution.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md",
+    "docs/architecture/ARCHITECTURE-DECISIONS.md",
+    "docs/discovery/05-CONTINUITY-DECISIONS.md",
+    "docs/discovery/08-PORTFOLIO-2.0-REQUIREMENTS.md",
+    "docs/discovery/09-OPEN-QUESTIONS.md",
+    "docs/discovery/10-DISCOVERY-SIGNOFF.md",
+    "docs/implementation/IMPLEMENTATION-ROADMAP.md",
+    "docs/implementation/PHASE-09-REVIEW.md",
+    "next.config.ts",
+    "package.json",
+    "src/config/motion.ts",
+    "tests/unit/content-schema.test.ts",
+    "tsconfig.json",
+    "vitest.config.ts"
+  ],
+  "limitations": [
+    "Inventário de caminhos não significa leitura de todos os documentos históricos.",
+    "Metadados de skills não garantem disponibilidade das ferramentas citadas.",
+    "Os três erros YAML são preexistentes e não foram corrigidos nesta entrega."
+  ]
+}
