@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import Link from 'next/link';
 import {
   ArrowUpRight,
@@ -175,15 +175,18 @@ const BENTO_CLASSES = [
 
 export function HomeFeaturedProjectsBento() {
   const { locale, t } = useLocale();
-  const baseFeatured = getHomeFeaturedProjects();
+  const baseFeatured = useMemo(() => getHomeFeaturedProjects(), []);
   const [featuredList, setFeaturedList] =
     useState<ProjectRecord[]>(baseFeatured);
 
   useEffect(() => {
     // Randomize order of the 3-5 Admin-selected featured cards on each client visit (Block D2)
-    const randomSeed = Math.floor(Math.random() * 100000) + 1;
-    setFeaturedList(shuffleProjectsWithSeed(baseFeatured, randomSeed));
-  }, []);
+    const frameId = window.requestAnimationFrame(() => {
+      const randomSeed = Math.floor(Math.random() * 100000) + 1;
+      setFeaturedList(shuffleProjectsWithSeed(baseFeatured, randomSeed));
+    });
+    return () => window.cancelAnimationFrame(frameId);
+  }, [baseFeatured]);
 
   const handleManualReshuffle = () => {
     const randomSeed = Math.floor(Math.random() * 100000) + 1;

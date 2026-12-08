@@ -24,15 +24,18 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>('pt');
 
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved === 'pt' || saved === 'en') {
-        setLocaleState(saved);
-        document.documentElement.lang = saved === 'pt' ? 'pt-BR' : 'en';
+    const frameId = window.requestAnimationFrame(() => {
+      try {
+        const saved = window.localStorage.getItem(STORAGE_KEY);
+        if (saved === 'pt' || saved === 'en') {
+          setLocaleState(saved);
+          document.documentElement.lang = saved === 'pt' ? 'pt-BR' : 'en';
+        }
+      } catch {
+        // Ignore storage restriction in private browsing
       }
-    } catch {
-      // Ignore storage restriction in private browsing
-    }
+    });
+    return () => window.cancelAnimationFrame(frameId);
   }, []);
 
   const setLocale = useCallback((next: Locale) => {

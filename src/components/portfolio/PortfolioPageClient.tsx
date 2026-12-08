@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { Sparkles, Shuffle } from 'lucide-react';
 import {
@@ -39,25 +39,31 @@ export function PortfolioPageClient() {
   const [activeCategory, setActiveCategory] = useState<PortfolioCategoryId>(
     isValidInitial && initialCategoryParam ? initialCategoryParam : 'all'
   );
+  const [prevInitialCategory, setPrevInitialCategory] =
+    useState(initialCategoryParam);
 
-  const allProjects = getAllProjects();
-  const baseFeatured = getPortfolioFeaturedProjects();
-  const [randomizedFeatured, setRandomizedFeatured] =
-    useState<ProjectRecord[]>(baseFeatured);
-
-  useEffect(() => {
-    const seed = Math.floor(Math.random() * 100000) + 1;
-    setRandomizedFeatured(shuffleProjectsWithSeed(baseFeatured, seed));
-  }, []);
-
-  useEffect(() => {
+  if (initialCategoryParam !== prevInitialCategory) {
+    setPrevInitialCategory(initialCategoryParam);
     if (
       initialCategoryParam &&
       PORTFOLIO_CATEGORIES.some((c) => c.id === initialCategoryParam)
     ) {
       setActiveCategory(initialCategoryParam);
     }
-  }, [initialCategoryParam]);
+  }
+
+  const allProjects = getAllProjects();
+  const baseFeatured = useMemo(() => getPortfolioFeaturedProjects(), []);
+  const [randomizedFeatured, setRandomizedFeatured] =
+    useState<ProjectRecord[]>(baseFeatured);
+
+  useEffect(() => {
+    const frameId = window.requestAnimationFrame(() => {
+      const seed = Math.floor(Math.random() * 100000) + 1;
+      setRandomizedFeatured(shuffleProjectsWithSeed(baseFeatured, seed));
+    });
+    return () => window.cancelAnimationFrame(frameId);
+  }, [baseFeatured]);
 
   const handleSelectCategory = (catId: PortfolioCategoryId) => {
     setActiveCategory(catId);
