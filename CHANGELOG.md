@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Reduced motion — 2026-12-08
+
+- Home ganha Ghost estático com título legível e reprodução manual dos dois vídeos sob movimento reduzido.
+- Sobre ganha leitura sequencial dos seis momentos e reprodução opcional. A abertura fixa e os caminhos do filme e do pôster foram restaurados no modo normal.
+- Realces decorativos de ponteiro respeitam a preferência nos cartões de projeto e na faixa de marcas.
+
 ### Added — 2026-12-08
 
 - Skill `project-2-0-orchestration` com fluxo PREVC, plano/aprovação, delegação aos

@@ -182,3 +182,13 @@
   do alias mantém a possibilidade de restaurar os bytes originais sem reconstrução.
 - **Approval Gate:** A criação/materialização da skill foi solicitada pelo usuário;
   merge, publicação e alteração das decisões anteriores de runtime não estão incluídos.
+
+### ADR-09-12: Reduced motion na Home e em Sobre
+
+- **Status:** `ACCEPTED`, conforme o plano GHOST-RM-01, revisão 1, aprovado em 08/12/2026.
+- **Contexto:** A regra CSS já desativava a rolagem suave sob `reduce`. O Ghost e o vídeo de Sobre ainda reagiam ao ponteiro e à rolagem. Na Home, ambos os vídeos mantinham a fonte e o autoplay desde a primeira renderização.
+- **Decisão:** Compartilhar a leitura de `prefers-reduced-motion` por `useSyncExternalStore`, renderizando a versão estática durante a hidratação. Em `reduce`, preservar o Ghost e os seis momentos de Sobre em fluxo de leitura. Anexar fontes de vídeo somente após ação explícita. Em `no-preference`, manter a interação da Home e restaurar a abertura fixa de Sobre com os três arquivos versionados existentes.
+- **Alternativas consideradas:** Uma media query sozinha não cancela loops em JavaScript nem adia a fonte dos vídeos. Montar os dois modos simultaneamente duplicaria a narrativa e complicaria a ordem de foco. A decisão permite as duas apresentações com uma única fonte de dados editoriais.
+- **Consequências:** A experiência normal se ativa após a hidratação. A troca da preferência reaplica o layout de Sobre e preserva a posição editorial. O recorte horizontal por `clip` é restrito à página com a abertura de Sobre.
+- **Blueprint:** [Política de movimento](../../.context/DESIGN-SYSTEM.md#53-motion-constraints--reduced-motion-mandate), [carregamento de mídia](../../.context/MEDIA-ARCHITECTURE.md#3-adaptive-video-pipeline-adaptivevideo) e [abertura de Sobre](../../public/sobre-images/sobre_scrollytelling_blueprint.md#comportamento-no-site).
+- **Reversão:** Reverter os commits da revisão na branch, preservando os arquivos de mídia versionados.

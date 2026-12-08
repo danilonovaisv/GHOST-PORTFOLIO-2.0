@@ -13,6 +13,12 @@
 
 ---
 
+## Comportamento no site
+
+- Em `no-preference`, a abertura permanece fixa durante a leitura dos seis momentos. A posição da rolagem seleciona o trecho do filme nos dois sentidos. Os MP4 desktop e mobile e o pôster são servidos de `99-archive/`. Quando o filme falha, a narrativa continua disponível sobre o fundo estático.
+- Em `reduce`, os mesmos seis momentos ficam em sequência no fluxo da página. A origem continua acessível em `#about-origin` e o CTA aponta para `#o-que-eu-faco`. O filme começa após a ação no controle de reprodução, com o pôster visível até então. Redimensionar a página durante uma reprodução preserva o vídeo aberto e o foco.
+- A troca de preferência em uma página aberta realinha a posição da leitura. A edição dos textos dos dois modos segue o mesmo registro em `src/components/sobre/sobreScrollytellingData.ts`.
+
 ### 1. Diagnóstico & Auditoria do Conteúdo Atual
 
 A auditoria cruzou **100% do conteúdo ao vivo em produção** (`https://portfoliodanilo.com/sobre`) com os arquivos locais do repositório (`SobrePageClient.tsx`, `profile.ts`, `i18n.ts`, `hero-manifesto.md`, `origem-criativa.md`) e com os assets reais adicionados em [`public/sobre-images/`](file:///Users/danilonovais/GHOST-PORTFOLIO-2.0/public/sobre-images).

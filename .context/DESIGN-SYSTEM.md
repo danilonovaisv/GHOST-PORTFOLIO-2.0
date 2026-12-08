@@ -101,3 +101,5 @@ export const GHOST_EASE_AMBIENT = [0.17, 0.55, 0.55, 1] as const;  // Background
 - **Forbidden Content Properties:** Bouncy springs, `scale > 1.03`, `rotate` on cards, or horizontal scroll-jacking that traps vertical scrolling.
 - **`prefers-reduced-motion: reduce`:** Automatically disables `translateY`, `blur`, parallax, and continuous WebGL loops, reducing all transitions to instant or `200ms` opacity crossfades.
 
+Home keeps the Ghost static above the headline and starts both editorial videos on request. Sobre places its six moments in document order with the film available through an explicit playback control. Both use the reduced presentation during hydration until the browser preference is available. Decorative hover movement runs only in `no-preference`. See [ADR-09-12](../docs/architecture/ARCHITECTURE-DECISIONS.md#adr-09-12-reduced-motion-na-home-e-em-sobre).
+

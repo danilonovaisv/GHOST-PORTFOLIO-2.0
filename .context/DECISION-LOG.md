@@ -9,6 +9,7 @@
 | **ADR-005** | 2026-11-12 | Logical 19-Agent Role Architecture with Selective Activation | Define 19 specialized agent personas organized in 4 tiers, activated on-demand by the Project Orchestrator rather than running 19 concurrent processes. | **PROPOSED (Gate 09)** |
 | **ADR-006** | 2026-11-12 | Unified `.agents/` Intelligence with Thin IDE Adapters | Store all canonical agents, skills, rules, and workflows in `.agents/` and `.context/`, exposing thin root pointer files (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursorrules`, `.codex/`). | **PROPOSED (Gate 09)** |
 | **ADR-09-11** | 2026-12-08 | Orquestração de mudanças por skill canônica | Propor `project-2-0-orchestration` em `.agents/skills`, adaptadores por symlink, mapa de perfis existentes e gates com evidências. Implementação entregue em branch de revisão; não altera decisões anteriores de runtime. | **PROPOSED — tooling pronto para revisão** |
+| **ADR-09-12** | 2026-12-08 | Reduced motion na Home e em Sobre | Renderizar a experiência estática no HTML inicial e aplicar a preferência do navegador em tempo de execução. Usar reprodução explícita em `reduce` e os mesmos dados editoriais nos dois modos de Sobre. | **ACCEPTED — plano GHOST-RM-01, revisão 1** |
 
 O detalhamento de `ADR-09-11` está em `docs/architecture/ARCHITECTURE-DECISIONS.md`;
 o blueprint da implementação está em `docs/implementation/PROJECT-2-0-ORCHESTRATION.md`.

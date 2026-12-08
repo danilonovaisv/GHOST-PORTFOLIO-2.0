@@ -39,6 +39,8 @@ Video-heavy portfolios frequently fail Core Web Vitals due to simultaneous video
 3. **Hover Preview Throttling (Desktop Portfolio Cards):**
    - Hovering a project card triggers video playback after a `120ms` intent debounce, cancelling immediately on pointer leave.
 
+For the editorial videos on Home and Sobre, `reduce` renders without a video source until the visitor activates playback. Home has a static brand treatment and Sobre uses its local poster. Sobre's normal mode is a scroll-driven video with a responsive local source. The desktop MP4, mobile MP4 and poster are versioned under `public/sobre-images/99-archive/`. See the [Sobre blueprint](../public/sobre-images/sobre_scrollytelling_blueprint.md#comportamento-no-site).
+
 ---
 
 ## 4. WebGL & Three.js Performance Budget (`<WebGLBoundary />`)
