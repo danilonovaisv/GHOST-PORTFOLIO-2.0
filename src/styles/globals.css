@@ -105,6 +105,12 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Keep the viewport as the scroll container for the pinned About introduction. */
+html:has(#sobre-hero-heading),
+body:has(#sobre-hero-heading) {
+  overflow-x: clip;
+}
+
 /* Standard Responsive Grid (.std-grid) */
 .std-grid {
   width: 100%;

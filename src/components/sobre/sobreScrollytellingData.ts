@@ -43,9 +43,9 @@ export interface ScrollytellingMoment {
 }
 
 export const SOBRE_SCRUB_MEDIA = {
-  desktopVideo: '/sobre-images/video-sobre-scrub-desktop.mp4',
-  mobileVideo: '/sobre-images/video-sobre-scrub-mobile.mp4',
-  poster: '/sobre-images/video-sobre-poster.jpg',
+  desktopVideo: '/sobre-images/99-archive/video-sobre-scrub-desktop.mp4',
+  mobileVideo: '/sobre-images/99-archive/video-sobre-scrub-mobile.mp4',
+  poster: '/sobre-images/99-archive/video-sobre-poster.jpg',
 } as const;
 
 /**
