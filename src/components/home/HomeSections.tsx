@@ -1,15 +1,18 @@
 'use client';
 
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef, useMemo } from 'react';
 import Link from 'next/link';
 import {
   ArrowUpRight,
+  Pause,
+  Play,
   Volume2,
   VolumeX,
   Sparkles,
   Shuffle,
 } from 'lucide-react';
 import { useLocale } from '@/providers/LocaleProvider';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { R2_MEDIA_ASSETS } from '@/lib/data/profile';
 import {
   getHomeFeaturedProjects,
@@ -17,17 +20,33 @@ import {
 } from '@/lib/data/projects';
 import type { ProjectRecord } from '@/lib/validation/content-schema';
 
-/**
- * 1. VIDEO MANIFESTO SECTION (Preserved in canonical sequence after Hero)
- */
-export function VideoManifestoSection() {
+type HomeVideoProps = {
+  src: string;
+  title: string;
+  vignette: string;
+  children?: React.ReactNode;
+};
+
+function HomeVideo({ src, title, vignette, children }: HomeVideoProps) {
   const { t } = useLocale();
+  const reducedMotion = useReducedMotion();
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [isMuted, setIsMuted] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [hasRequestedPlayback, setHasRequestedPlayback] = useState(false);
+  const [hasError, setHasError] = useState(false);
+
+  useLayoutEffect(() => {
+    const video = videoRef.current;
+    if (reducedMotion && video && video.networkState !== HTMLMediaElement.NETWORK_EMPTY) {
+      video.pause();
+      video.load();
+    }
+  }, [reducedMotion]);
 
   useEffect(() => {
     const videoEl = videoRef.current;
-    if (!videoEl) return;
+    if (!children || !videoEl) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -35,7 +54,6 @@ export function VideoManifestoSection() {
         if (!entry) return;
         if (!entry.isIntersecting) {
           videoEl.muted = true;
-          setIsMuted(true);
         }
       },
       { threshold: 0.2 }
@@ -43,14 +61,120 @@ export function VideoManifestoSection() {
 
     observer.observe(videoEl);
     return () => observer.disconnect();
-  }, []);
+  }, [children]);
 
-  const toggleMute = () => {
-    const videoEl = videoRef.current;
-    if (!videoEl) return;
-    videoEl.muted = !videoEl.muted;
-    setIsMuted(videoEl.muted);
+  const togglePlayback = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (!video.paused) {
+      video.pause();
+      return;
+    }
+
+    setHasRequestedPlayback(true);
+    setHasError(false);
+    if (!video.hasAttribute('src')) {
+      video.src = src;
+    } else if (hasError) {
+      video.load();
+    }
+
+    void video.play().catch((error: unknown) => {
+      if (
+        videoRef.current === video &&
+        video.hasAttribute('src') &&
+        !(error instanceof DOMException && error.name === 'AbortError')
+      ) {
+        setHasError(true);
+      }
+    });
   };
+  const playbackLabel = hasError
+    ? t.home.media.retry
+    : isPlaying ? t.home.media.pause : t.home.media.play;
+  const audioLabel = isMuted ? t.home.media.unmute : t.home.media.mute;
+  const controlClass = 'size-12 shrink-0 items-center justify-center rounded-full border border-white/20 bg-void-black/85 text-white transition-colors hover:border-ghost-cyan focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ghost-cyan';
+  // Keep a focused control visible until blur when switching motion preferences.
+  const playbackVisibility = reducedMotion || hasRequestedPlayback || hasError
+    ? 'inline-flex'
+    : 'hidden focus:inline-flex';
+  const audioVisibility = !reducedMotion || hasRequestedPlayback ? 'inline-flex' : 'hidden focus:inline-flex';
+
+  return (
+    <>
+      {reducedMotion && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-radial from-brand-blue/35 via-abyss-mid to-void-black"
+        />
+      )}
+      <video
+        ref={videoRef}
+        src={reducedMotion ? undefined : src}
+        autoPlay={!reducedMotion && !hasRequestedPlayback}
+        loop={!reducedMotion}
+        muted={isMuted}
+        playsInline
+        preload={reducedMotion ? 'none' : 'metadata'}
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+        onEnded={() => setIsPlaying(false)}
+        onEmptied={() => {
+          setIsPlaying(false);
+          setHasError(false);
+        }}
+        onError={(event) => {
+          setIsPlaying(false);
+          if (event.currentTarget.hasAttribute('src')) setHasError(true);
+        }}
+        onVolumeChange={(event) => setIsMuted(event.currentTarget.muted)}
+        className="relative h-full w-full object-cover"
+      />
+
+      <div aria-hidden="true" className={vignette} />
+
+      <div className={children
+        ? 'absolute inset-x-6 bottom-6 flex flex-wrap items-end justify-between gap-3 md:inset-x-12 md:bottom-12'
+        : 'absolute inset-x-6 bottom-6 flex justify-end'}>
+        {children}
+        <div className="ml-auto flex items-center gap-2">
+          {hasError && (
+            <span role="status" className="text-small text-text-primary">
+              {t.home.media.error}
+            </span>
+          )}
+          <button
+            type="button"
+            onClick={togglePlayback}
+            aria-label={`${playbackLabel}: ${title}`}
+            title={playbackLabel}
+            className={`${controlClass} ${playbackVisibility}`}
+          >
+            {isPlaying ? <Pause size={20} aria-hidden="true" /> : <Play size={20} aria-hidden="true" />}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              const video = videoRef.current;
+              if (video) video.muted = !video.muted;
+            }}
+            aria-label={`${audioLabel}: ${title}`}
+            title={audioLabel}
+            className={`${controlClass} ${audioVisibility}`}
+          >
+            {isMuted ? <VolumeX size={20} aria-hidden="true" /> : <Volume2 size={20} aria-hidden="true" />}
+          </button>
+        </div>
+      </div>
+    </>
+  );
+}
+
+/**
+ * 1. VIDEO MANIFESTO SECTION (Preserved in canonical sequence after Hero)
+ */
+export function VideoManifestoSection() {
+  const { t } = useLocale();
 
   return (
     <section
@@ -58,21 +182,12 @@ export function VideoManifestoSection() {
       aria-label={t.home.manifestoTitle}
       className="relative w-full aspect-video max-h-[88vh] overflow-hidden bg-[#040013] border-y border-white/10"
     >
-      <video
-        ref={videoRef}
+      <HomeVideo
         src={R2_MEDIA_ASSETS.homeManifestoDesktopVideo}
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload="metadata"
-        className="h-full w-full object-cover"
-      />
-
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_120%_at_70%_30%,rgba(4,0,19,0)_0%,rgba(4,0,19,0.55)_70%,rgba(4,0,19,0.82)_100%)]" />
-
-      <div className="absolute bottom-6 left-6 right-6 md:bottom-12 md:left-12 md:right-12 flex items-end justify-between gap-4">
-        <div>
+        title={t.home.manifestoTitle}
+        vignette="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_120%_at_70%_30%,rgba(4,0,19,0)_0%,rgba(4,0,19,0.55)_70%,rgba(4,0,19,0.82)_100%)]"
+      >
+        <div className="min-w-0">
           <p className="text-micro-mono text-[#4fe6ff] mb-1">
             {t.home.manifestoSubtitle}
           </p>
@@ -80,20 +195,7 @@ export function VideoManifestoSection() {
             {t.home.manifestoTitle}
           </h2>
         </div>
-
-        <button
-          type="button"
-          onClick={toggleMute}
-          aria-label={isMuted ? 'Ativar áudio' : 'Silenciar áudio'}
-          className="inline-flex items-center justify-center h-12 w-12 rounded-full bg-[#040013]/85 border border-white/20 text-white hover:border-[#4fe6ff] transition-colors"
-        >
-          {isMuted ? (
-            <VolumeX className="h-5 w-5" />
-          ) : (
-            <Volume2 className="h-5 w-5 text-[#4fe6ff]" />
-          )}
-        </button>
-      </div>
+      </HomeVideo>
     </section>
   );
 }
@@ -133,7 +235,7 @@ export function HomePortfolioShowcaseSection() {
                     src={stripe.thumbUrl}
                     alt={stripe.title[locale]}
                     loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
                   />
                 </div>
                 <h3 className="text-h1 font-bold text-white group-hover:text-[#4fe6ff] transition-colors">
@@ -142,7 +244,7 @@ export function HomePortfolioShowcaseSection() {
               </div>
 
               <span className="inline-flex items-center justify-center h-12 w-12 rounded-full bg-[#0048ff] group-hover:bg-[#8705f2] text-white transition-all">
-                <ArrowUpRight className="h-5 w-5 transition-transform group-hover:rotate-12" />
+                <ArrowUpRight className="h-5 w-5 transition-transform motion-safe:group-hover:rotate-12" />
               </span>
             </Link>
           ))}
@@ -235,7 +337,7 @@ export function HomeFeaturedProjectsBento() {
                   src={project.coverLandscapeUrl}
                   alt={project.title[locale]}
                   loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover opacity-65 group-hover:opacity-80 transition-all duration-700 group-hover:-translate-y-0.5"
+                  className="absolute inset-0 h-full w-full object-cover opacity-65 group-hover:opacity-80 transition-all duration-700 motion-safe:group-hover:-translate-y-0.5"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#040013] via-[#040013]/45 to-transparent" />
 
@@ -293,8 +395,6 @@ export function HomeFeaturedProjectsBento() {
  */
 export function HomeSecondImpactVideoSection() {
   const { t } = useLocale();
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [isMuted, setIsMuted] = useState(true);
 
   return (
     <section
@@ -315,34 +415,11 @@ export function HomeSecondImpactVideoSection() {
         </div>
 
         <div className="relative aspect-video w-full overflow-hidden rounded-3xl border border-[#0048ff]/40 bg-[#08031f] shadow-2xl shadow-[#0048ff]/15">
-          <video
-            ref={videoRef}
+          <HomeVideo
             src={R2_MEDIA_ASSETS.homeSecondImpactVideo}
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
-            className="h-full w-full object-cover"
+            title={t.home.impactVideoTitle}
+            vignette="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040013]/80 via-transparent to-transparent"
           />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040013]/80 via-transparent to-transparent" />
-
-          <button
-            type="button"
-            onClick={() => {
-              if (!videoRef.current) return;
-              videoRef.current.muted = !videoRef.current.muted;
-              setIsMuted(videoRef.current.muted);
-            }}
-            aria-label={isMuted ? 'Ativar áudio' : 'Silenciar áudio'}
-            className="absolute bottom-6 right-6 inline-flex items-center justify-center h-12 w-12 rounded-full bg-[#040013]/85 border border-white/20 text-white hover:border-[#4fe6ff] transition-colors"
-          >
-            {isMuted ? (
-              <VolumeX className="h-5 w-5" />
-            ) : (
-              <Volume2 className="h-5 w-5 text-[#4fe6ff]" />
-            )}
-          </button>
         </div>
       </div>
     </section>

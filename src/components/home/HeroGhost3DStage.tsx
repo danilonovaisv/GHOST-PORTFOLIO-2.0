@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { ArrowDownRight, Sparkles } from 'lucide-react';
 import { useLocale } from '@/providers/LocaleProvider';
 import { WebGLBoundary } from '@/components/three/WebGLBoundary';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 /**
  * HERO - HOME 3D Luminescent Ghost Stage (Discovery Block B1):
@@ -14,33 +15,45 @@ import { WebGLBoundary } from '@/components/three/WebGLBoundary';
  */
 export function HeroGhost3DStage() {
   const { t } = useLocale();
+  const reducedMotion = useReducedMotion();
   const stageRef = useRef<HTMLElement | null>(null);
-  // Target and smoothed offset in pixels from the exact center of the headline
+  const ghostRef = useRef<HTMLDivElement | null>(null);
+  const animationFrame = useRef<number | null>(null);
   const targetOffset = useRef({ x: 0, y: 0 });
-  const [ghostOffset, setGhostOffset] = useState({ x: 0, y: 0 });
-  const [hasInteracted, setHasInteracted] = useState(false);
+  const currentOffset = useRef({ x: 0, y: 0 });
 
-  useEffect(() => {
-    let rafId = 0;
-    const current = { x: 0, y: 0 };
+  useEffect(
+    () => () => {
+      if (animationFrame.current !== null) {
+        window.cancelAnimationFrame(animationFrame.current);
+        animationFrame.current = null;
+      }
+      targetOffset.current = { x: 0, y: 0 };
+      currentOffset.current = { x: 0, y: 0 };
+    },
+    [reducedMotion]
+  );
 
-    const tick = () => {
-      current.x += (targetOffset.current.x - current.x) * 0.11;
-      current.y += (targetOffset.current.y - current.y) * 0.11;
-      setGhostOffset({
-        x: Math.round(current.x * 10) / 10,
-        y: Math.round(current.y * 10) / 10,
-      });
-      rafId = window.requestAnimationFrame(tick);
-    };
+  const animateGhost = () => {
+    animationFrame.current = null;
+    const ghost = ghostRef.current;
+    if (ghost?.dataset.ghostMotion !== 'interactive') return;
 
-    rafId = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(rafId);
-  }, []);
+    const target = targetOffset.current;
+    const current = currentOffset.current;
+    const dx = target.x - current.x;
+    const dy = target.y - current.y;
+    const settled = Math.abs(dx) < 0.1 && Math.abs(dy) < 0.1;
+    current.x = settled ? target.x : current.x + dx * 0.11;
+    current.y = settled ? target.y : current.y + dy * 0.11;
+    ghost.style.transform = `translate3d(calc(-50% + ${current.x}px), calc(-58% + ${current.y}px), 0)`;
+
+    if (!settled) animationFrame.current = window.requestAnimationFrame(animateGhost);
+  };
 
   const handlePointerMove = (clientX: number, clientY: number) => {
     const el = stageRef.current;
-    if (!el) return;
+    if (reducedMotion || !el) return;
     const rect = el.getBoundingClientRect();
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
@@ -54,21 +67,22 @@ export function HeroGhost3DStage() {
       x: Math.max(-maxRadiusX, Math.min(maxRadiusX, dx * 0.75)),
       y: Math.max(-maxRadiusY, Math.min(maxRadiusY, dy * 0.75)),
     };
-    if (!hasInteracted) setHasInteracted(true);
+    if (animationFrame.current === null) {
+      animationFrame.current = window.requestAnimationFrame(animateGhost);
+    }
+  };
+
+  const handleTouch = (event: React.TouchEvent<HTMLElement>) => {
+    const touch = event.touches[0];
+    if (touch) handlePointerMove(touch.clientX, touch.clientY);
   };
 
   return (
     <section
       ref={stageRef}
-      onMouseMove={(e) => handlePointerMove(e.clientX, e.clientY)}
-      onTouchMove={(e) => {
-        const touch = e.touches[0];
-        if (touch) handlePointerMove(touch.clientX, touch.clientY);
-      }}
-      onTouchStart={(e) => {
-        const touch = e.touches[0];
-        if (touch) handlePointerMove(touch.clientX, touch.clientY);
-      }}
+      onMouseMove={reducedMotion ? undefined : (e) => handlePointerMove(e.clientX, e.clientY)}
+      onTouchMove={reducedMotion ? undefined : handleTouch}
+      onTouchStart={reducedMotion ? undefined : handleTouch}
       aria-labelledby="home-hero-heading"
       className="relative min-h-screen w-full overflow-hidden bg-[#040013] flex flex-col justify-center items-center px-6 pt-28 pb-16 select-none"
     >
@@ -79,7 +93,7 @@ export function HeroGhost3DStage() {
       />
 
       {/* Screen-Reader Description */}
-      <span className="sr-only">{t.hero.srGhostDescription}</span>
+      {!reducedMotion && <span className="sr-only">{t.hero.srGhostDescription}</span>}
 
       {/* LAYER 1 (z-index: 20): Centered Headline & Immediate Narrative */}
       <div
@@ -108,17 +122,23 @@ export function HeroGhost3DStage() {
             fallback={
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-44 w-44 rounded-full bg-[#0048ff]/40 blur-2xl"
+                className={reducedMotion
+                  ? 'order-first mb-6 size-24 rounded-full bg-brand-blue/40 blur-2xl'
+                  : 'pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-44 w-44 rounded-full bg-[#0048ff]/40 blur-2xl'}
               />
             }
           >
             <div
+              ref={ghostRef}
+              data-ghost-motion={reducedMotion ? 'static' : 'interactive'}
               aria-hidden="true"
-              style={{
+              style={reducedMotion ? undefined : {
                 zIndex: 'var(--z-layer-hero-ghost-occlusion)',
-                transform: `translate3d(calc(-50% + ${ghostOffset.x}px), calc(-58% + ${ghostOffset.y}px), 0)`,
+                transform: 'translate3d(-50%, -58%, 0)',
               }}
-              className="pointer-events-none absolute top-1/2 left-1/2 w-56 h-64 md:w-72 md:h-80 flex items-center justify-center transition-transform duration-75 ease-out"
+              className={reducedMotion
+                ? 'pointer-events-none relative order-first mb-8 flex h-28 w-28 items-center justify-center md:h-40 md:w-40'
+                : 'pointer-events-none absolute top-1/2 left-1/2 w-56 h-64 md:w-72 md:h-80 flex items-center justify-center transition-transform duration-75 ease-out'}
             >
               {/* Outer Luminescent Aura (Occludes text until moved) */}
               <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(4,0,19,0.96)_24%,rgba(0,72,255,0.88)_56%,rgba(79,230,255,0.28)_76%,transparent_100%)] blur-md" />
@@ -126,7 +146,9 @@ export function HeroGhost3DStage() {
               {/* 3D Sculpted Luminescent Ghost SVG/Shader Mesh */}
               <svg
                 viewBox="0 0 220 260"
-                className="relative w-44 h-52 md:w-56 md:h-64 drop-shadow-[0_0_40px_rgba(79,230,255,0.85)]"
+                className={reducedMotion
+                  ? 'relative h-full w-full drop-shadow-[0_0_24px_var(--color-ghost-cyan)]'
+                  : 'relative w-44 h-52 md:w-56 md:h-64 drop-shadow-[0_0_40px_rgba(79,230,255,0.85)]'}
               >
                 <defs>
                   <radialGradient
@@ -205,7 +227,7 @@ export function HeroGhost3DStage() {
             className="group inline-flex items-center gap-3 rounded-full bg-[#0048ff] hover:bg-[#8705f2] text-white font-semibold px-8 py-4 text-sm md:text-base transition-all shadow-xl shadow-[#0048ff]/30"
           >
             <span>{t.hero.cta}</span>
-            <ArrowDownRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+            <ArrowDownRight className="h-4 w-4 transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:translate-y-0.5" />
           </a>
 
           <Link

@@ -78,7 +78,7 @@ export function SiteClosure({
               {CLIENT_BRANDS.map((brand) => (
                 <div
                   key={brand.id}
-                  className="flex items-center justify-center h-14 w-32 transition-transform duration-300 hover:scale-105"
+                  className="flex items-center justify-center h-14 w-32 transition-transform duration-300 motion-safe:hover:scale-105"
                 >
                   <img
                     src={brand.logoUrl}

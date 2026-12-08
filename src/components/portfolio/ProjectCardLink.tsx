@@ -41,7 +41,7 @@ export function ProjectCardLink({
           src={project.coverLandscapeUrl}
           alt={project.title[locale]}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-700 group-hover:-translate-y-0.5"
+          className="h-full w-full object-cover transition-transform duration-700 motion-safe:group-hover:-translate-y-0.5"
         />
 
         {/* Subtle Dark Gradient Overlay */}
@@ -73,7 +73,7 @@ export function ProjectCardLink({
           </p>
           <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#4fe6ff]">
             {t.portfolio.viewCase}
-            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            <ArrowUpRight className="h-4 w-4 transition-transform motion-safe:group-hover:translate-x-1" />
           </div>
         </div>
       </div>

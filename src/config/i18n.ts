@@ -88,6 +88,14 @@ export const I18N_DICTIONARY = {
     home: {
       manifestoTitle: 'Showreel & Manifesto Visual',
       manifestoSubtitle: 'Estratégia • Direção Criativa • Motion • IA',
+      media: {
+        play: 'Reproduzir vídeo',
+        pause: 'Pausar vídeo',
+        retry: 'Tentar reproduzir novamente',
+        mute: 'Silenciar áudio',
+        unmute: 'Ativar áudio',
+        error: 'Não foi possível carregar o vídeo.',
+      },
       showcaseEyebrow: '[o que construímos com intenção]',
       showcaseTitleWhite: 'portfólio',
       showcaseTitleBlue: 'showcase',
@@ -193,6 +201,14 @@ export const I18N_DICTIONARY = {
     home: {
       manifestoTitle: 'Showreel & Visual Manifesto',
       manifestoSubtitle: 'Strategy • Creative Direction • Motion • AI',
+      media: {
+        play: 'Play video',
+        pause: 'Pause video',
+        retry: 'Retry playback',
+        mute: 'Mute audio',
+        unmute: 'Unmute audio',
+        error: 'The video could not be loaded.',
+      },
       showcaseEyebrow: '[what we build with intention]',
       showcaseTitleWhite: 'portfolio',
       showcaseTitleBlue: 'showcase',

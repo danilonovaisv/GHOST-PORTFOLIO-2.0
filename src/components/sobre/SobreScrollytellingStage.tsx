@@ -1,15 +1,114 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
-import { ArrowDown } from 'lucide-react';
+import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { ArrowDown, Pause, Play } from 'lucide-react';
+import type { Locale } from '@/config/i18n';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useLocale } from '@/providers/LocaleProvider';
 import {
   SOBRE_SCRUB_MEDIA,
   SOBRE_SCROLLYTELLING_MOMENTS,
   type DesktopSafeArea,
   type MobileSafeArea,
-  type ScrollytellingMoment,
 } from './sobreScrollytellingData';
+
+const MOBILE_QUERY = '(max-width: 767px)';
+
+const subscribeToMobile = (onChange: () => void) => {
+  const query = window.matchMedia(MOBILE_QUERY);
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
+};
+
+const getIsMobile = () => window.matchMedia(MOBILE_QUERY).matches;
+const getServerIsMobile = () => false;
+
+type StagePosition =
+  | { origin: true }
+  | { bottom: number }
+  | { momentIndex: number; restoreFocus: boolean };
+
+interface SobreStageFrameProps {
+  containerRef: React.RefObject<HTMLElement | null>;
+  prefersReducedMotion: boolean;
+  activeMomentIdx: number;
+  children: React.ReactNode;
+}
+
+// Measure against the old layout before the sticky and linear layouts swap.
+class SobreStageFrame extends React.Component<SobreStageFrameProps, never, StagePosition | null> {
+  getSnapshotBeforeUpdate(previous: SobreStageFrameProps): StagePosition | null {
+    const { containerRef, prefersReducedMotion } = this.props;
+    const stage = containerRef.current;
+    if (!stage || previous.prefersReducedMotion === prefersReducedMotion) return null;
+
+    const rect = stage.getBoundingClientRect();
+    const origin = document.getElementById('about-origin');
+    if (window.location.hash === '#about-origin' && origin) {
+      const originTop = origin.getBoundingClientRect().top;
+      const scrollMargin = Number.parseFloat(getComputedStyle(origin).scrollMarginTop);
+      if (window.scrollY === 0 || Math.abs(originTop - scrollMargin) < 2) {
+        return { origin: true };
+      }
+    }
+    if (rect.bottom <= 0) return { bottom: rect.bottom };
+    if (window.scrollY === 0 || rect.top >= window.innerHeight) return null;
+
+    const articles = [...stage.querySelectorAll<HTMLElement>('[data-sobre-moment]')];
+    const readingLine = window.innerHeight * 0.4;
+    const focusedIndex = articles.findIndex((article) => article.contains(document.activeElement));
+    const momentIndex = focusedIndex >= 0
+      ? focusedIndex
+      : previous.prefersReducedMotion
+        ? Math.max(0, articles.findLastIndex((article) => article.getBoundingClientRect().top <= readingLine))
+        : previous.activeMomentIdx;
+
+    return { momentIndex, restoreFocus: stage.contains(document.activeElement) };
+  }
+
+  componentDidUpdate(_previous: SobreStageFrameProps, _state: never, position: StagePosition | null) {
+    const { containerRef, prefersReducedMotion } = this.props;
+    const stage = containerRef.current;
+    if (!stage || !position) return;
+
+    if ('origin' in position) {
+      document.getElementById('about-origin')?.scrollIntoView({ behavior: 'instant' });
+      return;
+    }
+    if ('bottom' in position) {
+      window.scrollBy({ top: stage.getBoundingClientRect().bottom - position.bottom, behavior: 'instant' });
+      return;
+    }
+
+    const { momentIndex, restoreFocus } = position;
+    if (prefersReducedMotion) {
+      stage.querySelectorAll<HTMLElement>('[data-sobre-moment]')[momentIndex]?.scrollIntoView({ behavior: 'instant' });
+    } else {
+      const moment = SOBRE_SCROLLYTELLING_MOMENTS[momentIndex];
+      if (!moment) return;
+      const progress = (moment.start + moment.end) / 2;
+      const target = stage.getBoundingClientRect().top + (stage.offsetHeight - window.innerHeight) * progress;
+      window.scrollBy({ top: target, behavior: 'instant' });
+    }
+    if (restoreFocus && (!stage.contains(document.activeElement) || document.activeElement?.closest('[inert]'))) {
+      stage.focus({ preventScroll: true });
+    }
+  }
+
+  render() {
+    const { containerRef, prefersReducedMotion, children } = this.props;
+    return (
+      <section
+        ref={containerRef}
+        aria-labelledby="sobre-hero-heading"
+        tabIndex={-1}
+        className={`relative w-full border-b border-white/10 bg-void-black ${prefersReducedMotion ? '' : 'h-[600vh]'}`}
+      >
+        {children}
+      </section>
+    );
+  }
+}
 
 function getDesktopSafeAreaClasses(area: DesktopSafeArea): string {
   switch (area) {
@@ -45,64 +144,121 @@ function resolveMomentIndex(progress: number): number {
   return 0;
 }
 
+function SobreFilm({ source, locale }: { source: string; locale: Locale }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [hasPlaybackError, setHasPlaybackError] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    return () => video?.pause();
+  }, []);
+
+  const togglePlayback = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (!video.paused) {
+      video.pause();
+      return;
+    }
+
+    setHasPlaybackError(false);
+    if (video.error) {
+      video.src = source;
+      video.load();
+    } else if (!video.getAttribute('src')) {
+      video.src = source;
+    }
+    void video.play().catch((error: unknown) => {
+      if (video.isConnected && !(error instanceof DOMException && error.name === 'AbortError')) {
+        setHasPlaybackError(true);
+      }
+    });
+  };
+
+  const labels = locale === 'pt'
+    ? {
+        play: 'Reproduzir filme',
+        pause: 'Pausar filme',
+        error: 'O filme não pôde ser reproduzido. Você pode tentar novamente.',
+      }
+    : {
+        play: 'Play film',
+        pause: 'Pause film',
+        error: 'The film could not play. You can try again.',
+      };
+
+  return (
+    <div className="relative col-span-full mx-auto w-full max-w-5xl">
+      <div className="relative aspect-video w-full overflow-hidden bg-abyss-mid">
+        <video
+          id="sobre-film"
+          ref={videoRef}
+          poster={SOBRE_SCRUB_MEDIA.poster}
+          preload="none"
+          playsInline
+          onPlay={() => setIsPlaying(true)}
+          onPause={() => setIsPlaying(false)}
+          onEnded={() => setIsPlaying(false)}
+          onError={() => {
+            setIsPlaying(false);
+            setHasPlaybackError(true);
+          }}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      </div>
+      <div className="mt-4 flex flex-wrap items-center gap-4">
+        <button
+          type="button"
+          onClick={togglePlayback}
+          aria-controls="sobre-film"
+          className="inline-flex min-h-12 items-center gap-2.5 rounded-full border border-ghost-cyan/40 px-5 py-2.5 text-sm font-semibold text-text-primary hover:bg-ghost-surface active:bg-ghost-cyan/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ghost-cyan"
+        >
+          {isPlaying ? <Pause className="size-4" aria-hidden="true" /> : <Play className="size-4" aria-hidden="true" />}
+          {isPlaying ? labels.pause : labels.play}
+        </button>
+        {hasPlaybackError && <p role="status" className="text-small text-text-secondary">{labels.error}</p>}
+      </div>
+    </div>
+  );
+}
+
 export function SobreScrollytellingStage() {
   const { locale } = useLocale();
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-
-  const [isMobile, setIsMobile] = useState(false);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-  const [isVideoReady, setIsVideoReady] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+  const isMobile = useSyncExternalStore(subscribeToMobile, getIsMobile, getServerIsMobile);
+  const containerRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [activeMomentIdx, setActiveMomentIdx] = useState(0);
   const [scrollPercent, setScrollPercent] = useState(0);
 
-  // Detect viewport breakpoint (desktop vs mobile) & reduced-motion preference
+  const activeVideoSrc = isMobile
+    ? SOBRE_SCRUB_MEDIA.mobileVideo
+    : SOBRE_SCRUB_MEDIA.desktopVideo;
+
   useEffect(() => {
-    const mobileMq = window.matchMedia('(max-width: 767px)');
-    const motionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (prefersReducedMotion || !isMobile) return;
+    const video = videoRef.current;
+    if (!video) return;
 
-    const syncPreferences = () => {
-      setIsMobile(mobileMq.matches);
-      setPrefersReducedMotion(motionMq.matches);
-    };
-
-    syncPreferences();
-    mobileMq.addEventListener('change', syncPreferences);
-    motionMq.addEventListener('change', syncPreferences);
-
-    return () => {
-      mobileMq.removeEventListener('change', syncPreferences);
-      motionMq.removeEventListener('change', syncPreferences);
-    };
-  }, []);
-
-  // Unlock iOS/mobile video decoder on first touch interaction
-  useEffect(() => {
+    // Some mobile decoders need a brief play/pause before their first seek.
     const unlockVideo = () => {
-      const video = videoRef.current;
-      if (!video) return;
-      video
-        .play()
-        .then(() => {
-          video.pause();
-        })
-        .catch(() => {
-          // Ignore autoplay restrictions; currentTime scrubbing still works
-        });
+      void video.play().then(() => video.pause()).catch(() => {
+        // The frame can still be seekable if the browser rejects playback.
+      });
     };
 
-    window.addEventListener('touchstart', unlockVideo, {
-      once: true,
-      passive: true,
-    });
-    return () => window.removeEventListener('touchstart', unlockVideo);
-  }, []);
+    window.addEventListener('touchstart', unlockVideo, { once: true, passive: true });
+    return () => {
+      window.removeEventListener('touchstart', unlockVideo);
+      video.pause();
+    };
+  }, [activeVideoSrc, isMobile, prefersReducedMotion]);
 
   // Bidirectional scroll-to-video-time scrubbing with rAF lerp smoothing
   useEffect(() => {
+    if (prefersReducedMotion) return;
     let rafId = 0;
-    let targetProgress = 0;
-    let currentProgress = 0;
     let lastReportedMoment = -1;
     let lastReportedPct = -1;
 
@@ -114,17 +270,12 @@ export function SobreScrollytellingStage() {
       const traveled = -rect.top;
       return Math.max(0, Math.min(1, traveled / maxScroll));
     };
+    let currentProgress = computeTargetProgress();
 
     const tick = () => {
-      targetProgress = computeTargetProgress();
-
-      if (prefersReducedMotion) {
-        currentProgress = targetProgress;
-      } else {
-        const diff = targetProgress - currentProgress;
-        currentProgress =
-          Math.abs(diff) < 0.0004 ? targetProgress : currentProgress + diff * 0.16;
-      }
+      const targetProgress = computeTargetProgress();
+      const diff = targetProgress - currentProgress;
+      currentProgress = Math.abs(diff) < 0.0004 ? targetProgress : currentProgress + diff * 0.16;
 
       const video = videoRef.current;
       if (
@@ -159,149 +310,99 @@ export function SobreScrollytellingStage() {
     return () => window.cancelAnimationFrame(rafId);
   }, [prefersReducedMotion]);
 
-  const activeVideoSrc = isMobile
-    ? SOBRE_SCRUB_MEDIA.mobileVideo
-    : SOBRE_SCRUB_MEDIA.desktopVideo;
-
-  const handleScrollToNextSection = () => {
-    const target = document.getElementById('o-que-eu-faco');
-    if (target) {
-      target.scrollIntoView({
-        behavior: prefersReducedMotion ? 'auto' : 'smooth',
-      });
-    }
-  };
-
   return (
-    <section
-      ref={containerRef}
-      aria-labelledby="sobre-hero-heading"
-      className="relative h-[600vh] w-full bg-[#040013] border-b border-white/10"
+    <SobreStageFrame
+      containerRef={containerRef}
+      prefersReducedMotion={prefersReducedMotion}
+      activeMomentIdx={activeMomentIdx}
     >
-      {/* Anchor marker for deep-links to #about-origin at Momento 03 (33%) */}
-      <div
-        id="about-origin"
-        aria-hidden="true"
-        className="pointer-events-none absolute top-[33%] left-0 h-px w-px"
-      />
+      {!prefersReducedMotion && (
+        <div id="about-origin" aria-hidden="true" className="pointer-events-none absolute top-[33%] left-0 h-px w-px" />
+      )}
+      <div className={prefersReducedMotion ? 'pt-28 pb-16 md:pt-36 md:pb-24' : 'sticky top-0 h-screen w-full overflow-hidden bg-void-black'}>
+        {!prefersReducedMotion && (
+          <>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-cover bg-center"
+              style={{ backgroundImage: `url(${SOBRE_SCRUB_MEDIA.poster})` }}
+            />
+            <video
+              ref={videoRef}
+              key={activeVideoSrc}
+              src={activeVideoSrc}
+              poster={SOBRE_SCRUB_MEDIA.poster}
+              preload="auto"
+              muted
+              playsInline
+              disablePictureInPicture
+              aria-hidden="true"
+              onError={(event) => { event.currentTarget.hidden = true; }}
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+            />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-linear-to-b from-void-black/65 to-transparent" />
+          </>
+        )}
 
-      {/* Sticky 100vh Stage */}
-      <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#040013]">
-        {/* Poster / Preload Layer: guarantees zero black screen before video metadata/frame 0 settles */}
-        <img
-          src={SOBRE_SCRUB_MEDIA.poster}
-          alt=""
-          aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${
-            isVideoReady ? 'opacity-0' : 'opacity-100'
-          }`}
-        />
+        <div className={`std-grid relative z-10 ${prefersReducedMotion ? 'gap-y-10 md:gap-y-14' : 'h-full'}`}>
+          {SOBRE_SCROLLYTELLING_MOMENTS.map((moment, index) => {
+            const isInactive = !prefersReducedMotion && index !== activeMomentIdx;
+            const isHeroHeading = index === 0;
+            const Heading = isHeroHeading ? 'h1' : 'h2';
+            const placement = prefersReducedMotion
+              ? 'col-span-full mx-auto w-full max-w-5xl scroll-mt-28 border-b border-white/10 pb-8 md:pb-10'
+              : `col-span-4 md:col-span-8 row-start-1 col-start-1 flex flex-col justify-center ${getMobileSafeAreaClasses(moment.mobileSafeArea)} ${getDesktopSafeAreaClasses(moment.desktopSafeArea)} ${
+                  isInactive
+                    ? 'opacity-0 translate-y-3 pointer-events-none transition-[opacity,translate] duration-400 ease-out'
+                    : 'opacity-100 translate-y-0 transition-[opacity,translate] duration-500 ease-out'
+                }`;
 
-        {/* Scrub-Encoded Single-Take Video */}
-        <video
-          ref={videoRef}
-          key={activeVideoSrc}
-          src={activeVideoSrc}
-          poster={SOBRE_SCRUB_MEDIA.poster}
-          preload="auto"
-          muted
-          playsInline
-          disablePictureInPicture
-          aria-hidden="true"
-          onLoadedData={() => setIsVideoReady(true)}
-          onCanPlay={() => setIsVideoReady(true)}
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-        />
-
-        {/* Subtle localized edge vignette for framing without darkening the whole frame */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#040013]/65 to-transparent"
-        />
-
-        {/* 6-Moment Editorial Overlay Grid (.std-grid) */}
-        <div className="std-grid relative z-10 h-full">
-          {SOBRE_SCROLLYTELLING_MOMENTS.map(
-            (moment: ScrollytellingMoment, idx: number) => {
-              const isActive = idx === activeMomentIdx;
-              const isHeroHeading = idx === 0;
-              const HeadingTag = isHeroHeading ? 'h1' : 'h2';
-
-              const safeAreaClasses = `${getMobileSafeAreaClasses(
-                moment.mobileSafeArea
-              )} ${getDesktopSafeAreaClasses(moment.desktopSafeArea)}`;
-
-              const transitionClasses = prefersReducedMotion
-                ? isActive
-                  ? 'opacity-100 pointer-events-auto'
-                  : 'opacity-0 pointer-events-none'
-                : isActive
-                  ? 'opacity-100 translate-y-0 pointer-events-auto transition-all duration-500 ease-out'
-                  : 'opacity-0 translate-y-3 pointer-events-none transition-all duration-400 ease-out';
-
-              return (
+            return (
+              <React.Fragment key={moment.id}>
                 <article
-                  key={moment.id}
-                  aria-hidden={!isActive}
-                  className={`col-span-4 md:col-span-8 row-start-1 col-start-1 flex flex-col justify-center ${safeAreaClasses} ${transitionClasses}`}
+                  id={prefersReducedMotion && moment.id === 'o-olhar' ? 'about-origin' : undefined}
+                  data-sobre-moment={moment.id}
+                  aria-hidden={isInactive || undefined}
+                  inert={isInactive || undefined}
+                  className={placement}
                 >
-                  {/* Localized contrast scrim strictly behind the text block */}
-                  <div className="relative rounded-2xl bg-[#040013]/72 backdrop-blur-md border border-white/10 p-5 md:p-7 shadow-[0_20px_60px_rgba(4,0,19,0.75)]">
-                    <p className="text-micro-mono text-[#4fe6ff] mb-3">
-                      {moment.eyebrow[locale]}
-                    </p>
-
-                    <HeadingTag
+                  <div className={prefersReducedMotion ? '' : 'relative rounded-2xl border border-white/10 bg-void-black/72 p-5 shadow-[0_20px_60px_rgba(4,0,19,0.75)] backdrop-blur-md md:p-7'}>
+                    <p className="text-micro-mono mb-3 text-ghost-cyan">{moment.eyebrow[locale]}</p>
+                    <Heading
                       id={isHeroHeading ? 'sobre-hero-heading' : undefined}
-                      className={
-                        isHeroHeading
-                          ? 'text-display text-[#fcffff] leading-[1.06]'
-                          : 'text-h1 text-[#fcffff] leading-[1.1]'
-                      }
+                      className={`${isHeroHeading ? 'text-display leading-[1.06]' : 'text-h1 leading-[1.1]'} text-text-primary`}
                     >
                       <span>{moment.headlinePrefix[locale]}</span>
-                      <span className="text-[#4fe6ff]">
-                        {moment.headlineAccent[locale]}
-                      </span>
-                      {moment.headlineSuffix ? (
-                        <span>{moment.headlineSuffix[locale]}</span>
-                      ) : null}
-                    </HeadingTag>
-
-                    <p className="text-body-editorial text-[#e2e6f0] mt-4 max-w-xl">
-                      {moment.microcopy[locale]}
-                    </p>
-
-                    {moment.ctaLabel ? (
-                      <div className="mt-6">
-                        <button
-                          type="button"
-                          onClick={handleScrollToNextSection}
-                          className="inline-flex items-center gap-2.5 rounded-full bg-[#0048ff] hover:bg-[#2e85f2] px-5 py-2.5 text-sm font-semibold text-[#fcffff] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4fe6ff]"
-                        >
-                          <span>{moment.ctaLabel[locale]}</span>
-                          <ArrowDown className="h-4 w-4" aria-hidden="true" />
-                        </button>
-                      </div>
-                    ) : null}
+                      <span className="text-ghost-cyan">{moment.headlineAccent[locale]}</span>
+                      {moment.headlineSuffix && <span>{moment.headlineSuffix[locale]}</span>}
+                    </Heading>
+                    <p className="text-body-editorial mt-4 max-w-xl text-text-editorial">{moment.microcopy[locale]}</p>
+                    {moment.ctaLabel && (
+                      <a
+                        href="#o-que-eu-faco"
+                        className="mt-6 inline-flex min-h-12 items-center gap-2.5 rounded-full bg-brand-blue px-5 py-2.5 text-sm font-semibold text-text-primary transition-colors hover:bg-blue-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ghost-cyan"
+                      >
+                        <span>{moment.ctaLabel[locale]}</span>
+                        <ArrowDown className="size-4" aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
                 </article>
-              );
-            }
-          )}
+                {prefersReducedMotion && isHeroHeading && <SobreFilm source={activeVideoSrc} locale={locale} />}
+              </React.Fragment>
+            );
+          })}
         </div>
 
-        {/* Minimal Single-Take Timeline Progress Bar (bottom edge) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-1 bg-white/10"
-        >
-          <div
-            className="h-full bg-gradient-to-r from-[#0048ff] via-[#4fe6ff] to-[#f501d3]"
-            style={{ width: `${scrollPercent}%` }}
-          />
-        </div>
+        {!prefersReducedMotion && (
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-1 bg-white/10">
+            <div
+              className="h-full origin-left bg-linear-to-r from-brand-blue via-ghost-cyan to-pink-accent"
+              style={{ scale: `${scrollPercent / 100} 1` }}
+            />
+          </div>
+        )}
       </div>
-    </section>
+    </SobreStageFrame>
   );
 }
